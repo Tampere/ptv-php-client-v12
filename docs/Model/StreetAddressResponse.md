@@ -1,0 +1,13 @@
+# StreetAddressResponse
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**street_name** | [**\OpenAPI\Client\Model\WeeklyDateRangeServiceHourHeading**](WeeklyDateRangeServiceHourHeading.md) |  |
+**address_detail** | **string** |  |
+**postal_code** | **string** |  |
+**coordinates** | [**\OpenAPI\Client\Model\CoordinateResponse[]**](CoordinateResponse.md) |  |
+**additional_information** | [**\OpenAPI\Client\Model\WeeklyDateRangeServiceHourHeading**](WeeklyDateRangeServiceHourHeading.md) |  |
+
+[[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
