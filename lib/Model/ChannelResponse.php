@@ -70,9 +70,11 @@ class ChannelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'electronic_signature' => '\OpenAPI\Client\Model\Signature',
         'electronic_identification' => '\OpenAPI\Client\Model\ElectronicIdentification',
         'service_hours' => '\OpenAPI\Client\Model\ServiceHoursResponse',
+        'support_contact_method_priority' => '\OpenAPI\Client\Model\SupportContactMethodPriority[]',
         'delivery_addresses' => '\OpenAPI\Client\Model\DeliveryAddress[]',
         'location' => '\OpenAPI\Client\Model\ServiceLocationChannelLocation',
-        'contact_addresses' => '\OpenAPI\Client\Model\ServiceLocationChannelContactAddresses'
+        'contact_addresses' => '\OpenAPI\Client\Model\ServiceLocationChannelContactAddresses',
+        'contact_method_priority' => '\OpenAPI\Client\Model\ContactMethodPriority[]'
     ];
 
     /**
@@ -95,9 +97,11 @@ class ChannelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'electronic_signature' => null,
         'electronic_identification' => null,
         'service_hours' => null,
+        'support_contact_method_priority' => null,
         'delivery_addresses' => null,
         'location' => null,
-        'contact_addresses' => null
+        'contact_addresses' => null,
+        'contact_method_priority' => null
     ];
 
     /**
@@ -118,9 +122,11 @@ class ChannelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'electronic_signature' => false,
         'electronic_identification' => false,
         'service_hours' => false,
+        'support_contact_method_priority' => false,
         'delivery_addresses' => false,
         'location' => false,
-        'contact_addresses' => false
+        'contact_addresses' => false,
+        'contact_method_priority' => false
     ];
 
     /**
@@ -221,9 +227,11 @@ class ChannelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'electronic_signature' => 'electronicSignature',
         'electronic_identification' => 'electronicIdentification',
         'service_hours' => 'serviceHours',
+        'support_contact_method_priority' => 'supportContactMethodPriority',
         'delivery_addresses' => 'deliveryAddresses',
         'location' => 'location',
-        'contact_addresses' => 'contactAddresses'
+        'contact_addresses' => 'contactAddresses',
+        'contact_method_priority' => 'contactMethodPriority'
     ];
 
     /**
@@ -244,9 +252,11 @@ class ChannelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'electronic_signature' => 'setElectronicSignature',
         'electronic_identification' => 'setElectronicIdentification',
         'service_hours' => 'setServiceHours',
+        'support_contact_method_priority' => 'setSupportContactMethodPriority',
         'delivery_addresses' => 'setDeliveryAddresses',
         'location' => 'setLocation',
-        'contact_addresses' => 'setContactAddresses'
+        'contact_addresses' => 'setContactAddresses',
+        'contact_method_priority' => 'setContactMethodPriority'
     ];
 
     /**
@@ -267,9 +277,11 @@ class ChannelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'electronic_signature' => 'getElectronicSignature',
         'electronic_identification' => 'getElectronicIdentification',
         'service_hours' => 'getServiceHours',
+        'support_contact_method_priority' => 'getSupportContactMethodPriority',
         'delivery_addresses' => 'getDeliveryAddresses',
         'location' => 'getLocation',
-        'contact_addresses' => 'getContactAddresses'
+        'contact_addresses' => 'getContactAddresses',
+        'contact_method_priority' => 'getContactMethodPriority'
     ];
 
     /**
@@ -341,9 +353,11 @@ class ChannelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('electronic_signature', $data ?? [], null);
         $this->setIfExists('electronic_identification', $data ?? [], null);
         $this->setIfExists('service_hours', $data ?? [], null);
+        $this->setIfExists('support_contact_method_priority', $data ?? [], null);
         $this->setIfExists('delivery_addresses', $data ?? [], null);
         $this->setIfExists('location', $data ?? [], null);
         $this->setIfExists('contact_addresses', $data ?? [], null);
+        $this->setIfExists('contact_method_priority', $data ?? [], null);
 
         // Initialize discriminator property with the model name.
         $this->container['service_channel_type'] = static::$openAPIModelName;
@@ -409,6 +423,9 @@ class ChannelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['service_hours'] === null) {
             $invalidProperties[] = "'service_hours' can't be null";
         }
+        if ($this->container['support_contact_method_priority'] === null) {
+            $invalidProperties[] = "'support_contact_method_priority' can't be null";
+        }
         if ($this->container['delivery_addresses'] === null) {
             $invalidProperties[] = "'delivery_addresses' can't be null";
         }
@@ -417,6 +434,9 @@ class ChannelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['contact_addresses'] === null) {
             $invalidProperties[] = "'contact_addresses' can't be null";
+        }
+        if ($this->container['contact_method_priority'] === null) {
+            $invalidProperties[] = "'contact_method_priority' can't be null";
         }
         return $invalidProperties;
     }
@@ -758,6 +778,33 @@ class ChannelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets support_contact_method_priority
+     *
+     * @return \OpenAPI\Client\Model\SupportContactMethodPriority[]
+     */
+    public function getSupportContactMethodPriority()
+    {
+        return $this->container['support_contact_method_priority'];
+    }
+
+    /**
+     * Sets support_contact_method_priority
+     *
+     * @param \OpenAPI\Client\Model\SupportContactMethodPriority[] $support_contact_method_priority Support contact method priority response
+     *
+     * @return self
+     */
+    public function setSupportContactMethodPriority($support_contact_method_priority)
+    {
+        if (is_null($support_contact_method_priority)) {
+            throw new \InvalidArgumentException('non-nullable support_contact_method_priority cannot be null');
+        }
+        $this->container['support_contact_method_priority'] = $support_contact_method_priority;
+
+        return $this;
+    }
+
+    /**
      * Gets delivery_addresses
      *
      * @return \OpenAPI\Client\Model\DeliveryAddress[]
@@ -834,6 +881,33 @@ class ChannelResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable contact_addresses cannot be null');
         }
         $this->container['contact_addresses'] = $contact_addresses;
+
+        return $this;
+    }
+
+    /**
+     * Gets contact_method_priority
+     *
+     * @return \OpenAPI\Client\Model\ContactMethodPriority[]
+     */
+    public function getContactMethodPriority()
+    {
+        return $this->container['contact_method_priority'];
+    }
+
+    /**
+     * Sets contact_method_priority
+     *
+     * @param \OpenAPI\Client\Model\ContactMethodPriority[] $contact_method_priority Contact method priority response
+     *
+     * @return self
+     */
+    public function setContactMethodPriority($contact_method_priority)
+    {
+        if (is_null($contact_method_priority)) {
+            throw new \InvalidArgumentException('non-nullable contact_method_priority cannot be null');
+        }
+        $this->container['contact_method_priority'] = $contact_method_priority;
 
         return $this;
     }

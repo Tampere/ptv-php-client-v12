@@ -31,12 +31,11 @@ To install the bindings via [Composer](https://getcomposer.org/), add the follow
   "repositories": [
     {
       "type": "vcs",
-      "url": "https://github.com/Tampere/ptv-php-client-v12.git"
-
+      "url": "https://github.com/GIT_USER_ID/GIT_REPO_ID.git"
     }
   ],
   "require": {
-    "tampere/ptv-client-v12": "^1.0"
+    "GIT_USER_ID/GIT_REPO_ID": "*@dev"
   }
 }
 ```
@@ -62,20 +61,28 @@ require_once(__DIR__ . '/vendor/autoload.php');
 
 
 
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
 
 $apiInstance = new OpenAPI\Client\Api\ConnectionApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
+    new GuzzleHttp\Client(),
+    $config
 );
 $service_content_id = 'service_content_id_example'; // string
-$channel_content_id = 'channel_content_id_example'; // string
+$service_channel_content_id = 'service_channel_content_id_example'; // string
 
 try {
-    $result = $apiInstance->getConnection($service_content_id, $channel_content_id);
-    print_r($result);
+    $apiInstance->archiveConnection($service_content_id, $service_channel_content_id);
 } catch (Exception $e) {
-    echo 'Exception when calling ConnectionApi->getConnection: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling ConnectionApi->archiveConnection: ', $e->getMessage(), PHP_EOL;
 }
 
 ```
@@ -86,8 +93,12 @@ All URIs are relative to *https://api-gw.palvelutietovaranto.trn.suomi.fi*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-*ConnectionApi* | [**getConnection**](docs/Api/ConnectionApi.md#getconnection) | **GET** /api/v12/connection/{serviceContentId}/{channelContentId} | By service and channel content id:s
+*ConnectionApi* | [**archiveConnection**](docs/Api/ConnectionApi.md#archiveconnection) | **DELETE** /api/v12/connection/service/{serviceContentId}/channel/{serviceChannelContentId} | Archive connection
+*ConnectionApi* | [**archivedConnections**](docs/Api/ConnectionApi.md#archivedconnections) | **GET** /api/v12/connection/archived | Get archived connections
+*ConnectionApi* | [**createConnection**](docs/Api/ConnectionApi.md#createconnection) | **POST** /api/v12/connection | Create connection
+*ConnectionApi* | [**getConnection**](docs/Api/ConnectionApi.md#getconnection) | **GET** /api/v12/connection/{serviceContentId}/{serviceChannelContentId} | By service and channel content id:s
 *ConnectionApi* | [**searchConnections**](docs/Api/ConnectionApi.md#searchconnections) | **GET** /api/v12/connection/search | Search Connections
+*ConnectionApi* | [**updateConnection**](docs/Api/ConnectionApi.md#updateconnection) | **PUT** /api/v12/connection/service/{serviceContentId}/channel/{serviceChannelContentId} | Update connection
 *CountriesApi* | [**getCountryCodes**](docs/Api/CountriesApi.md#getcountrycodes) | **GET** /api/v12/country-codes | Paginated list
 *GeneralDescriptionApi* | [**archivedGeneralDescriptions**](docs/Api/GeneralDescriptionApi.md#archivedgeneraldescriptions) | **GET** /api/v12/general-description/archived | Get archived general descriptions
 *GeneralDescriptionApi* | [**getGeneralDescription**](docs/Api/GeneralDescriptionApi.md#getgeneraldescription) | **GET** /api/v12/general-description/{contentId} | By content id
@@ -99,29 +110,70 @@ Class | Method | HTTP request | Description
 *LifeEventsApi* | [**getLifeEvents**](docs/Api/LifeEventsApi.md#getlifeevents) | **GET** /api/v12/life-events | Paginated list
 *MunicipalitiesApi* | [**getMunicipalityCodes**](docs/Api/MunicipalitiesApi.md#getmunicipalitycodes) | **GET** /api/v12/municipality-codes | Paginated list
 *OntologyTermsApi* | [**getOntologyTerms**](docs/Api/OntologyTermsApi.md#getontologyterms) | **GET** /api/v12/ontology-terms | Paginated list
+*OrganizationApi* | [**archiveOrganization**](docs/Api/OrganizationApi.md#archiveorganization) | **DELETE** /api/v12/organization/{contentId} | Archive organization
 *OrganizationApi* | [**archivedOrganizations**](docs/Api/OrganizationApi.md#archivedorganizations) | **GET** /api/v12/organization/archived | Get archived organizations
+*OrganizationApi* | [**createOrganization**](docs/Api/OrganizationApi.md#createorganization) | **POST** /api/v12/organization/main-organization | Create organization
+*OrganizationApi* | [**createOrganizationByExternalId**](docs/Api/OrganizationApi.md#createorganizationbyexternalid) | **POST** /api/v12/organization/main-organization/external-id | Create organization by external id
+*OrganizationApi* | [**createSubOrganization**](docs/Api/OrganizationApi.md#createsuborganization) | **POST** /api/v12/organization | Create sub organization
+*OrganizationApi* | [**createSubOrganizationByExternalId**](docs/Api/OrganizationApi.md#createsuborganizationbyexternalid) | **POST** /api/v12/organization/external-id | Create sub organization by external id
 *OrganizationApi* | [**getOrganization**](docs/Api/OrganizationApi.md#getorganization) | **GET** /api/v12/organization/{contentId} | By content id
+*OrganizationApi* | [**getOrganizationExternalIds**](docs/Api/OrganizationApi.md#getorganizationexternalids) | **GET** /api/v12/organization/external-ids | Get external ids
 *OrganizationApi* | [**organizationHierarchy**](docs/Api/OrganizationApi.md#organizationhierarchy) | **GET** /api/v12/organization/hierarchy/{contentId} | Get organization hierarchy tree
 *OrganizationApi* | [**searchOrganizations**](docs/Api/OrganizationApi.md#searchorganizations) | **GET** /api/v12/organization/search | Search organizations
+*OrganizationApi* | [**updateOrganization**](docs/Api/OrganizationApi.md#updateorganization) | **PUT** /api/v12/organization/main-organization/{contentId} | Update organization
+*OrganizationApi* | [**updateSubOrganization**](docs/Api/OrganizationApi.md#updatesuborganization) | **PUT** /api/v12/organization/{contentId} | Update sub organization
 *PostalCodesApi* | [**getPostalCodes**](docs/Api/PostalCodesApi.md#getpostalcodes) | **GET** /api/v12/postal-codes | Paginated list
 *RegionsApi* | [**getRegionCodes**](docs/Api/RegionsApi.md#getregioncodes) | **GET** /api/v12/region-codes | Paginated list
+*ServiceApi* | [**archiveService**](docs/Api/ServiceApi.md#archiveservice) | **DELETE** /api/v12/service/{contentId} | Archive
 *ServiceApi* | [**archivedServices**](docs/Api/ServiceApi.md#archivedservices) | **GET** /api/v12/service/archived | Get archived services
+*ServiceApi* | [**createByExternalId**](docs/Api/ServiceApi.md#createbyexternalid) | **POST** /api/v12/service/external-id | Create using external id
+*ServiceApi* | [**createService**](docs/Api/ServiceApi.md#createservice) | **POST** /api/v12/service | Create
 *ServiceApi* | [**getService**](docs/Api/ServiceApi.md#getservice) | **GET** /api/v12/service/{contentId} | By content id
+*ServiceApi* | [**getServiceExternalIds**](docs/Api/ServiceApi.md#getserviceexternalids) | **GET** /api/v12/service/external-ids | Get external ids
 *ServiceApi* | [**searchServices**](docs/Api/ServiceApi.md#searchservices) | **GET** /api/v12/service/search | Search services
+*ServiceApi* | [**updateService**](docs/Api/ServiceApi.md#updateservice) | **PUT** /api/v12/service/{contentId} | Update
+*ServiceChannelApi* | [**archivPhoneChannel**](docs/Api/ServiceChannelApi.md#archivphonechannel) | **DELETE** /api/v12/service-channel/telephone/{contentId} | Archive phone channel
+*ServiceChannelApi* | [**archiveEServiceChannel**](docs/Api/ServiceChannelApi.md#archiveeservicechannel) | **DELETE** /api/v12/service-channel/eservice/{contentId} | Archive e-service channel
+*ServiceChannelApi* | [**archivePrintableFormChannel**](docs/Api/ServiceChannelApi.md#archiveprintableformchannel) | **DELETE** /api/v12/service-channel/printable-form/{contentId} | Archive printable form channel
+*ServiceChannelApi* | [**archiveServiceLocationChannel**](docs/Api/ServiceChannelApi.md#archiveservicelocationchannel) | **DELETE** /api/v12/service-channel/service-location/{contentId} | Archive service location channel
+*ServiceChannelApi* | [**archiveWebPageChannel**](docs/Api/ServiceChannelApi.md#archivewebpagechannel) | **DELETE** /api/v12/service-channel/web-page/{contentId} | Archive web page channel
 *ServiceChannelApi* | [**archivedChannels**](docs/Api/ServiceChannelApi.md#archivedchannels) | **GET** /api/v12/service-channel/archived | Get archived service channels
+*ServiceChannelApi* | [**createEServiceChannel**](docs/Api/ServiceChannelApi.md#createeservicechannel) | **POST** /api/v12/service-channel/eservice | Create e-service channel
+*ServiceChannelApi* | [**createEServiceChannelByExternalId**](docs/Api/ServiceChannelApi.md#createeservicechannelbyexternalid) | **POST** /api/v12/service-channel/eservice/external-id | Create e-service channel by external id
+*ServiceChannelApi* | [**createPrintableFormChannel**](docs/Api/ServiceChannelApi.md#createprintableformchannel) | **POST** /api/v12/service-channel/printable-form | Create printable form channel
+*ServiceChannelApi* | [**createPrintableFormChannelByExternalId**](docs/Api/ServiceChannelApi.md#createprintableformchannelbyexternalid) | **POST** /api/v12/service-channel/printable-form/external-id | Create printable form channel by external id
+*ServiceChannelApi* | [**createServiceLocationChannel**](docs/Api/ServiceChannelApi.md#createservicelocationchannel) | **POST** /api/v12/service-channel/service-location | Create service location channel
+*ServiceChannelApi* | [**createServiceLocationChannelExternalId**](docs/Api/ServiceChannelApi.md#createservicelocationchannelexternalid) | **POST** /api/v12/service-channel/service-location/external-id | Create service location channel by external id
+*ServiceChannelApi* | [**createTelephoneServiceChannel**](docs/Api/ServiceChannelApi.md#createtelephoneservicechannel) | **POST** /api/v12/service-channel/telephone | Create telephone service channel
+*ServiceChannelApi* | [**createTelephoneServiceChannelByExternalId**](docs/Api/ServiceChannelApi.md#createtelephoneservicechannelbyexternalid) | **POST** /api/v12/service-channel/telephone/external-id | Create telephone service channel by external id
+*ServiceChannelApi* | [**createWebPageChannel**](docs/Api/ServiceChannelApi.md#createwebpagechannel) | **POST** /api/v12/service-channel/web-page | Create web page channel
+*ServiceChannelApi* | [**createWebPageChannelByExternalId**](docs/Api/ServiceChannelApi.md#createwebpagechannelbyexternalid) | **POST** /api/v12/service-channel/web-page/external-id | Create web page channel by external id
 *ServiceChannelApi* | [**getChannel**](docs/Api/ServiceChannelApi.md#getchannel) | **GET** /api/v12/service-channel/{contentId} | Service channel by content id
+*ServiceChannelApi* | [**getServiceChannelExternalIds**](docs/Api/ServiceChannelApi.md#getservicechannelexternalids) | **GET** /api/v12/service-channel/external-ids | Get external ids
 *ServiceChannelApi* | [**searchChannels**](docs/Api/ServiceChannelApi.md#searchchannels) | **GET** /api/v12/service-channel/search | Search service channels
+*ServiceChannelApi* | [**updateEServiceChannel**](docs/Api/ServiceChannelApi.md#updateeservicechannel) | **PUT** /api/v12/service-channel/eservice/{contentId} | Update e-service channel
+*ServiceChannelApi* | [**updatePhoneChannel**](docs/Api/ServiceChannelApi.md#updatephonechannel) | **PUT** /api/v12/service-channel/telephone/{contentId} | Update phone channel
+*ServiceChannelApi* | [**updatePrintableFormChannel**](docs/Api/ServiceChannelApi.md#updateprintableformchannel) | **PUT** /api/v12/service-channel/printable-form/{contentId} | Update printable form channel
+*ServiceChannelApi* | [**updateServiceLocationChannel**](docs/Api/ServiceChannelApi.md#updateservicelocationchannel) | **PUT** /api/v12/service-channel/service-location/{contentId} | Update service location channel
+*ServiceChannelApi* | [**updateWebPageChannel**](docs/Api/ServiceChannelApi.md#updatewebpagechannel) | **PUT** /api/v12/service-channel/web-page/{contentId} | Update web page channel
 *ServiceClassesApi* | [**getServiceClasses**](docs/Api/ServiceClassesApi.md#getserviceclasses) | **GET** /api/v12/service-classes | Paginated list
+*ServiceCollectionApi* | [**archiveServiceCollection**](docs/Api/ServiceCollectionApi.md#archiveservicecollection) | **DELETE** /api/v12/service-collection/{contentId} | Archive service collection
 *ServiceCollectionApi* | [**archivedServiceCollections**](docs/Api/ServiceCollectionApi.md#archivedservicecollections) | **GET** /api/v12/service-collection/archived | Get archived service collections
+*ServiceCollectionApi* | [**createServiceCollection**](docs/Api/ServiceCollectionApi.md#createservicecollection) | **POST** /api/v12/service-collection | Create service collection
 *ServiceCollectionApi* | [**getServiceCollection**](docs/Api/ServiceCollectionApi.md#getservicecollection) | **GET** /api/v12/service-collection/{contentId} | By content id
 *ServiceCollectionApi* | [**searchServiceCollections**](docs/Api/ServiceCollectionApi.md#searchservicecollections) | **GET** /api/v12/service-collection/search | Search service collections
+*ServiceCollectionApi* | [**updateServiceCollection**](docs/Api/ServiceCollectionApi.md#updateservicecollection) | **PUT** /api/v12/service-collection/{contentId} | Update
 *TargetGroupsApi* | [**getTargetGroups**](docs/Api/TargetGroupsApi.md#gettargetgroups) | **GET** /api/v12/target-groups | Paginated list
 *WellbeingServicesCountiesApi* | [**getWellbeingServicesCounties**](docs/Api/WellbeingServicesCountiesApi.md#getwellbeingservicescounties) | **GET** /api/v12/wellbeing-services-county-codes | Paginated list
 
 ## Models
 
 - [AccessibilityClassificationLevel](docs/Model/AccessibilityClassificationLevel.md)
+- [AddressSourceResponse](docs/Model/AddressSourceResponse.md)
 - [AllowedConnectionType](docs/Model/AllowedConnectionType.md)
+- [ArchivedConnections200Response](docs/Model/ArchivedConnections200Response.md)
+- [ArchivedConnections400Response](docs/Model/ArchivedConnections400Response.md)
+- [ArchivedConnections500Response](docs/Model/ArchivedConnections500Response.md)
 - [ArchivedEntitiesRequest](docs/Model/ArchivedEntitiesRequest.md)
 - [ArchivedEntitiesResponse](docs/Model/ArchivedEntitiesResponse.md)
 - [ArchivedEntityResponse](docs/Model/ArchivedEntityResponse.md)
@@ -145,24 +197,36 @@ Class | Method | HTTP request | Description
 - [ChannelSearchResponse](docs/Model/ChannelSearchResponse.md)
 - [ChannelType](docs/Model/ChannelType.md)
 - [CodeListQueryString](docs/Model/CodeListQueryString.md)
+- [CompanyMainOrganizationExternalIdRequest](docs/Model/CompanyMainOrganizationExternalIdRequest.md)
+- [CompanyMainOrganizationRequest](docs/Model/CompanyMainOrganizationRequest.md)
 - [CompanyOrganizationResponse](docs/Model/CompanyOrganizationResponse.md)
+- [CompanySubMainOrganizationExternalIdRequest](docs/Model/CompanySubMainOrganizationExternalIdRequest.md)
+- [CompanySubOrganizationRequest](docs/Model/CompanySubOrganizationRequest.md)
 - [ConnectionChargeType](docs/Model/ConnectionChargeType.md)
 - [ConnectionContactAddresses](docs/Model/ConnectionContactAddresses.md)
+- [ConnectionContactAddressesRequest](docs/Model/ConnectionContactAddressesRequest.md)
+- [ConnectionLanguageVersionRequest](docs/Model/ConnectionLanguageVersionRequest.md)
 - [ConnectionLanguageVersionResponse](docs/Model/ConnectionLanguageVersionResponse.md)
+- [ConnectionLanguageVersionsRequestSchema](docs/Model/ConnectionLanguageVersionsRequestSchema.md)
 - [ConnectionLanguageVersionsResponse](docs/Model/ConnectionLanguageVersionsResponse.md)
 - [ConnectionRequest](docs/Model/ConnectionRequest.md)
 - [ConnectionResponse](docs/Model/ConnectionResponse.md)
 - [ConnectionSearchRequest](docs/Model/ConnectionSearchRequest.md)
 - [ConnectionSearchResponse](docs/Model/ConnectionSearchResponse.md)
+- [ContactMethodPriority](docs/Model/ContactMethodPriority.md)
+- [ContactMethodPriorityRequest](docs/Model/ContactMethodPriorityRequest.md)
 - [ContinuousAlwaysValidServiceHour](docs/Model/ContinuousAlwaysValidServiceHour.md)
 - [ContinuousDateRangeServiceHour](docs/Model/ContinuousDateRangeServiceHour.md)
 - [ContinuousWeekdaysUntilFurtherNoticeServiceHour](docs/Model/ContinuousWeekdaysUntilFurtherNoticeServiceHour.md)
+- [CoordinateRequest](docs/Model/CoordinateRequest.md)
 - [CoordinateResponse](docs/Model/CoordinateResponse.md)
 - [CountryCode](docs/Model/CountryCode.md)
 - [CountryCodeResponse](docs/Model/CountryCodeResponse.md)
 - [CountryCodesQueryString](docs/Model/CountryCodesQueryString.md)
 - [DeliveryAddress](docs/Model/DeliveryAddress.md)
+- [DeliveryAddressRequest](docs/Model/DeliveryAddressRequest.md)
 - [DeliveryInformationDeliveryAddress](docs/Model/DeliveryInformationDeliveryAddress.md)
+- [DeliveryInformationDeliveryAddressRequest](docs/Model/DeliveryInformationDeliveryAddressRequest.md)
 - [DomesticPhoneNumberRequest](docs/Model/DomesticPhoneNumberRequest.md)
 - [DomesticPhoneNumberResponse](docs/Model/DomesticPhoneNumberResponse.md)
 - [EInvoiceAddressResponse](docs/Model/EInvoiceAddressResponse.md)
@@ -179,9 +243,13 @@ Class | Method | HTTP request | Description
 - [ExceptionalServiceHourOpeningStatusType](docs/Model/ExceptionalServiceHourOpeningStatusType.md)
 - [ExceptionalWeekdayHourType](docs/Model/ExceptionalWeekdayHourType.md)
 - [ExtendedGeneralDescriptionLanguageVersionResponse](docs/Model/ExtendedGeneralDescriptionLanguageVersionResponse.md)
-- [ExternalId](docs/Model/ExternalId.md)
+- [ExternalIdContentIdItemSchema](docs/Model/ExternalIdContentIdItemSchema.md)
+- [ExternalIdItemSchema](docs/Model/ExternalIdItemSchema.md)
+- [ExternallyIdentifiableEntity](docs/Model/ExternallyIdentifiableEntity.md)
 - [FaxNumberRequest](docs/Model/FaxNumberRequest.md)
 - [FaxNumberResponse](docs/Model/FaxNumberResponse.md)
+- [ForeignAddressRequest](docs/Model/ForeignAddressRequest.md)
+- [ForeignAddressRequestAddress](docs/Model/ForeignAddressRequestAddress.md)
 - [ForeignAddressResponse](docs/Model/ForeignAddressResponse.md)
 - [GeneralDescriptionPermitOrOtherObligationLanguageVersionsResponse](docs/Model/GeneralDescriptionPermitOrOtherObligationLanguageVersionsResponse.md)
 - [GeneralDescriptionPermitOrOtherObligationResponse](docs/Model/GeneralDescriptionPermitOrOtherObligationResponse.md)
@@ -201,21 +269,33 @@ Class | Method | HTTP request | Description
 - [LanguageCode](docs/Model/LanguageCode.md)
 - [LanguageCodeResponse](docs/Model/LanguageCodeResponse.md)
 - [LanguageCodesQueryString](docs/Model/LanguageCodesQueryString.md)
+- [LanguageType](docs/Model/LanguageType.md)
+- [LanguageVersionFilterParams](docs/Model/LanguageVersionFilterParams.md)
 - [LegislationLinkRequest](docs/Model/LegislationLinkRequest.md)
 - [LegislationLinkResponse](docs/Model/LegislationLinkResponse.md)
 - [LifeEvent](docs/Model/LifeEvent.md)
 - [LifeEventsResponse](docs/Model/LifeEventsResponse.md)
 - [LimitedArea](docs/Model/LimitedArea.md)
 - [LimitedArea1](docs/Model/LimitedArea1.md)
+- [LimitedArea2](docs/Model/LimitedArea2.md)
 - [LocalizedOrganizationLanguageVersionsRequest](docs/Model/LocalizedOrganizationLanguageVersionsRequest.md)
 - [LocalizedOrganizationLanguageVersionsResponse](docs/Model/LocalizedOrganizationLanguageVersionsResponse.md)
 - [MatchType](docs/Model/MatchType.md)
 - [MigratedContentResponse](docs/Model/MigratedContentResponse.md)
 - [MunicipalityCode](docs/Model/MunicipalityCode.md)
 - [MunicipalityCodeResponse](docs/Model/MunicipalityCodeResponse.md)
+- [MunicipalityMainOrganizationExternalIdRequest](docs/Model/MunicipalityMainOrganizationExternalIdRequest.md)
+- [MunicipalityMainOrganizationRequest](docs/Model/MunicipalityMainOrganizationRequest.md)
 - [MunicipalityOrganizationArea](docs/Model/MunicipalityOrganizationArea.md)
+- [MunicipalityOrganizationAreaRequest](docs/Model/MunicipalityOrganizationAreaRequest.md)
 - [MunicipalityOrganizationResponse](docs/Model/MunicipalityOrganizationResponse.md)
+- [MunicipalitySubOrganizationExternalIdRequest](docs/Model/MunicipalitySubOrganizationExternalIdRequest.md)
+- [MunicipalitySubOrganizationRequest](docs/Model/MunicipalitySubOrganizationRequest.md)
+- [NonProfitMainOrganizationExternalIdRequest](docs/Model/NonProfitMainOrganizationExternalIdRequest.md)
+- [NonProfitMainOrganizationRequest](docs/Model/NonProfitMainOrganizationRequest.md)
 - [NonProfitOrganizationResponse](docs/Model/NonProfitOrganizationResponse.md)
+- [NonProfitSubOrganizationExternalIdRequest](docs/Model/NonProfitSubOrganizationExternalIdRequest.md)
+- [NonProfitSubOrganizationRequest](docs/Model/NonProfitSubOrganizationRequest.md)
 - [NormalServiceHoursType](docs/Model/NormalServiceHoursType.md)
 - [NotFoundStatusType](docs/Model/NotFoundStatusType.md)
 - [NotUsed](docs/Model/NotUsed.md)
@@ -223,16 +303,20 @@ Class | Method | HTTP request | Description
 - [OntologyTermQueryString](docs/Model/OntologyTermQueryString.md)
 - [OntologyTermsResponse](docs/Model/OntologyTermsResponse.md)
 - [OpeningStatusType](docs/Model/OpeningStatusType.md)
+- [OrganizationContactAddressesRequest](docs/Model/OrganizationContactAddressesRequest.md)
+- [OrganizationContactMethodPriority](docs/Model/OrganizationContactMethodPriority.md)
+- [OrganizationContactMethodPriorityRequest](docs/Model/OrganizationContactMethodPriorityRequest.md)
 - [OrganizationEmailAddressResponse](docs/Model/OrganizationEmailAddressResponse.md)
 - [OrganizationFilterParams](docs/Model/OrganizationFilterParams.md)
 - [OrganizationHierarchyResponse](docs/Model/OrganizationHierarchyResponse.md)
 - [OrganizationHierarchyResponseEdgesInner](docs/Model/OrganizationHierarchyResponseEdgesInner.md)
+- [OrganizationLocationRequest](docs/Model/OrganizationLocationRequest.md)
 - [OrganizationResponse](docs/Model/OrganizationResponse.md)
 - [OrganizationResponseLanguageVersion](docs/Model/OrganizationResponseLanguageVersion.md)
 - [OrganizationType](docs/Model/OrganizationType.md)
+- [OtherAddressRequest](docs/Model/OtherAddressRequest.md)
 - [OtherAddressResponse](docs/Model/OtherAddressResponse.md)
 - [OtherProducerRequest](docs/Model/OtherProducerRequest.md)
-- [OtherProducerRequestName](docs/Model/OtherProducerRequestName.md)
 - [OtherProducerResponse](docs/Model/OtherProducerResponse.md)
 - [PaginatedType](docs/Model/PaginatedType.md)
 - [PaginationParams](docs/Model/PaginationParams.md)
@@ -248,40 +332,41 @@ Class | Method | HTTP request | Description
 - [PermitOrOtherObligationServiceRequestLanguageVersions](docs/Model/PermitOrOtherObligationServiceRequestLanguageVersions.md)
 - [PermitOrOtherObligationServiceResponse](docs/Model/PermitOrOtherObligationServiceResponse.md)
 - [PermitOrOtherObligationServiceWithExternalIdRequest](docs/Model/PermitOrOtherObligationServiceWithExternalIdRequest.md)
-- [PhoneChannelLanguageVersionRequest](docs/Model/PhoneChannelLanguageVersionRequest.md)
 - [PhoneChannelLanguageVersionResponse](docs/Model/PhoneChannelLanguageVersionResponse.md)
-- [PhoneChannelLanguageVersionsRequest](docs/Model/PhoneChannelLanguageVersionsRequest.md)
 - [PhoneChannelLanguageVersionsResponse](docs/Model/PhoneChannelLanguageVersionsResponse.md)
 - [PhoneChannelResponse](docs/Model/PhoneChannelResponse.md)
-- [PhoneChannelType](docs/Model/PhoneChannelType.md)
 - [PhoneChargeType](docs/Model/PhoneChargeType.md)
 - [PhoneNumberRequest](docs/Model/PhoneNumberRequest.md)
 - [PhoneNumberResponse](docs/Model/PhoneNumberResponse.md)
+- [PostConnectionRequest](docs/Model/PostConnectionRequest.md)
+- [PostEServiceChannelExternalIdRequest](docs/Model/PostEServiceChannelExternalIdRequest.md)
 - [PostEServiceChannelRequest](docs/Model/PostEServiceChannelRequest.md)
 - [PostMainOrganizationExternalIdRequest](docs/Model/PostMainOrganizationExternalIdRequest.md)
 - [PostMainOrganizationRequest](docs/Model/PostMainOrganizationRequest.md)
+- [PostOfficeBoxAddressRequest](docs/Model/PostOfficeBoxAddressRequest.md)
+- [PostOfficeBoxAddressRequestAdditionalInformation](docs/Model/PostOfficeBoxAddressRequestAdditionalInformation.md)
+- [PostOfficeBoxAddressRequestPostOfficeBox](docs/Model/PostOfficeBoxAddressRequestPostOfficeBox.md)
 - [PostOfficeBoxAddressResponse](docs/Model/PostOfficeBoxAddressResponse.md)
 - [PostOfficeBoxDeliveryAddress](docs/Model/PostOfficeBoxDeliveryAddress.md)
 - [PostOfficeBoxDeliveryAddressRequest](docs/Model/PostOfficeBoxDeliveryAddressRequest.md)
-- [PostOfficeBoxDeliveryAddressRequestAdditionalInformation](docs/Model/PostOfficeBoxDeliveryAddressRequestAdditionalInformation.md)
-- [PostOfficeBoxDeliveryAddressRequestPostOfficeBox](docs/Model/PostOfficeBoxDeliveryAddressRequestPostOfficeBox.md)
 - [PostOfficeBoxDeliveryAddressRequestRecipient](docs/Model/PostOfficeBoxDeliveryAddressRequestRecipient.md)
 - [PostOrganizationLanguageVersion](docs/Model/PostOrganizationLanguageVersion.md)
 - [PostOrganizationLanguageVersionContactEmailsInner](docs/Model/PostOrganizationLanguageVersionContactEmailsInner.md)
 - [PostOrganizationLanguageVersionContactWebPagesInner](docs/Model/PostOrganizationLanguageVersionContactWebPagesInner.md)
-- [PostPhoneChannelRequest](docs/Model/PostPhoneChannelRequest.md)
+- [PostPrintableFormChannelExternalIdRequest](docs/Model/PostPrintableFormChannelExternalIdRequest.md)
 - [PostPrintableFormChannelRequest](docs/Model/PostPrintableFormChannelRequest.md)
+- [PostServiceLocationChannelExternalIdRequest](docs/Model/PostServiceLocationChannelExternalIdRequest.md)
 - [PostServiceLocationChannelRequest](docs/Model/PostServiceLocationChannelRequest.md)
 - [PostServiceRequest](docs/Model/PostServiceRequest.md)
-- [PostSubOrganizationExternalIdRequest](docs/Model/PostSubOrganizationExternalIdRequest.md)
-- [PostSubOrganizationExternalIdRequestEInvoiceAddressesInner](docs/Model/PostSubOrganizationExternalIdRequestEInvoiceAddressesInner.md)
-- [PostSubOrganizationExternalIdRequestEInvoiceAddressesInnerAdditionalInformation](docs/Model/PostSubOrganizationExternalIdRequestEInvoiceAddressesInnerAdditionalInformation.md)
+- [PostSubOrganizationExternalIdReques](docs/Model/PostSubOrganizationExternalIdReques.md)
 - [PostSubOrganizationRequest](docs/Model/PostSubOrganizationRequest.md)
-- [PostSubOrganizationRequestEInvoiceAddressesInner](docs/Model/PostSubOrganizationRequestEInvoiceAddressesInner.md)
-- [PostSubOrganizationRequestEInvoiceAddressesInnerAdditionalInformation](docs/Model/PostSubOrganizationRequestEInvoiceAddressesInnerAdditionalInformation.md)
+- [PostTelephoneChannelExternalIdRequest](docs/Model/PostTelephoneChannelExternalIdRequest.md)
+- [PostTelephoneChannelRequest](docs/Model/PostTelephoneChannelRequest.md)
+- [PostWebPageChannelExternalIdRequest](docs/Model/PostWebPageChannelExternalIdRequest.md)
 - [PostWebPageChannelRequest](docs/Model/PostWebPageChannelRequest.md)
 - [PostalCode](docs/Model/PostalCode.md)
 - [PostalCodeResponse](docs/Model/PostalCodeResponse.md)
+- [PostiAddressSourceResponse](docs/Model/PostiAddressSourceResponse.md)
 - [PrintableFormChannelLanguageVersionRequest](docs/Model/PrintableFormChannelLanguageVersionRequest.md)
 - [PrintableFormChannelLanguageVersionRequestFormFilesInner](docs/Model/PrintableFormChannelLanguageVersionRequestFormFilesInner.md)
 - [PrintableFormChannelLanguageVersionResponse](docs/Model/PrintableFormChannelLanguageVersionResponse.md)
@@ -290,6 +375,9 @@ Class | Method | HTTP request | Description
 - [PrintableFormChannelLanguageVersionsResponse](docs/Model/PrintableFormChannelLanguageVersionsResponse.md)
 - [PrintableFormChannelResponse](docs/Model/PrintableFormChannelResponse.md)
 - [PrintableFormChannelType](docs/Model/PrintableFormChannelType.md)
+- [PrintableFormDeliveryInformationType](docs/Model/PrintableFormDeliveryInformationType.md)
+- [PrintableFormPostOfficeBoxType](docs/Model/PrintableFormPostOfficeBoxType.md)
+- [PrintableFormStreetAddressType](docs/Model/PrintableFormStreetAddressType.md)
 - [ProblemDetailsNotFoundType](docs/Model/ProblemDetailsNotFoundType.md)
 - [ProblemDetailsType](docs/Model/ProblemDetailsType.md)
 - [ProblemDetailsWithErrorsType](docs/Model/ProblemDetailsWithErrorsType.md)
@@ -307,12 +395,22 @@ Class | Method | HTTP request | Description
 - [ProfessionalQualificationServiceWithExternalIdRequest](docs/Model/ProfessionalQualificationServiceWithExternalIdRequest.md)
 - [ProfessionalQualificationsLanguageVersionResponse](docs/Model/ProfessionalQualificationsLanguageVersionResponse.md)
 - [PublishingTimeFilterParams](docs/Model/PublishingTimeFilterParams.md)
+- [PutConnectionRequest](docs/Model/PutConnectionRequest.md)
+- [PutEServiceChannelRequestSchema](docs/Model/PutEServiceChannelRequestSchema.md)
 - [PutMainOrganizationRequest](docs/Model/PutMainOrganizationRequest.md)
+- [PutPrintableFormChannelRequestSchema](docs/Model/PutPrintableFormChannelRequestSchema.md)
+- [PutServiceLocationChannelRequestSchema](docs/Model/PutServiceLocationChannelRequestSchema.md)
 - [PutServiceRequest](docs/Model/PutServiceRequest.md)
 - [PutSubOrganizationRequest](docs/Model/PutSubOrganizationRequest.md)
+- [PutTelephoneChannelRequestSchema](docs/Model/PutTelephoneChannelRequestSchema.md)
+- [PutWebPageChannelRequest](docs/Model/PutWebPageChannelRequest.md)
 - [RegionCode](docs/Model/RegionCode.md)
 - [RegionCodeResponse](docs/Model/RegionCodeResponse.md)
+- [RegionalMainOrganizationExternalIdRequest](docs/Model/RegionalMainOrganizationExternalIdRequest.md)
+- [RegionalMainOrganizationRequest](docs/Model/RegionalMainOrganizationRequest.md)
 - [RegionalOrganizationResponse](docs/Model/RegionalOrganizationResponse.md)
+- [RegionalSubOrganizationExternalIdRequest](docs/Model/RegionalSubOrganizationExternalIdRequest.md)
+- [RegionalSubOrganizationRequest](docs/Model/RegionalSubOrganizationRequest.md)
 - [RepetitionEveryYear](docs/Model/RepetitionEveryYear.md)
 - [RepetitionInSelectedYears](docs/Model/RepetitionInSelectedYears.md)
 - [RepetitionType](docs/Model/RepetitionType.md)
@@ -328,10 +426,13 @@ Class | Method | HTTP request | Description
 - [ServiceClassesResponse](docs/Model/ServiceClassesResponse.md)
 - [ServiceClassificationFilterParms](docs/Model/ServiceClassificationFilterParms.md)
 - [ServiceCollectionFilterParams](docs/Model/ServiceCollectionFilterParams.md)
-- [ServiceCollectionItemResponse](docs/Model/ServiceCollectionItemResponse.md)
+- [ServiceCollectionItem](docs/Model/ServiceCollectionItem.md)
+- [ServiceCollectionLanguageVersionRequest](docs/Model/ServiceCollectionLanguageVersionRequest.md)
 - [ServiceCollectionLanguageVersionResponse](docs/Model/ServiceCollectionLanguageVersionResponse.md)
+- [ServiceCollectionLanguageVersionsRequest](docs/Model/ServiceCollectionLanguageVersionsRequest.md)
 - [ServiceCollectionLanguageVersionsResponse](docs/Model/ServiceCollectionLanguageVersionsResponse.md)
 - [ServiceCollectionListingResponse](docs/Model/ServiceCollectionListingResponse.md)
+- [ServiceCollectionRequest](docs/Model/ServiceCollectionRequest.md)
 - [ServiceCollectionResponse](docs/Model/ServiceCollectionResponse.md)
 - [ServiceCollectionSearchRequest](docs/Model/ServiceCollectionSearchRequest.md)
 - [ServiceCollectionSearchResponse](docs/Model/ServiceCollectionSearchResponse.md)
@@ -340,11 +441,13 @@ Class | Method | HTTP request | Description
 - [ServiceHoursResponse](docs/Model/ServiceHoursResponse.md)
 - [ServiceLanguage](docs/Model/ServiceLanguage.md)
 - [ServiceLocationChannelContactAddresses](docs/Model/ServiceLocationChannelContactAddresses.md)
+- [ServiceLocationChannelContactAddressesRequest](docs/Model/ServiceLocationChannelContactAddressesRequest.md)
 - [ServiceLocationChannelLanguageVersionRequest](docs/Model/ServiceLocationChannelLanguageVersionRequest.md)
 - [ServiceLocationChannelLanguageVersionResponse](docs/Model/ServiceLocationChannelLanguageVersionResponse.md)
 - [ServiceLocationChannelLanguageVersionsRequest](docs/Model/ServiceLocationChannelLanguageVersionsRequest.md)
 - [ServiceLocationChannelLanguageVersionsResponse](docs/Model/ServiceLocationChannelLanguageVersionsResponse.md)
 - [ServiceLocationChannelLocation](docs/Model/ServiceLocationChannelLocation.md)
+- [ServiceLocationChannelLocationRequest](docs/Model/ServiceLocationChannelLocationRequest.md)
 - [ServiceLocationChannelResponse](docs/Model/ServiceLocationChannelResponse.md)
 - [ServiceLocationChannelType](docs/Model/ServiceLocationChannelType.md)
 - [ServiceResponse](docs/Model/ServiceResponse.md)
@@ -364,15 +467,29 @@ Class | Method | HTTP request | Description
 - [SignatureRequiredRequest](docs/Model/SignatureRequiredRequest.md)
 - [SmsNumberRequest](docs/Model/SmsNumberRequest.md)
 - [SmsNumberResponse](docs/Model/SmsNumberResponse.md)
+- [StateMainOrganizationExternalIdRequest](docs/Model/StateMainOrganizationExternalIdRequest.md)
+- [StateMainOrganizationRequest](docs/Model/StateMainOrganizationRequest.md)
+- [StateMainOrganizationRequestEInvoiceAddressesInner](docs/Model/StateMainOrganizationRequestEInvoiceAddressesInner.md)
 - [StateOrganizationResponse](docs/Model/StateOrganizationResponse.md)
+- [StateSubOrganizationExternalIdRequest](docs/Model/StateSubOrganizationExternalIdRequest.md)
+- [StateSubOrganizationRequest](docs/Model/StateSubOrganizationRequest.md)
 - [StreetAddressDeliveryAddress](docs/Model/StreetAddressDeliveryAddress.md)
 - [StreetAddressDeliveryAddressRecipient](docs/Model/StreetAddressDeliveryAddressRecipient.md)
+- [StreetAddressDeliveryAddressRequest](docs/Model/StreetAddressDeliveryAddressRequest.md)
+- [StreetAddressRequest](docs/Model/StreetAddressRequest.md)
+- [StreetAddressRequestStreetName](docs/Model/StreetAddressRequestStreetName.md)
 - [StreetAddressResponse](docs/Model/StreetAddressResponse.md)
 - [StreetAddressWithAccessibilityInformationResponse](docs/Model/StreetAddressWithAccessibilityInformationResponse.md)
+- [SupportContactMethodPriority](docs/Model/SupportContactMethodPriority.md)
+- [SupportContactMethodPriorityRequest](docs/Model/SupportContactMethodPriorityRequest.md)
 - [TargetGroup](docs/Model/TargetGroup.md)
 - [TargetGroupsResponse](docs/Model/TargetGroupsResponse.md)
+- [TelephoneChannelLanguageVersionRequest](docs/Model/TelephoneChannelLanguageVersionRequest.md)
+- [TelephoneChannelLanguageVersionsRequest](docs/Model/TelephoneChannelLanguageVersionsRequest.md)
+- [TelephoneChannelType](docs/Model/TelephoneChannelType.md)
 - [TelephoneNumberRequest](docs/Model/TelephoneNumberRequest.md)
 - [TelephoneNumberResponse](docs/Model/TelephoneNumberResponse.md)
+- [UserEnteredAddressSourceResponse](docs/Model/UserEnteredAddressSourceResponse.md)
 - [ValidationErrorType](docs/Model/ValidationErrorType.md)
 - [VoucherTypesRequest](docs/Model/VoucherTypesRequest.md)
 - [VoucherTypesResponse](docs/Model/VoucherTypesResponse.md)

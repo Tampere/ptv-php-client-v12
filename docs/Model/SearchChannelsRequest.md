@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **published_at_or_after** | **\DateTime** | string, e.g. 2025-09-22T07:32:52.026Z | [optional]
 **organization_content_ids** | **string[]** | Filter by comma separated list of [organization](#tag/organization) content id:s | [optional]
 **service_collection_content_id** | **string** | Content id type | [optional]
+**language_versions** | [**\OpenAPI\Client\Model\LanguageType[]**](LanguageType.md) | Array of language version keys. Language version keys: fi, sv, en, se, smn, sms. | [optional]
+**language_versions_match** | [**\OpenAPI\Client\Model\MatchType**](MatchType.md) |  | [optional]
 **channel_types** | [**\OpenAPI\Client\Model\ChannelType[]**](ChannelType.md) | Search by channel types | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

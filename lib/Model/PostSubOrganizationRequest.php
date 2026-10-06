@@ -43,7 +43,7 @@ use \OpenAPI\Client\ObjectSerializer;
  */
 class PostSubOrganizationRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 {
-    public const DISCRIMINATOR = null;
+    public const DISCRIMINATOR = 'organization_type';
 
     /**
      * The original name of the model.
@@ -58,12 +58,15 @@ class PostSubOrganizationRequest implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $openAPITypes = [
-        'area' => '\OpenAPI\Client\Model\AreaTypesRequest',
-        'language_versions' => '\OpenAPI\Client\Model\LocalizedOrganizationLanguageVersionsRequest',
         'business_id' => 'string',
+        'e_invoice_addresses' => '\OpenAPI\Client\Model\StateMainOrganizationRequestEInvoiceAddressesInner[]',
+        'contact_addresses' => '\OpenAPI\Client\Model\OrganizationContactAddressesRequest',
+        'location' => '\OpenAPI\Client\Model\OrganizationLocationRequest',
+        'language_versions' => '\OpenAPI\Client\Model\LocalizedOrganizationLanguageVersionsRequest',
         'oid' => 'string',
-        'type' => '\OpenAPI\Client\Model\OrganizationType',
-        'e_invoice_addresses' => '\OpenAPI\Client\Model\PostSubOrganizationRequestEInvoiceAddressesInner[]',
+        'contact_method_priority' => '\OpenAPI\Client\Model\OrganizationContactMethodPriorityRequest',
+        'organization_type' => 'string',
+        'area' => '\OpenAPI\Client\Model\AreaTypesRequest',
         'parent_organization_content_id' => 'string'
     ];
 
@@ -75,12 +78,15 @@ class PostSubOrganizationRequest implements ModelInterface, ArrayAccess, \JsonSe
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'area' => null,
-        'language_versions' => null,
         'business_id' => null,
-        'oid' => null,
-        'type' => null,
         'e_invoice_addresses' => null,
+        'contact_addresses' => null,
+        'location' => null,
+        'language_versions' => null,
+        'oid' => null,
+        'contact_method_priority' => null,
+        'organization_type' => null,
+        'area' => null,
         'parent_organization_content_id' => 'uuid'
     ];
 
@@ -90,12 +96,15 @@ class PostSubOrganizationRequest implements ModelInterface, ArrayAccess, \JsonSe
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'area' => false,
-        'language_versions' => false,
         'business_id' => false,
-        'oid' => true,
-        'type' => false,
         'e_invoice_addresses' => false,
+        'contact_addresses' => false,
+        'location' => false,
+        'language_versions' => false,
+        'oid' => false,
+        'contact_method_priority' => false,
+        'organization_type' => false,
+        'area' => false,
         'parent_organization_content_id' => false
     ];
 
@@ -185,12 +194,15 @@ class PostSubOrganizationRequest implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $attributeMap = [
-        'area' => 'area',
-        'language_versions' => 'languageVersions',
         'business_id' => 'businessId',
-        'oid' => 'oid',
-        'type' => 'type',
         'e_invoice_addresses' => 'eInvoiceAddresses',
+        'contact_addresses' => 'contactAddresses',
+        'location' => 'location',
+        'language_versions' => 'languageVersions',
+        'oid' => 'oid',
+        'contact_method_priority' => 'contactMethodPriority',
+        'organization_type' => 'organizationType',
+        'area' => 'area',
         'parent_organization_content_id' => 'parentOrganizationContentId'
     ];
 
@@ -200,12 +212,15 @@ class PostSubOrganizationRequest implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $setters = [
-        'area' => 'setArea',
-        'language_versions' => 'setLanguageVersions',
         'business_id' => 'setBusinessId',
-        'oid' => 'setOid',
-        'type' => 'setType',
         'e_invoice_addresses' => 'setEInvoiceAddresses',
+        'contact_addresses' => 'setContactAddresses',
+        'location' => 'setLocation',
+        'language_versions' => 'setLanguageVersions',
+        'oid' => 'setOid',
+        'contact_method_priority' => 'setContactMethodPriority',
+        'organization_type' => 'setOrganizationType',
+        'area' => 'setArea',
         'parent_organization_content_id' => 'setParentOrganizationContentId'
     ];
 
@@ -215,12 +230,15 @@ class PostSubOrganizationRequest implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $getters = [
-        'area' => 'getArea',
-        'language_versions' => 'getLanguageVersions',
         'business_id' => 'getBusinessId',
-        'oid' => 'getOid',
-        'type' => 'getType',
         'e_invoice_addresses' => 'getEInvoiceAddresses',
+        'contact_addresses' => 'getContactAddresses',
+        'location' => 'getLocation',
+        'language_versions' => 'getLanguageVersions',
+        'oid' => 'getOid',
+        'contact_method_priority' => 'getContactMethodPriority',
+        'organization_type' => 'getOrganizationType',
+        'area' => 'getArea',
         'parent_organization_content_id' => 'getParentOrganizationContentId'
     ];
 
@@ -265,6 +283,21 @@ class PostSubOrganizationRequest implements ModelInterface, ArrayAccess, \JsonSe
         return self::$openAPIModelName;
     }
 
+    public const ORGANIZATION_TYPE_COMPANY = 'Company';
+    public const ORGANIZATION_TYPE_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getOrganizationTypeAllowableValues()
+    {
+        return [
+            self::ORGANIZATION_TYPE_COMPANY,
+            self::ORGANIZATION_TYPE_UNKNOWN_DEFAULT_OPEN_API,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -281,13 +314,19 @@ class PostSubOrganizationRequest implements ModelInterface, ArrayAccess, \JsonSe
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('area', $data ?? [], null);
-        $this->setIfExists('language_versions', $data ?? [], null);
         $this->setIfExists('business_id', $data ?? [], null);
-        $this->setIfExists('oid', $data ?? [], null);
-        $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('e_invoice_addresses', $data ?? [], null);
+        $this->setIfExists('contact_addresses', $data ?? [], null);
+        $this->setIfExists('location', $data ?? [], null);
+        $this->setIfExists('language_versions', $data ?? [], null);
+        $this->setIfExists('oid', $data ?? [], null);
+        $this->setIfExists('contact_method_priority', $data ?? [], null);
+        $this->setIfExists('organization_type', $data ?? [], null);
+        $this->setIfExists('area', $data ?? [], null);
         $this->setIfExists('parent_organization_content_id', $data ?? [], null);
+
+        // Initialize discriminator property with the model name.
+        $this->container['organization_type'] = static::$openAPIModelName;
     }
 
     /**
@@ -317,12 +356,6 @@ class PostSubOrganizationRequest implements ModelInterface, ArrayAccess, \JsonSe
     {
         $invalidProperties = [];
 
-        if ($this->container['area'] === null) {
-            $invalidProperties[] = "'area' can't be null";
-        }
-        if ($this->container['language_versions'] === null) {
-            $invalidProperties[] = "'language_versions' can't be null";
-        }
         if ($this->container['business_id'] === null) {
             $invalidProperties[] = "'business_id' can't be null";
         }
@@ -330,22 +363,46 @@ class PostSubOrganizationRequest implements ModelInterface, ArrayAccess, \JsonSe
             $invalidProperties[] = "invalid value for 'business_id', must be conform to the pattern /^[0-9]{7}-[0-9]{1}$/.";
         }
 
-        if ($this->container['oid'] === null && !$this->isNullableSetToNull('oid')) {
-            $invalidProperties[] = "'oid' is required";
+        if ($this->container['e_invoice_addresses'] === null) {
+            $invalidProperties[] = "'e_invoice_addresses' can't be null";
         }
-        if (!is_null($this->container['oid']) && (mb_strlen($this->container['oid']) > 50)) {
+        if ($this->container['contact_addresses'] === null) {
+            $invalidProperties[] = "'contact_addresses' can't be null";
+        }
+        if ($this->container['location'] === null) {
+            $invalidProperties[] = "'location' can't be null";
+        }
+        if ($this->container['language_versions'] === null) {
+            $invalidProperties[] = "'language_versions' can't be null";
+        }
+        if ($this->container['oid'] === null) {
+            $invalidProperties[] = "'oid' can't be null";
+        }
+        if ((mb_strlen($this->container['oid']) > 50)) {
             $invalidProperties[] = "invalid value for 'oid', the character length must be smaller than or equal to 50.";
         }
 
-        if (!is_null($this->container['oid']) && !preg_match("/^(\\d+\\.)+\\d+$/", $this->container['oid'])) {
+        if (!preg_match("/^(\\d+\\.)+\\d+$/", $this->container['oid'])) {
             $invalidProperties[] = "invalid value for 'oid', must be conform to the pattern /^(\\d+\\.)+\\d+$/.";
         }
 
-        if ($this->container['type'] === null) {
-            $invalidProperties[] = "'type' can't be null";
+        if ($this->container['contact_method_priority'] === null) {
+            $invalidProperties[] = "'contact_method_priority' can't be null";
         }
-        if ($this->container['e_invoice_addresses'] === null) {
-            $invalidProperties[] = "'e_invoice_addresses' can't be null";
+        if ($this->container['organization_type'] === null) {
+            $invalidProperties[] = "'organization_type' can't be null";
+        }
+        $allowedValues = $this->getOrganizationTypeAllowableValues();
+        if (!is_null($this->container['organization_type']) && !in_array($this->container['organization_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'organization_type', must be one of '%s'",
+                $this->container['organization_type'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['area'] === null) {
+            $invalidProperties[] = "'area' can't be null";
         }
         if ($this->container['parent_organization_content_id'] === null) {
             $invalidProperties[] = "'parent_organization_content_id' can't be null";
@@ -364,60 +421,6 @@ class PostSubOrganizationRequest implements ModelInterface, ArrayAccess, \JsonSe
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets area
-     *
-     * @return \OpenAPI\Client\Model\AreaTypesRequest
-     */
-    public function getArea()
-    {
-        return $this->container['area'];
-    }
-
-    /**
-     * Sets area
-     *
-     * @param \OpenAPI\Client\Model\AreaTypesRequest $area area
-     *
-     * @return self
-     */
-    public function setArea($area)
-    {
-        if (is_null($area)) {
-            throw new \InvalidArgumentException('non-nullable area cannot be null');
-        }
-        $this->container['area'] = $area;
-
-        return $this;
-    }
-
-    /**
-     * Gets language_versions
-     *
-     * @return \OpenAPI\Client\Model\LocalizedOrganizationLanguageVersionsRequest
-     */
-    public function getLanguageVersions()
-    {
-        return $this->container['language_versions'];
-    }
-
-    /**
-     * Sets language_versions
-     *
-     * @param \OpenAPI\Client\Model\LocalizedOrganizationLanguageVersionsRequest $language_versions language_versions
-     *
-     * @return self
-     */
-    public function setLanguageVersions($language_versions)
-    {
-        if (is_null($language_versions)) {
-            throw new \InvalidArgumentException('non-nullable language_versions cannot be null');
-        }
-        $this->container['language_versions'] = $language_versions;
-
-        return $this;
-    }
 
     /**
      * Gets business_id
@@ -452,77 +455,9 @@ class PostSubOrganizationRequest implements ModelInterface, ArrayAccess, \JsonSe
     }
 
     /**
-     * Gets oid
-     *
-     * @return string|null
-     */
-    public function getOid()
-    {
-        return $this->container['oid'];
-    }
-
-    /**
-     * Sets oid
-     *
-     * @param string|null $oid oid
-     *
-     * @return self
-     */
-    public function setOid($oid)
-    {
-        if (is_null($oid)) {
-            array_push($this->openAPINullablesSetToNull, 'oid');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('oid', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        if (!is_null($oid) && (mb_strlen($oid) > 50)) {
-            throw new \InvalidArgumentException('invalid length for $oid when calling PostSubOrganizationRequest., must be smaller than or equal to 50.');
-        }
-        if (!is_null($oid) && (!preg_match("/^(\\d+\\.)+\\d+$/", ObjectSerializer::toString($oid)))) {
-            throw new \InvalidArgumentException("invalid value for \$oid when calling PostSubOrganizationRequest., must conform to the pattern /^(\\d+\\.)+\\d+$/.");
-        }
-
-        $this->container['oid'] = $oid;
-
-        return $this;
-    }
-
-    /**
-     * Gets type
-     *
-     * @return \OpenAPI\Client\Model\OrganizationType
-     */
-    public function getType()
-    {
-        return $this->container['type'];
-    }
-
-    /**
-     * Sets type
-     *
-     * @param \OpenAPI\Client\Model\OrganizationType $type type
-     *
-     * @return self
-     */
-    public function setType($type)
-    {
-        if (is_null($type)) {
-            throw new \InvalidArgumentException('non-nullable type cannot be null');
-        }
-        $this->container['type'] = $type;
-
-        return $this;
-    }
-
-    /**
      * Gets e_invoice_addresses
      *
-     * @return \OpenAPI\Client\Model\PostSubOrganizationRequestEInvoiceAddressesInner[]
+     * @return \OpenAPI\Client\Model\StateMainOrganizationRequestEInvoiceAddressesInner[]
      */
     public function getEInvoiceAddresses()
     {
@@ -532,7 +467,7 @@ class PostSubOrganizationRequest implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets e_invoice_addresses
      *
-     * @param \OpenAPI\Client\Model\PostSubOrganizationRequestEInvoiceAddressesInner[] $e_invoice_addresses e_invoice_addresses
+     * @param \OpenAPI\Client\Model\StateMainOrganizationRequestEInvoiceAddressesInner[] $e_invoice_addresses e_invoice_addresses
      *
      * @return self
      */
@@ -542,6 +477,206 @@ class PostSubOrganizationRequest implements ModelInterface, ArrayAccess, \JsonSe
             throw new \InvalidArgumentException('non-nullable e_invoice_addresses cannot be null');
         }
         $this->container['e_invoice_addresses'] = $e_invoice_addresses;
+
+        return $this;
+    }
+
+    /**
+     * Gets contact_addresses
+     *
+     * @return \OpenAPI\Client\Model\OrganizationContactAddressesRequest
+     */
+    public function getContactAddresses()
+    {
+        return $this->container['contact_addresses'];
+    }
+
+    /**
+     * Sets contact_addresses
+     *
+     * @param \OpenAPI\Client\Model\OrganizationContactAddressesRequest $contact_addresses contact_addresses
+     *
+     * @return self
+     */
+    public function setContactAddresses($contact_addresses)
+    {
+        if (is_null($contact_addresses)) {
+            throw new \InvalidArgumentException('non-nullable contact_addresses cannot be null');
+        }
+        $this->container['contact_addresses'] = $contact_addresses;
+
+        return $this;
+    }
+
+    /**
+     * Gets location
+     *
+     * @return \OpenAPI\Client\Model\OrganizationLocationRequest
+     */
+    public function getLocation()
+    {
+        return $this->container['location'];
+    }
+
+    /**
+     * Sets location
+     *
+     * @param \OpenAPI\Client\Model\OrganizationLocationRequest $location location
+     *
+     * @return self
+     */
+    public function setLocation($location)
+    {
+        if (is_null($location)) {
+            throw new \InvalidArgumentException('non-nullable location cannot be null');
+        }
+        $this->container['location'] = $location;
+
+        return $this;
+    }
+
+    /**
+     * Gets language_versions
+     *
+     * @return \OpenAPI\Client\Model\LocalizedOrganizationLanguageVersionsRequest
+     */
+    public function getLanguageVersions()
+    {
+        return $this->container['language_versions'];
+    }
+
+    /**
+     * Sets language_versions
+     *
+     * @param \OpenAPI\Client\Model\LocalizedOrganizationLanguageVersionsRequest $language_versions language_versions
+     *
+     * @return self
+     */
+    public function setLanguageVersions($language_versions)
+    {
+        if (is_null($language_versions)) {
+            throw new \InvalidArgumentException('non-nullable language_versions cannot be null');
+        }
+        $this->container['language_versions'] = $language_versions;
+
+        return $this;
+    }
+
+    /**
+     * Gets oid
+     *
+     * @return string
+     */
+    public function getOid()
+    {
+        return $this->container['oid'];
+    }
+
+    /**
+     * Sets oid
+     *
+     * @param string $oid oid
+     *
+     * @return self
+     */
+    public function setOid($oid)
+    {
+        if (is_null($oid)) {
+            throw new \InvalidArgumentException('non-nullable oid cannot be null');
+        }
+        if ((mb_strlen($oid) > 50)) {
+            throw new \InvalidArgumentException('invalid length for $oid when calling PostSubOrganizationRequest., must be smaller than or equal to 50.');
+        }
+        if ((!preg_match("/^(\\d+\\.)+\\d+$/", ObjectSerializer::toString($oid)))) {
+            throw new \InvalidArgumentException("invalid value for \$oid when calling PostSubOrganizationRequest., must conform to the pattern /^(\\d+\\.)+\\d+$/.");
+        }
+
+        $this->container['oid'] = $oid;
+
+        return $this;
+    }
+
+    /**
+     * Gets contact_method_priority
+     *
+     * @return \OpenAPI\Client\Model\OrganizationContactMethodPriorityRequest
+     */
+    public function getContactMethodPriority()
+    {
+        return $this->container['contact_method_priority'];
+    }
+
+    /**
+     * Sets contact_method_priority
+     *
+     * @param \OpenAPI\Client\Model\OrganizationContactMethodPriorityRequest $contact_method_priority contact_method_priority
+     *
+     * @return self
+     */
+    public function setContactMethodPriority($contact_method_priority)
+    {
+        if (is_null($contact_method_priority)) {
+            throw new \InvalidArgumentException('non-nullable contact_method_priority cannot be null');
+        }
+        $this->container['contact_method_priority'] = $contact_method_priority;
+
+        return $this;
+    }
+
+    /**
+     * Gets organization_type
+     *
+     * @return string
+     */
+    public function getOrganizationType()
+    {
+        return $this->container['organization_type'];
+    }
+
+    /**
+     * Sets organization_type
+     *
+     * @param string $organization_type organization_type
+     *
+     * @return self
+     */
+    public function setOrganizationType($organization_type)
+    {
+        if (is_null($organization_type)) {
+            throw new \InvalidArgumentException('non-nullable organization_type cannot be null');
+        }
+        $allowedValues = $this->getOrganizationTypeAllowableValues();
+        if (!in_array($organization_type, $allowedValues, true)) {
+            $organization_type = self::ORGANIZATION_TYPE_UNKNOWN_DEFAULT_OPEN_API;
+        }
+        $this->container['organization_type'] = $organization_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets area
+     *
+     * @return \OpenAPI\Client\Model\AreaTypesRequest
+     */
+    public function getArea()
+    {
+        return $this->container['area'];
+    }
+
+    /**
+     * Sets area
+     *
+     * @param \OpenAPI\Client\Model\AreaTypesRequest $area area
+     *
+     * @return self
+     */
+    public function setArea($area)
+    {
+        if (is_null($area)) {
+            throw new \InvalidArgumentException('non-nullable area cannot be null');
+        }
+        $this->container['area'] = $area;
 
         return $this;
     }

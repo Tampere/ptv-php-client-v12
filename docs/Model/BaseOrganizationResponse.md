@@ -14,5 +14,6 @@ Name | Type | Description | Notes
 **published_at** | **\DateTime** | string, e.g. 2025-09-22T07:32:52.026Z |
 **contact_addresses** | [**\OpenAPI\Client\Model\BaseOrganizationResponseContactAddresses**](BaseOrganizationResponseContactAddresses.md) |  |
 **location** | [**\OpenAPI\Client\Model\BaseOrganizationResponseLocation**](BaseOrganizationResponseLocation.md) |  |
+**contact_method_priority** | [**\OpenAPI\Client\Model\OrganizationContactMethodPriority[]**](OrganizationContactMethodPriority.md) | Organization contact method priority response |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

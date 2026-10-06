@@ -68,6 +68,8 @@ class SearchOrganizationsRequest implements ModelInterface, ArrayAccess, \JsonSe
         'regions_match' => '\OpenAPI\Client\Model\MatchType',
         'wellbeing_services_counties_match' => '\OpenAPI\Client\Model\MatchType',
         'published_at_or_after' => '\DateTime',
+        'language_versions' => '\OpenAPI\Client\Model\LanguageType[]',
+        'language_versions_match' => '\OpenAPI\Client\Model\MatchType',
         'business_ids' => 'string[]',
         'organization_types' => '\OpenAPI\Client\Model\OrganizationType[]'
     ];
@@ -90,6 +92,8 @@ class SearchOrganizationsRequest implements ModelInterface, ArrayAccess, \JsonSe
         'regions_match' => null,
         'wellbeing_services_counties_match' => null,
         'published_at_or_after' => 'date-time',
+        'language_versions' => null,
+        'language_versions_match' => null,
         'business_ids' => null,
         'organization_types' => null
     ];
@@ -110,6 +114,8 @@ class SearchOrganizationsRequest implements ModelInterface, ArrayAccess, \JsonSe
         'regions_match' => false,
         'wellbeing_services_counties_match' => false,
         'published_at_or_after' => false,
+        'language_versions' => false,
+        'language_versions_match' => false,
         'business_ids' => false,
         'organization_types' => false
     ];
@@ -210,6 +216,8 @@ class SearchOrganizationsRequest implements ModelInterface, ArrayAccess, \JsonSe
         'regions_match' => 'regionsMatch',
         'wellbeing_services_counties_match' => 'wellbeingServicesCountiesMatch',
         'published_at_or_after' => 'publishedAtOrAfter',
+        'language_versions' => 'languageVersions',
+        'language_versions_match' => 'languageVersionsMatch',
         'business_ids' => 'businessIds',
         'organization_types' => 'organizationTypes'
     ];
@@ -230,6 +238,8 @@ class SearchOrganizationsRequest implements ModelInterface, ArrayAccess, \JsonSe
         'regions_match' => 'setRegionsMatch',
         'wellbeing_services_counties_match' => 'setWellbeingServicesCountiesMatch',
         'published_at_or_after' => 'setPublishedAtOrAfter',
+        'language_versions' => 'setLanguageVersions',
+        'language_versions_match' => 'setLanguageVersionsMatch',
         'business_ids' => 'setBusinessIds',
         'organization_types' => 'setOrganizationTypes'
     ];
@@ -250,6 +260,8 @@ class SearchOrganizationsRequest implements ModelInterface, ArrayAccess, \JsonSe
         'regions_match' => 'getRegionsMatch',
         'wellbeing_services_counties_match' => 'getWellbeingServicesCountiesMatch',
         'published_at_or_after' => 'getPublishedAtOrAfter',
+        'language_versions' => 'getLanguageVersions',
+        'language_versions_match' => 'getLanguageVersionsMatch',
         'business_ids' => 'getBusinessIds',
         'organization_types' => 'getOrganizationTypes'
     ];
@@ -340,6 +352,8 @@ class SearchOrganizationsRequest implements ModelInterface, ArrayAccess, \JsonSe
         $this->setIfExists('regions_match', $data ?? [], null);
         $this->setIfExists('wellbeing_services_counties_match', $data ?? [], null);
         $this->setIfExists('published_at_or_after', $data ?? [], null);
+        $this->setIfExists('language_versions', $data ?? [], null);
+        $this->setIfExists('language_versions_match', $data ?? [], null);
         $this->setIfExists('business_ids', $data ?? [], null);
         $this->setIfExists('organization_types', $data ?? [], null);
     }
@@ -412,6 +426,10 @@ class SearchOrganizationsRequest implements ModelInterface, ArrayAccess, \JsonSe
 
         if (!is_null($this->container['wellbeing_services_counties']) && (count($this->container['wellbeing_services_counties']) > 20)) {
             $invalidProperties[] = "invalid value for 'wellbeing_services_counties', number of items must be less than or equal to 20.";
+        }
+
+        if (!is_null($this->container['language_versions']) && (count($this->container['language_versions']) < 1)) {
+            $invalidProperties[] = "invalid value for 'language_versions', number of items must be greater than or equal to 1.";
         }
 
         if (!is_null($this->container['business_ids']) && (count($this->container['business_ids']) > 20)) {
@@ -731,6 +749,65 @@ class SearchOrganizationsRequest implements ModelInterface, ArrayAccess, \JsonSe
             throw new \InvalidArgumentException('non-nullable published_at_or_after cannot be null');
         }
         $this->container['published_at_or_after'] = $published_at_or_after;
+
+        return $this;
+    }
+
+    /**
+     * Gets language_versions
+     *
+     * @return \OpenAPI\Client\Model\LanguageType[]|null
+     */
+    public function getLanguageVersions()
+    {
+        return $this->container['language_versions'];
+    }
+
+    /**
+     * Sets language_versions
+     *
+     * @param \OpenAPI\Client\Model\LanguageType[]|null $language_versions Array of language version keys. Language version keys: fi, sv, en, se, smn, sms.
+     *
+     * @return self
+     */
+    public function setLanguageVersions($language_versions)
+    {
+        if (is_null($language_versions)) {
+            throw new \InvalidArgumentException('non-nullable language_versions cannot be null');
+        }
+
+
+        if ((count($language_versions) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $language_versions when calling SearchOrganizationsRequest., number of items must be greater than or equal to 1.');
+        }
+        $this->container['language_versions'] = $language_versions;
+
+        return $this;
+    }
+
+    /**
+     * Gets language_versions_match
+     *
+     * @return \OpenAPI\Client\Model\MatchType|null
+     */
+    public function getLanguageVersionsMatch()
+    {
+        return $this->container['language_versions_match'];
+    }
+
+    /**
+     * Sets language_versions_match
+     *
+     * @param \OpenAPI\Client\Model\MatchType|null $language_versions_match language_versions_match
+     *
+     * @return self
+     */
+    public function setLanguageVersionsMatch($language_versions_match)
+    {
+        if (is_null($language_versions_match)) {
+            throw new \InvalidArgumentException('non-nullable language_versions_match cannot be null');
+        }
+        $this->container['language_versions_match'] = $language_versions_match;
 
         return $this;
     }

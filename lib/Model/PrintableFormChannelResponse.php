@@ -67,7 +67,8 @@ class PrintableFormChannelResponse implements ModelInterface, ArrayAccess, \Json
         'published_at' => '\DateTime',
         'service_channel_type' => '\OpenAPI\Client\Model\PrintableFormChannelType',
         'language_versions' => '\OpenAPI\Client\Model\PrintableFormChannelLanguageVersionsResponse',
-        'delivery_addresses' => '\OpenAPI\Client\Model\DeliveryAddress[]'
+        'delivery_addresses' => '\OpenAPI\Client\Model\DeliveryAddress[]',
+        'support_contact_method_priority' => '\OpenAPI\Client\Model\SupportContactMethodPriority[]'
     ];
 
     /**
@@ -87,7 +88,8 @@ class PrintableFormChannelResponse implements ModelInterface, ArrayAccess, \Json
         'published_at' => 'date-time',
         'service_channel_type' => null,
         'language_versions' => null,
-        'delivery_addresses' => null
+        'delivery_addresses' => null,
+        'support_contact_method_priority' => null
     ];
 
     /**
@@ -105,7 +107,8 @@ class PrintableFormChannelResponse implements ModelInterface, ArrayAccess, \Json
         'published_at' => true,
         'service_channel_type' => false,
         'language_versions' => false,
-        'delivery_addresses' => false
+        'delivery_addresses' => false,
+        'support_contact_method_priority' => false
     ];
 
     /**
@@ -203,7 +206,8 @@ class PrintableFormChannelResponse implements ModelInterface, ArrayAccess, \Json
         'published_at' => 'publishedAt',
         'service_channel_type' => 'serviceChannelType',
         'language_versions' => 'languageVersions',
-        'delivery_addresses' => 'deliveryAddresses'
+        'delivery_addresses' => 'deliveryAddresses',
+        'support_contact_method_priority' => 'supportContactMethodPriority'
     ];
 
     /**
@@ -221,7 +225,8 @@ class PrintableFormChannelResponse implements ModelInterface, ArrayAccess, \Json
         'published_at' => 'setPublishedAt',
         'service_channel_type' => 'setServiceChannelType',
         'language_versions' => 'setLanguageVersions',
-        'delivery_addresses' => 'setDeliveryAddresses'
+        'delivery_addresses' => 'setDeliveryAddresses',
+        'support_contact_method_priority' => 'setSupportContactMethodPriority'
     ];
 
     /**
@@ -239,7 +244,8 @@ class PrintableFormChannelResponse implements ModelInterface, ArrayAccess, \Json
         'published_at' => 'getPublishedAt',
         'service_channel_type' => 'getServiceChannelType',
         'language_versions' => 'getLanguageVersions',
-        'delivery_addresses' => 'getDeliveryAddresses'
+        'delivery_addresses' => 'getDeliveryAddresses',
+        'support_contact_method_priority' => 'getSupportContactMethodPriority'
     ];
 
     /**
@@ -309,6 +315,7 @@ class PrintableFormChannelResponse implements ModelInterface, ArrayAccess, \Json
         $this->setIfExists('service_channel_type', $data ?? [], null);
         $this->setIfExists('language_versions', $data ?? [], null);
         $this->setIfExists('delivery_addresses', $data ?? [], null);
+        $this->setIfExists('support_contact_method_priority', $data ?? [], null);
     }
 
     /**
@@ -364,6 +371,9 @@ class PrintableFormChannelResponse implements ModelInterface, ArrayAccess, \Json
         }
         if ($this->container['delivery_addresses'] === null) {
             $invalidProperties[] = "'delivery_addresses' can't be null";
+        }
+        if ($this->container['support_contact_method_priority'] === null) {
+            $invalidProperties[] = "'support_contact_method_priority' can't be null";
         }
         return $invalidProperties;
     }
@@ -667,6 +677,33 @@ class PrintableFormChannelResponse implements ModelInterface, ArrayAccess, \Json
             throw new \InvalidArgumentException('non-nullable delivery_addresses cannot be null');
         }
         $this->container['delivery_addresses'] = $delivery_addresses;
+
+        return $this;
+    }
+
+    /**
+     * Gets support_contact_method_priority
+     *
+     * @return \OpenAPI\Client\Model\SupportContactMethodPriority[]
+     */
+    public function getSupportContactMethodPriority()
+    {
+        return $this->container['support_contact_method_priority'];
+    }
+
+    /**
+     * Sets support_contact_method_priority
+     *
+     * @param \OpenAPI\Client\Model\SupportContactMethodPriority[] $support_contact_method_priority Support contact method priority response
+     *
+     * @return self
+     */
+    public function setSupportContactMethodPriority($support_contact_method_priority)
+    {
+        if (is_null($support_contact_method_priority)) {
+            throw new \InvalidArgumentException('non-nullable support_contact_method_priority cannot be null');
+        }
+        $this->container['support_contact_method_priority'] = $support_contact_method_priority;
 
         return $this;
     }

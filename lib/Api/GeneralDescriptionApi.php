@@ -139,15 +139,16 @@ class GeneralDescriptionApi
      * @param  int $page Pagination page (required)
      * @param  int $page_size Pagination page size (required)
      * @param  \DateTime $archived_at_or_after archived_at_or_after (required)
+     * @param  string[]|null $organization_content_ids Filter by comma separated list of [organization](#tag/organization) content id:s (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archivedGeneralDescriptions'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\ArchivedEntitiesResponse|\OpenAPI\Client\Model\ProblemDetailsWithErrorsType|\OpenAPI\Client\Model\ProblemDetailsType
      */
-    public function archivedGeneralDescriptions($page, $page_size, $archived_at_or_after, string $contentType = self::contentTypes['archivedGeneralDescriptions'][0])
+    public function archivedGeneralDescriptions($page, $page_size, $archived_at_or_after, $organization_content_ids = null, string $contentType = self::contentTypes['archivedGeneralDescriptions'][0])
     {
-        list($response) = $this->archivedGeneralDescriptionsWithHttpInfo($page, $page_size, $archived_at_or_after, $contentType);
+        list($response) = $this->archivedGeneralDescriptionsWithHttpInfo($page, $page_size, $archived_at_or_after, $organization_content_ids, $contentType);
         return $response;
     }
 
@@ -159,15 +160,16 @@ class GeneralDescriptionApi
      * @param  int $page Pagination page (required)
      * @param  int $page_size Pagination page size (required)
      * @param  \DateTime $archived_at_or_after (required)
+     * @param  string[]|null $organization_content_ids Filter by comma separated list of [organization](#tag/organization) content id:s (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archivedGeneralDescriptions'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\ArchivedEntitiesResponse|\OpenAPI\Client\Model\ProblemDetailsWithErrorsType|\OpenAPI\Client\Model\ProblemDetailsType, HTTP status code, HTTP response headers (array of strings)
      */
-    public function archivedGeneralDescriptionsWithHttpInfo($page, $page_size, $archived_at_or_after, string $contentType = self::contentTypes['archivedGeneralDescriptions'][0])
+    public function archivedGeneralDescriptionsWithHttpInfo($page, $page_size, $archived_at_or_after, $organization_content_ids = null, string $contentType = self::contentTypes['archivedGeneralDescriptions'][0])
     {
-        $request = $this->archivedGeneralDescriptionsRequest($page, $page_size, $archived_at_or_after, $contentType);
+        $request = $this->archivedGeneralDescriptionsRequest($page, $page_size, $archived_at_or_after, $organization_content_ids, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -274,14 +276,15 @@ class GeneralDescriptionApi
      * @param  int $page Pagination page (required)
      * @param  int $page_size Pagination page size (required)
      * @param  \DateTime $archived_at_or_after (required)
+     * @param  string[]|null $organization_content_ids Filter by comma separated list of [organization](#tag/organization) content id:s (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archivedGeneralDescriptions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function archivedGeneralDescriptionsAsync($page, $page_size, $archived_at_or_after, string $contentType = self::contentTypes['archivedGeneralDescriptions'][0])
+    public function archivedGeneralDescriptionsAsync($page, $page_size, $archived_at_or_after, $organization_content_ids = null, string $contentType = self::contentTypes['archivedGeneralDescriptions'][0])
     {
-        return $this->archivedGeneralDescriptionsAsyncWithHttpInfo($page, $page_size, $archived_at_or_after, $contentType)
+        return $this->archivedGeneralDescriptionsAsyncWithHttpInfo($page, $page_size, $archived_at_or_after, $organization_content_ids, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -297,15 +300,16 @@ class GeneralDescriptionApi
      * @param  int $page Pagination page (required)
      * @param  int $page_size Pagination page size (required)
      * @param  \DateTime $archived_at_or_after (required)
+     * @param  string[]|null $organization_content_ids Filter by comma separated list of [organization](#tag/organization) content id:s (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archivedGeneralDescriptions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function archivedGeneralDescriptionsAsyncWithHttpInfo($page, $page_size, $archived_at_or_after, string $contentType = self::contentTypes['archivedGeneralDescriptions'][0])
+    public function archivedGeneralDescriptionsAsyncWithHttpInfo($page, $page_size, $archived_at_or_after, $organization_content_ids = null, string $contentType = self::contentTypes['archivedGeneralDescriptions'][0])
     {
         $returnType = '\OpenAPI\Client\Model\ArchivedEntitiesResponse';
-        $request = $this->archivedGeneralDescriptionsRequest($page, $page_size, $archived_at_or_after, $contentType);
+        $request = $this->archivedGeneralDescriptionsRequest($page, $page_size, $archived_at_or_after, $organization_content_ids, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -349,12 +353,13 @@ class GeneralDescriptionApi
      * @param  int $page Pagination page (required)
      * @param  int $page_size Pagination page size (required)
      * @param  \DateTime $archived_at_or_after (required)
+     * @param  string[]|null $organization_content_ids Filter by comma separated list of [organization](#tag/organization) content id:s (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archivedGeneralDescriptions'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function archivedGeneralDescriptionsRequest($page, $page_size, $archived_at_or_after, string $contentType = self::contentTypes['archivedGeneralDescriptions'][0])
+    public function archivedGeneralDescriptionsRequest($page, $page_size, $archived_at_or_after, $organization_content_ids = null, string $contentType = self::contentTypes['archivedGeneralDescriptions'][0])
     {
 
         // verify the required parameter 'page' is set
@@ -390,6 +395,10 @@ class GeneralDescriptionApi
             );
         }
 
+        if ($organization_content_ids !== null && count($organization_content_ids) > 20) {
+            throw new \InvalidArgumentException('invalid value for "$organization_content_ids" when calling GeneralDescriptionApi.archivedGeneralDescriptions, number of items must be less than or equal to 20.');
+        }
+        
 
         $resourcePath = '/api/v12/general-description/archived';
         $formParams = [];
@@ -415,6 +424,15 @@ class GeneralDescriptionApi
             'form', // style
             true, // explode
             true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $organization_content_ids,
+            'organizationContentIds', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
@@ -460,6 +478,11 @@ class GeneralDescriptionApi
             }
         }
 
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('x-api-key');
+        if ($apiKey !== null) {
+            $headers['x-api-key'] = $apiKey;
+        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {
@@ -770,6 +793,11 @@ class GeneralDescriptionApi
             }
         }
 
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('x-api-key');
+        if ($apiKey !== null) {
+            $headers['x-api-key'] = $apiKey;
+        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {
@@ -1310,6 +1338,11 @@ class GeneralDescriptionApi
             }
         }
 
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('x-api-key');
+        if ($apiKey !== null) {
+            $headers['x-api-key'] = $apiKey;
+        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {

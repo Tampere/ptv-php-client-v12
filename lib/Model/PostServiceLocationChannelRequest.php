@@ -62,7 +62,10 @@ class PostServiceLocationChannelRequest implements ModelInterface, ArrayAccess, 
         'allowed_connection_type' => '\OpenAPI\Client\Model\AllowedConnectionType',
         'service_languages' => '\OpenAPI\Client\Model\ServiceLanguage[]',
         'area' => '\OpenAPI\Client\Model\AreaTypesRequest',
-        'language_versions' => '\OpenAPI\Client\Model\ServiceLocationChannelLanguageVersionsRequest'
+        'language_versions' => '\OpenAPI\Client\Model\ServiceLocationChannelLanguageVersionsRequest',
+        'contact_addresses' => '\OpenAPI\Client\Model\ServiceLocationChannelContactAddressesRequest',
+        'location' => '\OpenAPI\Client\Model\ServiceLocationChannelLocationRequest',
+        'contact_method_priority' => '\OpenAPI\Client\Model\ContactMethodPriorityRequest'
     ];
 
     /**
@@ -77,7 +80,10 @@ class PostServiceLocationChannelRequest implements ModelInterface, ArrayAccess, 
         'allowed_connection_type' => null,
         'service_languages' => null,
         'area' => null,
-        'language_versions' => null
+        'language_versions' => null,
+        'contact_addresses' => null,
+        'location' => null,
+        'contact_method_priority' => null
     ];
 
     /**
@@ -90,7 +96,10 @@ class PostServiceLocationChannelRequest implements ModelInterface, ArrayAccess, 
         'allowed_connection_type' => false,
         'service_languages' => false,
         'area' => false,
-        'language_versions' => false
+        'language_versions' => false,
+        'contact_addresses' => false,
+        'location' => false,
+        'contact_method_priority' => false
     ];
 
     /**
@@ -183,7 +192,10 @@ class PostServiceLocationChannelRequest implements ModelInterface, ArrayAccess, 
         'allowed_connection_type' => 'allowedConnectionType',
         'service_languages' => 'serviceLanguages',
         'area' => 'area',
-        'language_versions' => 'languageVersions'
+        'language_versions' => 'languageVersions',
+        'contact_addresses' => 'contactAddresses',
+        'location' => 'location',
+        'contact_method_priority' => 'contactMethodPriority'
     ];
 
     /**
@@ -196,7 +208,10 @@ class PostServiceLocationChannelRequest implements ModelInterface, ArrayAccess, 
         'allowed_connection_type' => 'setAllowedConnectionType',
         'service_languages' => 'setServiceLanguages',
         'area' => 'setArea',
-        'language_versions' => 'setLanguageVersions'
+        'language_versions' => 'setLanguageVersions',
+        'contact_addresses' => 'setContactAddresses',
+        'location' => 'setLocation',
+        'contact_method_priority' => 'setContactMethodPriority'
     ];
 
     /**
@@ -209,7 +224,10 @@ class PostServiceLocationChannelRequest implements ModelInterface, ArrayAccess, 
         'allowed_connection_type' => 'getAllowedConnectionType',
         'service_languages' => 'getServiceLanguages',
         'area' => 'getArea',
-        'language_versions' => 'getLanguageVersions'
+        'language_versions' => 'getLanguageVersions',
+        'contact_addresses' => 'getContactAddresses',
+        'location' => 'getLocation',
+        'contact_method_priority' => 'getContactMethodPriority'
     ];
 
     /**
@@ -274,6 +292,9 @@ class PostServiceLocationChannelRequest implements ModelInterface, ArrayAccess, 
         $this->setIfExists('service_languages', $data ?? [], null);
         $this->setIfExists('area', $data ?? [], null);
         $this->setIfExists('language_versions', $data ?? [], null);
+        $this->setIfExists('contact_addresses', $data ?? [], null);
+        $this->setIfExists('location', $data ?? [], null);
+        $this->setIfExists('contact_method_priority', $data ?? [], null);
     }
 
     /**
@@ -321,6 +342,15 @@ class PostServiceLocationChannelRequest implements ModelInterface, ArrayAccess, 
         }
         if ($this->container['language_versions'] === null) {
             $invalidProperties[] = "'language_versions' can't be null";
+        }
+        if ($this->container['contact_addresses'] === null) {
+            $invalidProperties[] = "'contact_addresses' can't be null";
+        }
+        if ($this->container['location'] === null) {
+            $invalidProperties[] = "'location' can't be null";
+        }
+        if ($this->container['contact_method_priority'] === null) {
+            $invalidProperties[] = "'contact_method_priority' can't be null";
         }
         return $invalidProperties;
     }
@@ -473,6 +503,87 @@ class PostServiceLocationChannelRequest implements ModelInterface, ArrayAccess, 
             throw new \InvalidArgumentException('non-nullable language_versions cannot be null');
         }
         $this->container['language_versions'] = $language_versions;
+
+        return $this;
+    }
+
+    /**
+     * Gets contact_addresses
+     *
+     * @return \OpenAPI\Client\Model\ServiceLocationChannelContactAddressesRequest
+     */
+    public function getContactAddresses()
+    {
+        return $this->container['contact_addresses'];
+    }
+
+    /**
+     * Sets contact_addresses
+     *
+     * @param \OpenAPI\Client\Model\ServiceLocationChannelContactAddressesRequest $contact_addresses contact_addresses
+     *
+     * @return self
+     */
+    public function setContactAddresses($contact_addresses)
+    {
+        if (is_null($contact_addresses)) {
+            throw new \InvalidArgumentException('non-nullable contact_addresses cannot be null');
+        }
+        $this->container['contact_addresses'] = $contact_addresses;
+
+        return $this;
+    }
+
+    /**
+     * Gets location
+     *
+     * @return \OpenAPI\Client\Model\ServiceLocationChannelLocationRequest
+     */
+    public function getLocation()
+    {
+        return $this->container['location'];
+    }
+
+    /**
+     * Sets location
+     *
+     * @param \OpenAPI\Client\Model\ServiceLocationChannelLocationRequest $location location
+     *
+     * @return self
+     */
+    public function setLocation($location)
+    {
+        if (is_null($location)) {
+            throw new \InvalidArgumentException('non-nullable location cannot be null');
+        }
+        $this->container['location'] = $location;
+
+        return $this;
+    }
+
+    /**
+     * Gets contact_method_priority
+     *
+     * @return \OpenAPI\Client\Model\ContactMethodPriorityRequest
+     */
+    public function getContactMethodPriority()
+    {
+        return $this->container['contact_method_priority'];
+    }
+
+    /**
+     * Sets contact_method_priority
+     *
+     * @param \OpenAPI\Client\Model\ContactMethodPriorityRequest $contact_method_priority contact_method_priority
+     *
+     * @return self
+     */
+    public function setContactMethodPriority($contact_method_priority)
+    {
+        if (is_null($contact_method_priority)) {
+            throw new \InvalidArgumentException('non-nullable contact_method_priority cannot be null');
+        }
+        $this->container['contact_method_priority'] = $contact_method_priority;
 
         return $this;
     }

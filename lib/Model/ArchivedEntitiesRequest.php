@@ -60,6 +60,7 @@ class ArchivedEntitiesRequest implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $openAPITypes = [
         'page' => 'int',
         'page_size' => 'int',
+        'organization_content_ids' => 'string[]',
         'archived_at_or_after' => '\DateTime'
     ];
 
@@ -73,6 +74,7 @@ class ArchivedEntitiesRequest implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $openAPIFormats = [
         'page' => null,
         'page_size' => null,
+        'organization_content_ids' => 'uuid',
         'archived_at_or_after' => 'date-time'
     ];
 
@@ -84,6 +86,7 @@ class ArchivedEntitiesRequest implements ModelInterface, ArrayAccess, \JsonSeria
     protected static array $openAPINullables = [
         'page' => false,
         'page_size' => false,
+        'organization_content_ids' => false,
         'archived_at_or_after' => false
     ];
 
@@ -175,6 +178,7 @@ class ArchivedEntitiesRequest implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $attributeMap = [
         'page' => 'page',
         'page_size' => 'pageSize',
+        'organization_content_ids' => 'organizationContentIds',
         'archived_at_or_after' => 'archivedAtOrAfter'
     ];
 
@@ -186,6 +190,7 @@ class ArchivedEntitiesRequest implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $setters = [
         'page' => 'setPage',
         'page_size' => 'setPageSize',
+        'organization_content_ids' => 'setOrganizationContentIds',
         'archived_at_or_after' => 'setArchivedAtOrAfter'
     ];
 
@@ -197,6 +202,7 @@ class ArchivedEntitiesRequest implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $getters = [
         'page' => 'getPage',
         'page_size' => 'getPageSize',
+        'organization_content_ids' => 'getOrganizationContentIds',
         'archived_at_or_after' => 'getArchivedAtOrAfter'
     ];
 
@@ -259,6 +265,7 @@ class ArchivedEntitiesRequest implements ModelInterface, ArrayAccess, \JsonSeria
     {
         $this->setIfExists('page', $data ?? [], 1);
         $this->setIfExists('page_size', $data ?? [], 100);
+        $this->setIfExists('organization_content_ids', $data ?? [], null);
         $this->setIfExists('archived_at_or_after', $data ?? [], null);
     }
 
@@ -309,6 +316,10 @@ class ArchivedEntitiesRequest implements ModelInterface, ArrayAccess, \JsonSeria
 
         if (($this->container['page_size'] < 1)) {
             $invalidProperties[] = "invalid value for 'page_size', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['organization_content_ids']) && (count($this->container['organization_content_ids']) > 20)) {
+            $invalidProperties[] = "invalid value for 'organization_content_ids', number of items must be less than or equal to 20.";
         }
 
         if ($this->container['archived_at_or_after'] === null) {
@@ -395,6 +406,37 @@ class ArchivedEntitiesRequest implements ModelInterface, ArrayAccess, \JsonSeria
         }
 
         $this->container['page_size'] = $page_size;
+
+        return $this;
+    }
+
+    /**
+     * Gets organization_content_ids
+     *
+     * @return string[]|null
+     */
+    public function getOrganizationContentIds()
+    {
+        return $this->container['organization_content_ids'];
+    }
+
+    /**
+     * Sets organization_content_ids
+     *
+     * @param string[]|null $organization_content_ids Filter by comma separated list of [organization](#tag/organization) content id:s
+     *
+     * @return self
+     */
+    public function setOrganizationContentIds($organization_content_ids)
+    {
+        if (is_null($organization_content_ids)) {
+            throw new \InvalidArgumentException('non-nullable organization_content_ids cannot be null');
+        }
+
+        if ((count($organization_content_ids) > 20)) {
+            throw new \InvalidArgumentException('invalid value for $organization_content_ids when calling ArchivedEntitiesRequest., number of items must be less than or equal to 20.');
+        }
+        $this->container['organization_content_ids'] = $organization_content_ids;
 
         return $this;
     }

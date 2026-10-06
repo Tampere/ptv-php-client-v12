@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **service_languages** | [**\OpenAPI\Client\Model\ServiceLanguage[]**](ServiceLanguage.md) | Request service languages |
 **area** | [**\OpenAPI\Client\Model\AreaTypesRequest**](AreaTypesRequest.md) |  |
 **language_versions** | [**\OpenAPI\Client\Model\PrintableFormChannelLanguageVersionsRequest**](PrintableFormChannelLanguageVersionsRequest.md) |  |
-**delivery_addresses** | [**\OpenAPI\Client\Model\PostOfficeBoxDeliveryAddressRequest[]**](PostOfficeBoxDeliveryAddressRequest.md) |  |
+**delivery_addresses** | [**\OpenAPI\Client\Model\DeliveryAddressRequest[]**](DeliveryAddressRequest.md) |  |
+**support_contact_method_priority** | [**\OpenAPI\Client\Model\SupportContactMethodPriorityRequest**](SupportContactMethodPriorityRequest.md) |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

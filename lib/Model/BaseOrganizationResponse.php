@@ -67,7 +67,8 @@ class BaseOrganizationResponse implements ModelInterface, ArrayAccess, \JsonSeri
         'e_invoice_addresses' => '\OpenAPI\Client\Model\EInvoiceAddressResponse[]',
         'published_at' => '\DateTime',
         'contact_addresses' => '\OpenAPI\Client\Model\BaseOrganizationResponseContactAddresses',
-        'location' => '\OpenAPI\Client\Model\BaseOrganizationResponseLocation'
+        'location' => '\OpenAPI\Client\Model\BaseOrganizationResponseLocation',
+        'contact_method_priority' => '\OpenAPI\Client\Model\OrganizationContactMethodPriority[]'
     ];
 
     /**
@@ -87,7 +88,8 @@ class BaseOrganizationResponse implements ModelInterface, ArrayAccess, \JsonSeri
         'e_invoice_addresses' => null,
         'published_at' => 'date-time',
         'contact_addresses' => null,
-        'location' => null
+        'location' => null,
+        'contact_method_priority' => null
     ];
 
     /**
@@ -105,7 +107,8 @@ class BaseOrganizationResponse implements ModelInterface, ArrayAccess, \JsonSeri
         'e_invoice_addresses' => false,
         'published_at' => true,
         'contact_addresses' => false,
-        'location' => false
+        'location' => false,
+        'contact_method_priority' => false
     ];
 
     /**
@@ -203,7 +206,8 @@ class BaseOrganizationResponse implements ModelInterface, ArrayAccess, \JsonSeri
         'e_invoice_addresses' => 'eInvoiceAddresses',
         'published_at' => 'publishedAt',
         'contact_addresses' => 'contactAddresses',
-        'location' => 'location'
+        'location' => 'location',
+        'contact_method_priority' => 'contactMethodPriority'
     ];
 
     /**
@@ -221,7 +225,8 @@ class BaseOrganizationResponse implements ModelInterface, ArrayAccess, \JsonSeri
         'e_invoice_addresses' => 'setEInvoiceAddresses',
         'published_at' => 'setPublishedAt',
         'contact_addresses' => 'setContactAddresses',
-        'location' => 'setLocation'
+        'location' => 'setLocation',
+        'contact_method_priority' => 'setContactMethodPriority'
     ];
 
     /**
@@ -239,7 +244,8 @@ class BaseOrganizationResponse implements ModelInterface, ArrayAccess, \JsonSeri
         'e_invoice_addresses' => 'getEInvoiceAddresses',
         'published_at' => 'getPublishedAt',
         'contact_addresses' => 'getContactAddresses',
-        'location' => 'getLocation'
+        'location' => 'getLocation',
+        'contact_method_priority' => 'getContactMethodPriority'
     ];
 
     /**
@@ -309,6 +315,7 @@ class BaseOrganizationResponse implements ModelInterface, ArrayAccess, \JsonSeri
         $this->setIfExists('published_at', $data ?? [], null);
         $this->setIfExists('contact_addresses', $data ?? [], null);
         $this->setIfExists('location', $data ?? [], null);
+        $this->setIfExists('contact_method_priority', $data ?? [], null);
     }
 
     /**
@@ -364,6 +371,9 @@ class BaseOrganizationResponse implements ModelInterface, ArrayAccess, \JsonSeri
         }
         if ($this->container['location'] === null) {
             $invalidProperties[] = "'location' can't be null";
+        }
+        if ($this->container['contact_method_priority'] === null) {
+            $invalidProperties[] = "'contact_method_priority' can't be null";
         }
         return $invalidProperties;
     }
@@ -674,6 +684,33 @@ class BaseOrganizationResponse implements ModelInterface, ArrayAccess, \JsonSeri
             throw new \InvalidArgumentException('non-nullable location cannot be null');
         }
         $this->container['location'] = $location;
+
+        return $this;
+    }
+
+    /**
+     * Gets contact_method_priority
+     *
+     * @return \OpenAPI\Client\Model\OrganizationContactMethodPriority[]
+     */
+    public function getContactMethodPriority()
+    {
+        return $this->container['contact_method_priority'];
+    }
+
+    /**
+     * Sets contact_method_priority
+     *
+     * @param \OpenAPI\Client\Model\OrganizationContactMethodPriority[] $contact_method_priority Organization contact method priority response
+     *
+     * @return self
+     */
+    public function setContactMethodPriority($contact_method_priority)
+    {
+        if (is_null($contact_method_priority)) {
+            throw new \InvalidArgumentException('non-nullable contact_method_priority cannot be null');
+        }
+        $this->container['contact_method_priority'] = $contact_method_priority;
 
         return $this;
     }

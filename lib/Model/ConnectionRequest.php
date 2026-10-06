@@ -59,7 +59,7 @@ class ConnectionRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $openAPITypes = [
         'service_content_id' => 'string',
-        'channel_content_id' => 'string'
+        'service_channel_content_id' => 'string'
     ];
 
     /**
@@ -71,7 +71,7 @@ class ConnectionRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $openAPIFormats = [
         'service_content_id' => 'uuid',
-        'channel_content_id' => 'uuid'
+        'service_channel_content_id' => 'uuid'
     ];
 
     /**
@@ -81,7 +81,7 @@ class ConnectionRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static array $openAPINullables = [
         'service_content_id' => false,
-        'channel_content_id' => false
+        'service_channel_content_id' => false
     ];
 
     /**
@@ -171,7 +171,7 @@ class ConnectionRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $attributeMap = [
         'service_content_id' => 'serviceContentId',
-        'channel_content_id' => 'channelContentId'
+        'service_channel_content_id' => 'serviceChannelContentId'
     ];
 
     /**
@@ -181,7 +181,7 @@ class ConnectionRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $setters = [
         'service_content_id' => 'setServiceContentId',
-        'channel_content_id' => 'setChannelContentId'
+        'service_channel_content_id' => 'setServiceChannelContentId'
     ];
 
     /**
@@ -191,7 +191,7 @@ class ConnectionRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $getters = [
         'service_content_id' => 'getServiceContentId',
-        'channel_content_id' => 'getChannelContentId'
+        'service_channel_content_id' => 'getServiceChannelContentId'
     ];
 
     /**
@@ -252,7 +252,7 @@ class ConnectionRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
     public function __construct(?array $data = null)
     {
         $this->setIfExists('service_content_id', $data ?? [], null);
-        $this->setIfExists('channel_content_id', $data ?? [], null);
+        $this->setIfExists('service_channel_content_id', $data ?? [], null);
     }
 
     /**
@@ -285,8 +285,8 @@ class ConnectionRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         if ($this->container['service_content_id'] === null) {
             $invalidProperties[] = "'service_content_id' can't be null";
         }
-        if ($this->container['channel_content_id'] === null) {
-            $invalidProperties[] = "'channel_content_id' can't be null";
+        if ($this->container['service_channel_content_id'] === null) {
+            $invalidProperties[] = "'service_channel_content_id' can't be null";
         }
         return $invalidProperties;
     }
@@ -331,28 +331,28 @@ class ConnectionRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
     }
 
     /**
-     * Gets channel_content_id
+     * Gets service_channel_content_id
      *
      * @return string
      */
-    public function getChannelContentId()
+    public function getServiceChannelContentId()
     {
-        return $this->container['channel_content_id'];
+        return $this->container['service_channel_content_id'];
     }
 
     /**
-     * Sets channel_content_id
+     * Sets service_channel_content_id
      *
-     * @param string $channel_content_id Content id type
+     * @param string $service_channel_content_id Content id type
      *
      * @return self
      */
-    public function setChannelContentId($channel_content_id)
+    public function setServiceChannelContentId($service_channel_content_id)
     {
-        if (is_null($channel_content_id)) {
-            throw new \InvalidArgumentException('non-nullable channel_content_id cannot be null');
+        if (is_null($service_channel_content_id)) {
+            throw new \InvalidArgumentException('non-nullable service_channel_content_id cannot be null');
         }
-        $this->container['channel_content_id'] = $channel_content_id;
+        $this->container['service_channel_content_id'] = $service_channel_content_id;
 
         return $this;
     }

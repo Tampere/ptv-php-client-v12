@@ -25,5 +25,7 @@ Name | Type | Description | Notes
 **target_groups** | **string[]** | array, e.g. KR1.1 | [optional]
 **target_groups_match** | [**\OpenAPI\Client\Model\MatchType**](MatchType.md) |  | [optional]
 **service_collection_content_id** | **string** | Content id type | [optional]
+**language_versions** | [**\OpenAPI\Client\Model\LanguageType[]**](LanguageType.md) | Array of language version keys. Language version keys: fi, sv, en, se, smn, sms. | [optional]
+**language_versions_match** | [**\OpenAPI\Client\Model\MatchType**](MatchType.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

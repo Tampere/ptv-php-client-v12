@@ -24,11 +24,17 @@ Paginated list
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
 
 $apiInstance = new OpenAPI\Client\Api\LanguagesApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
+    new GuzzleHttp\Client(),
+    $config
 );
 $page = 1; // int | Pagination page
 $page_size = 100; // int | Pagination page size
@@ -60,7 +66,7 @@ try {
 
 ### Authorization
 
-No authorization required
+[apiKeyHeader](../../README.md#apiKeyHeader)
 
 ### HTTP request headers
 

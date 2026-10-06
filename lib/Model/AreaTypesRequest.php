@@ -43,7 +43,7 @@ use \OpenAPI\Client\ObjectSerializer;
  */
 class AreaTypesRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 {
-    public const DISCRIMINATOR = null;
+    public const DISCRIMINATOR = 'area_type';
 
     /**
      * The original name of the model.
@@ -282,6 +282,9 @@ class AreaTypesRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('municipalities', $data ?? [], null);
         $this->setIfExists('regions', $data ?? [], null);
         $this->setIfExists('wellbeing_services_counties', $data ?? [], null);
+
+        // Initialize discriminator property with the model name.
+        $this->container['area_type'] = static::$openAPIModelName;
     }
 
     /**

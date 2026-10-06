@@ -74,10 +74,22 @@ class ConnectionApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
+        'archiveConnection' => [
+            'application/json',
+        ],
+        'archivedConnections' => [
+            'application/json',
+        ],
+        'createConnection' => [
+            'application/json',
+        ],
         'getConnection' => [
             'application/json',
         ],
         'searchConnections' => [
+            'application/json',
+        ],
+        'updateConnection' => [
             'application/json',
         ],
     ];
@@ -129,21 +141,1006 @@ class ConnectionApi
     }
 
     /**
+     * Operation archiveConnection
+     *
+     * Archive connection
+     *
+     * @param  string $service_content_id service_content_id (required)
+     * @param  string $service_channel_content_id service_channel_content_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archiveConnection'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return void
+     */
+    public function archiveConnection($service_content_id, $service_channel_content_id, string $contentType = self::contentTypes['archiveConnection'][0])
+    {
+        $this->archiveConnectionWithHttpInfo($service_content_id, $service_channel_content_id, $contentType);
+    }
+
+    /**
+     * Operation archiveConnectionWithHttpInfo
+     *
+     * Archive connection
+     *
+     * @param  string $service_content_id (required)
+     * @param  string $service_channel_content_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archiveConnection'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function archiveConnectionWithHttpInfo($service_content_id, $service_channel_content_id, string $contentType = self::contentTypes['archiveConnection'][0])
+    {
+        $request = $this->archiveConnectionRequest($service_content_id, $service_channel_content_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            return [null, $statusCode, $response->getHeaders()];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ProblemDetailsWithErrorsType',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ProblemDetailsType',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ProblemDetailsType',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ProblemDetailsType',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation archiveConnectionAsync
+     *
+     * Archive connection
+     *
+     * @param  string $service_content_id (required)
+     * @param  string $service_channel_content_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archiveConnection'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function archiveConnectionAsync($service_content_id, $service_channel_content_id, string $contentType = self::contentTypes['archiveConnection'][0])
+    {
+        return $this->archiveConnectionAsyncWithHttpInfo($service_content_id, $service_channel_content_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation archiveConnectionAsyncWithHttpInfo
+     *
+     * Archive connection
+     *
+     * @param  string $service_content_id (required)
+     * @param  string $service_channel_content_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archiveConnection'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function archiveConnectionAsyncWithHttpInfo($service_content_id, $service_channel_content_id, string $contentType = self::contentTypes['archiveConnection'][0])
+    {
+        $returnType = '';
+        $request = $this->archiveConnectionRequest($service_content_id, $service_channel_content_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'archiveConnection'
+     *
+     * @param  string $service_content_id (required)
+     * @param  string $service_channel_content_id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archiveConnection'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function archiveConnectionRequest($service_content_id, $service_channel_content_id, string $contentType = self::contentTypes['archiveConnection'][0])
+    {
+
+        // verify the required parameter 'service_content_id' is set
+        if ($service_content_id === null || (is_array($service_content_id) && count($service_content_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $service_content_id when calling archiveConnection'
+            );
+        }
+
+        // verify the required parameter 'service_channel_content_id' is set
+        if ($service_channel_content_id === null || (is_array($service_channel_content_id) && count($service_channel_content_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $service_channel_content_id when calling archiveConnection'
+            );
+        }
+
+
+        $resourcePath = '/api/v12/connection/service/{serviceContentId}/channel/{serviceChannelContentId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($service_content_id !== null) {
+            $resourcePath = str_replace(
+                '{serviceContentId}',
+                ObjectSerializer::toPathValue($service_content_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($service_channel_content_id !== null) {
+            $resourcePath = str_replace(
+                '{serviceChannelContentId}',
+                ObjectSerializer::toPathValue($service_channel_content_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('x-api-key');
+        if ($apiKey !== null) {
+            $headers['x-api-key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation archivedConnections
+     *
+     * Get archived connections
+     *
+     * @param  int $page Pagination page (required)
+     * @param  int $page_size Pagination page size (required)
+     * @param  \DateTime $archived_at_or_after archived_at_or_after (required)
+     * @param  string[]|null $organization_content_ids Filter by comma separated list of [organization](#tag/organization) content id:s (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archivedConnections'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \OpenAPI\Client\Model\ArchivedConnections200Response|\OpenAPI\Client\Model\ArchivedConnections400Response|\OpenAPI\Client\Model\ArchivedConnections500Response
+     */
+    public function archivedConnections($page, $page_size, $archived_at_or_after, $organization_content_ids = null, string $contentType = self::contentTypes['archivedConnections'][0])
+    {
+        list($response) = $this->archivedConnectionsWithHttpInfo($page, $page_size, $archived_at_or_after, $organization_content_ids, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation archivedConnectionsWithHttpInfo
+     *
+     * Get archived connections
+     *
+     * @param  int $page Pagination page (required)
+     * @param  int $page_size Pagination page size (required)
+     * @param  \DateTime $archived_at_or_after (required)
+     * @param  string[]|null $organization_content_ids Filter by comma separated list of [organization](#tag/organization) content id:s (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archivedConnections'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \OpenAPI\Client\Model\ArchivedConnections200Response|\OpenAPI\Client\Model\ArchivedConnections400Response|\OpenAPI\Client\Model\ArchivedConnections500Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function archivedConnectionsWithHttpInfo($page, $page_size, $archived_at_or_after, $organization_content_ids = null, string $contentType = self::contentTypes['archivedConnections'][0])
+    {
+        $request = $this->archivedConnectionsRequest($page, $page_size, $archived_at_or_after, $organization_content_ids, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\ArchivedConnections200Response',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\ArchivedConnections400Response',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\ArchivedConnections500Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\OpenAPI\Client\Model\ArchivedConnections200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ArchivedConnections200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ArchivedConnections400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ArchivedConnections500Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation archivedConnectionsAsync
+     *
+     * Get archived connections
+     *
+     * @param  int $page Pagination page (required)
+     * @param  int $page_size Pagination page size (required)
+     * @param  \DateTime $archived_at_or_after (required)
+     * @param  string[]|null $organization_content_ids Filter by comma separated list of [organization](#tag/organization) content id:s (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archivedConnections'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function archivedConnectionsAsync($page, $page_size, $archived_at_or_after, $organization_content_ids = null, string $contentType = self::contentTypes['archivedConnections'][0])
+    {
+        return $this->archivedConnectionsAsyncWithHttpInfo($page, $page_size, $archived_at_or_after, $organization_content_ids, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation archivedConnectionsAsyncWithHttpInfo
+     *
+     * Get archived connections
+     *
+     * @param  int $page Pagination page (required)
+     * @param  int $page_size Pagination page size (required)
+     * @param  \DateTime $archived_at_or_after (required)
+     * @param  string[]|null $organization_content_ids Filter by comma separated list of [organization](#tag/organization) content id:s (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archivedConnections'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function archivedConnectionsAsyncWithHttpInfo($page, $page_size, $archived_at_or_after, $organization_content_ids = null, string $contentType = self::contentTypes['archivedConnections'][0])
+    {
+        $returnType = '\OpenAPI\Client\Model\ArchivedConnections200Response';
+        $request = $this->archivedConnectionsRequest($page, $page_size, $archived_at_or_after, $organization_content_ids, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'archivedConnections'
+     *
+     * @param  int $page Pagination page (required)
+     * @param  int $page_size Pagination page size (required)
+     * @param  \DateTime $archived_at_or_after (required)
+     * @param  string[]|null $organization_content_ids Filter by comma separated list of [organization](#tag/organization) content id:s (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['archivedConnections'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function archivedConnectionsRequest($page, $page_size, $archived_at_or_after, $organization_content_ids = null, string $contentType = self::contentTypes['archivedConnections'][0])
+    {
+
+        // verify the required parameter 'page' is set
+        if ($page === null || (is_array($page) && count($page) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $page when calling archivedConnections'
+            );
+        }
+        if ($page > 1000000) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling ConnectionApi.archivedConnections, must be smaller than or equal to 1000000.');
+        }
+        if ($page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling ConnectionApi.archivedConnections, must be bigger than or equal to 1.');
+        }
+        
+        // verify the required parameter 'page_size' is set
+        if ($page_size === null || (is_array($page_size) && count($page_size) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $page_size when calling archivedConnections'
+            );
+        }
+        if ($page_size > 100) {
+            throw new \InvalidArgumentException('invalid value for "$page_size" when calling ConnectionApi.archivedConnections, must be smaller than or equal to 100.');
+        }
+        if ($page_size < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page_size" when calling ConnectionApi.archivedConnections, must be bigger than or equal to 1.');
+        }
+        
+        // verify the required parameter 'archived_at_or_after' is set
+        if ($archived_at_or_after === null || (is_array($archived_at_or_after) && count($archived_at_or_after) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $archived_at_or_after when calling archivedConnections'
+            );
+        }
+
+        if ($organization_content_ids !== null && count($organization_content_ids) > 20) {
+            throw new \InvalidArgumentException('invalid value for "$organization_content_ids" when calling ConnectionApi.archivedConnections, number of items must be less than or equal to 20.');
+        }
+        
+
+        $resourcePath = '/api/v12/connection/archived';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page_size,
+            'pageSize', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $organization_content_ids,
+            'organizationContentIds', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $archived_at_or_after,
+            'archivedAtOrAfter', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('x-api-key');
+        if ($apiKey !== null) {
+            $headers['x-api-key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation createConnection
+     *
+     * Create connection
+     *
+     * @param  \OpenAPI\Client\Model\PostConnectionRequest $post_connection_request post_connection_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createConnection'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \OpenAPI\Client\Model\ConnectionResponse|\OpenAPI\Client\Model\ProblemDetailsWithErrorsType|\OpenAPI\Client\Model\ProblemDetailsType|\OpenAPI\Client\Model\ProblemDetailsWithErrorsType|\OpenAPI\Client\Model\ProblemDetailsType
+     */
+    public function createConnection($post_connection_request, string $contentType = self::contentTypes['createConnection'][0])
+    {
+        list($response) = $this->createConnectionWithHttpInfo($post_connection_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation createConnectionWithHttpInfo
+     *
+     * Create connection
+     *
+     * @param  \OpenAPI\Client\Model\PostConnectionRequest $post_connection_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createConnection'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \OpenAPI\Client\Model\ConnectionResponse|\OpenAPI\Client\Model\ProblemDetailsWithErrorsType|\OpenAPI\Client\Model\ProblemDetailsType|\OpenAPI\Client\Model\ProblemDetailsWithErrorsType|\OpenAPI\Client\Model\ProblemDetailsType, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createConnectionWithHttpInfo($post_connection_request, string $contentType = self::contentTypes['createConnection'][0])
+    {
+        $request = $this->createConnectionRequest($post_connection_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\ConnectionResponse',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\ProblemDetailsWithErrorsType',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\ProblemDetailsType',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\ProblemDetailsWithErrorsType',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\ProblemDetailsType',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\OpenAPI\Client\Model\ConnectionResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ConnectionResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ProblemDetailsWithErrorsType',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ProblemDetailsType',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ProblemDetailsWithErrorsType',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ProblemDetailsType',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createConnectionAsync
+     *
+     * Create connection
+     *
+     * @param  \OpenAPI\Client\Model\PostConnectionRequest $post_connection_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createConnection'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createConnectionAsync($post_connection_request, string $contentType = self::contentTypes['createConnection'][0])
+    {
+        return $this->createConnectionAsyncWithHttpInfo($post_connection_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createConnectionAsyncWithHttpInfo
+     *
+     * Create connection
+     *
+     * @param  \OpenAPI\Client\Model\PostConnectionRequest $post_connection_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createConnection'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createConnectionAsyncWithHttpInfo($post_connection_request, string $contentType = self::contentTypes['createConnection'][0])
+    {
+        $returnType = '\OpenAPI\Client\Model\ConnectionResponse';
+        $request = $this->createConnectionRequest($post_connection_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createConnection'
+     *
+     * @param  \OpenAPI\Client\Model\PostConnectionRequest $post_connection_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createConnection'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createConnectionRequest($post_connection_request, string $contentType = self::contentTypes['createConnection'][0])
+    {
+
+        // verify the required parameter 'post_connection_request' is set
+        if ($post_connection_request === null || (is_array($post_connection_request) && count($post_connection_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $post_connection_request when calling createConnection'
+            );
+        }
+
+
+        $resourcePath = '/api/v12/connection';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($post_connection_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($post_connection_request));
+            } else {
+                $httpBody = $post_connection_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('x-api-key');
+        if ($apiKey !== null) {
+            $headers['x-api-key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation getConnection
      *
      * By service and channel content id:s
      *
      * @param  string $service_content_id service_content_id (required)
-     * @param  string $channel_content_id channel_content_id (required)
+     * @param  string $service_channel_content_id service_channel_content_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnection'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\ConnectionResponse|\OpenAPI\Client\Model\ProblemDetailsWithErrorsType|\OpenAPI\Client\Model\ProblemDetailsNotFoundType|\OpenAPI\Client\Model\ProblemDetailsType
      */
-    public function getConnection($service_content_id, $channel_content_id, string $contentType = self::contentTypes['getConnection'][0])
+    public function getConnection($service_content_id, $service_channel_content_id, string $contentType = self::contentTypes['getConnection'][0])
     {
-        list($response) = $this->getConnectionWithHttpInfo($service_content_id, $channel_content_id, $contentType);
+        list($response) = $this->getConnectionWithHttpInfo($service_content_id, $service_channel_content_id, $contentType);
         return $response;
     }
 
@@ -153,16 +1150,16 @@ class ConnectionApi
      * By service and channel content id:s
      *
      * @param  string $service_content_id (required)
-     * @param  string $channel_content_id (required)
+     * @param  string $service_channel_content_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnection'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\ConnectionResponse|\OpenAPI\Client\Model\ProblemDetailsWithErrorsType|\OpenAPI\Client\Model\ProblemDetailsNotFoundType|\OpenAPI\Client\Model\ProblemDetailsType, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getConnectionWithHttpInfo($service_content_id, $channel_content_id, string $contentType = self::contentTypes['getConnection'][0])
+    public function getConnectionWithHttpInfo($service_content_id, $service_channel_content_id, string $contentType = self::contentTypes['getConnection'][0])
     {
-        $request = $this->getConnectionRequest($service_content_id, $channel_content_id, $contentType);
+        $request = $this->getConnectionRequest($service_content_id, $service_channel_content_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -281,15 +1278,15 @@ class ConnectionApi
      * By service and channel content id:s
      *
      * @param  string $service_content_id (required)
-     * @param  string $channel_content_id (required)
+     * @param  string $service_channel_content_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getConnectionAsync($service_content_id, $channel_content_id, string $contentType = self::contentTypes['getConnection'][0])
+    public function getConnectionAsync($service_content_id, $service_channel_content_id, string $contentType = self::contentTypes['getConnection'][0])
     {
-        return $this->getConnectionAsyncWithHttpInfo($service_content_id, $channel_content_id, $contentType)
+        return $this->getConnectionAsyncWithHttpInfo($service_content_id, $service_channel_content_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -303,16 +1300,16 @@ class ConnectionApi
      * By service and channel content id:s
      *
      * @param  string $service_content_id (required)
-     * @param  string $channel_content_id (required)
+     * @param  string $service_channel_content_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getConnectionAsyncWithHttpInfo($service_content_id, $channel_content_id, string $contentType = self::contentTypes['getConnection'][0])
+    public function getConnectionAsyncWithHttpInfo($service_content_id, $service_channel_content_id, string $contentType = self::contentTypes['getConnection'][0])
     {
         $returnType = '\OpenAPI\Client\Model\ConnectionResponse';
-        $request = $this->getConnectionRequest($service_content_id, $channel_content_id, $contentType);
+        $request = $this->getConnectionRequest($service_content_id, $service_channel_content_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -354,13 +1351,13 @@ class ConnectionApi
      * Create request for operation 'getConnection'
      *
      * @param  string $service_content_id (required)
-     * @param  string $channel_content_id (required)
+     * @param  string $service_channel_content_id (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getConnectionRequest($service_content_id, $channel_content_id, string $contentType = self::contentTypes['getConnection'][0])
+    public function getConnectionRequest($service_content_id, $service_channel_content_id, string $contentType = self::contentTypes['getConnection'][0])
     {
 
         // verify the required parameter 'service_content_id' is set
@@ -370,15 +1367,15 @@ class ConnectionApi
             );
         }
 
-        // verify the required parameter 'channel_content_id' is set
-        if ($channel_content_id === null || (is_array($channel_content_id) && count($channel_content_id) === 0)) {
+        // verify the required parameter 'service_channel_content_id' is set
+        if ($service_channel_content_id === null || (is_array($service_channel_content_id) && count($service_channel_content_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $channel_content_id when calling getConnection'
+                'Missing the required parameter $service_channel_content_id when calling getConnection'
             );
         }
 
 
-        $resourcePath = '/api/v12/connection/{serviceContentId}/{channelContentId}';
+        $resourcePath = '/api/v12/connection/{serviceContentId}/{serviceChannelContentId}';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -396,10 +1393,10 @@ class ConnectionApi
             );
         }
         // path params
-        if ($channel_content_id !== null) {
+        if ($service_channel_content_id !== null) {
             $resourcePath = str_replace(
-                '{channelContentId}',
-                ObjectSerializer::toPathValue($channel_content_id),
+                '{serviceChannelContentId}',
+                ObjectSerializer::toPathValue($service_channel_content_id),
                 $resourcePath
             );
         }
@@ -436,6 +1433,11 @@ class ConnectionApi
             }
         }
 
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('x-api-key');
+        if ($apiKey !== null) {
+            $headers['x-api-key'] = $apiKey;
+        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {
@@ -467,16 +1469,16 @@ class ConnectionApi
      * @param  int $page_size Pagination page size (required)
      * @param  \DateTime|null $published_at_or_after published_at_or_after (optional)
      * @param  string[]|null $service_content_ids service_content_ids (optional)
-     * @param  string[]|null $channel_content_ids channel_content_ids (optional)
+     * @param  string[]|null $service_channel_content_ids service_channel_content_ids (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchConnections'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \OpenAPI\Client\Model\ConnectionSearchResponse|\OpenAPI\Client\Model\ProblemDetailsWithErrorsType|\OpenAPI\Client\Model\ProblemDetailsType
      */
-    public function searchConnections($page, $page_size, $published_at_or_after = null, $service_content_ids = null, $channel_content_ids = null, string $contentType = self::contentTypes['searchConnections'][0])
+    public function searchConnections($page, $page_size, $published_at_or_after = null, $service_content_ids = null, $service_channel_content_ids = null, string $contentType = self::contentTypes['searchConnections'][0])
     {
-        list($response) = $this->searchConnectionsWithHttpInfo($page, $page_size, $published_at_or_after, $service_content_ids, $channel_content_ids, $contentType);
+        list($response) = $this->searchConnectionsWithHttpInfo($page, $page_size, $published_at_or_after, $service_content_ids, $service_channel_content_ids, $contentType);
         return $response;
     }
 
@@ -489,16 +1491,16 @@ class ConnectionApi
      * @param  int $page_size Pagination page size (required)
      * @param  \DateTime|null $published_at_or_after (optional)
      * @param  string[]|null $service_content_ids (optional)
-     * @param  string[]|null $channel_content_ids (optional)
+     * @param  string[]|null $service_channel_content_ids (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchConnections'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \OpenAPI\Client\Model\ConnectionSearchResponse|\OpenAPI\Client\Model\ProblemDetailsWithErrorsType|\OpenAPI\Client\Model\ProblemDetailsType, HTTP status code, HTTP response headers (array of strings)
      */
-    public function searchConnectionsWithHttpInfo($page, $page_size, $published_at_or_after = null, $service_content_ids = null, $channel_content_ids = null, string $contentType = self::contentTypes['searchConnections'][0])
+    public function searchConnectionsWithHttpInfo($page, $page_size, $published_at_or_after = null, $service_content_ids = null, $service_channel_content_ids = null, string $contentType = self::contentTypes['searchConnections'][0])
     {
-        $request = $this->searchConnectionsRequest($page, $page_size, $published_at_or_after, $service_content_ids, $channel_content_ids, $contentType);
+        $request = $this->searchConnectionsRequest($page, $page_size, $published_at_or_after, $service_content_ids, $service_channel_content_ids, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -606,15 +1608,15 @@ class ConnectionApi
      * @param  int $page_size Pagination page size (required)
      * @param  \DateTime|null $published_at_or_after (optional)
      * @param  string[]|null $service_content_ids (optional)
-     * @param  string[]|null $channel_content_ids (optional)
+     * @param  string[]|null $service_channel_content_ids (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchConnections'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function searchConnectionsAsync($page, $page_size, $published_at_or_after = null, $service_content_ids = null, $channel_content_ids = null, string $contentType = self::contentTypes['searchConnections'][0])
+    public function searchConnectionsAsync($page, $page_size, $published_at_or_after = null, $service_content_ids = null, $service_channel_content_ids = null, string $contentType = self::contentTypes['searchConnections'][0])
     {
-        return $this->searchConnectionsAsyncWithHttpInfo($page, $page_size, $published_at_or_after, $service_content_ids, $channel_content_ids, $contentType)
+        return $this->searchConnectionsAsyncWithHttpInfo($page, $page_size, $published_at_or_after, $service_content_ids, $service_channel_content_ids, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -631,16 +1633,16 @@ class ConnectionApi
      * @param  int $page_size Pagination page size (required)
      * @param  \DateTime|null $published_at_or_after (optional)
      * @param  string[]|null $service_content_ids (optional)
-     * @param  string[]|null $channel_content_ids (optional)
+     * @param  string[]|null $service_channel_content_ids (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchConnections'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function searchConnectionsAsyncWithHttpInfo($page, $page_size, $published_at_or_after = null, $service_content_ids = null, $channel_content_ids = null, string $contentType = self::contentTypes['searchConnections'][0])
+    public function searchConnectionsAsyncWithHttpInfo($page, $page_size, $published_at_or_after = null, $service_content_ids = null, $service_channel_content_ids = null, string $contentType = self::contentTypes['searchConnections'][0])
     {
         $returnType = '\OpenAPI\Client\Model\ConnectionSearchResponse';
-        $request = $this->searchConnectionsRequest($page, $page_size, $published_at_or_after, $service_content_ids, $channel_content_ids, $contentType);
+        $request = $this->searchConnectionsRequest($page, $page_size, $published_at_or_after, $service_content_ids, $service_channel_content_ids, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -685,13 +1687,13 @@ class ConnectionApi
      * @param  int $page_size Pagination page size (required)
      * @param  \DateTime|null $published_at_or_after (optional)
      * @param  string[]|null $service_content_ids (optional)
-     * @param  string[]|null $channel_content_ids (optional)
+     * @param  string[]|null $service_channel_content_ids (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchConnections'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function searchConnectionsRequest($page, $page_size, $published_at_or_after = null, $service_content_ids = null, $channel_content_ids = null, string $contentType = self::contentTypes['searchConnections'][0])
+    public function searchConnectionsRequest($page, $page_size, $published_at_or_after = null, $service_content_ids = null, $service_channel_content_ids = null, string $contentType = self::contentTypes['searchConnections'][0])
     {
 
         // verify the required parameter 'page' is set
@@ -725,8 +1727,8 @@ class ConnectionApi
             throw new \InvalidArgumentException('invalid value for "$service_content_ids" when calling ConnectionApi.searchConnections, number of items must be less than or equal to 20.');
         }
         
-        if ($channel_content_ids !== null && count($channel_content_ids) > 20) {
-            throw new \InvalidArgumentException('invalid value for "$channel_content_ids" when calling ConnectionApi.searchConnections, number of items must be less than or equal to 20.');
+        if ($service_channel_content_ids !== null && count($service_channel_content_ids) > 20) {
+            throw new \InvalidArgumentException('invalid value for "$service_channel_content_ids" when calling ConnectionApi.searchConnections, number of items must be less than or equal to 20.');
         }
         
 
@@ -775,8 +1777,8 @@ class ConnectionApi
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $channel_content_ids,
-            'channelContentIds', // param base name
+            $service_channel_content_ids,
+            'serviceChannelContentIds', // param base name
             'array', // openApiType
             'form', // style
             true, // explode
@@ -817,6 +1819,11 @@ class ConnectionApi
             }
         }
 
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('x-api-key');
+        if ($apiKey !== null) {
+            $headers['x-api-key'] = $apiKey;
+        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {
@@ -833,6 +1840,378 @@ class ConnectionApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateConnection
+     *
+     * Update connection
+     *
+     * @param  string $service_content_id service_content_id (required)
+     * @param  string $service_channel_content_id service_channel_content_id (required)
+     * @param  \OpenAPI\Client\Model\PutConnectionRequest $put_connection_request put_connection_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateConnection'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \OpenAPI\Client\Model\ConnectionResponse|\OpenAPI\Client\Model\ProblemDetailsWithErrorsType|\OpenAPI\Client\Model\ProblemDetailsType|\OpenAPI\Client\Model\ProblemDetailsWithErrorsType|\OpenAPI\Client\Model\ProblemDetailsType
+     */
+    public function updateConnection($service_content_id, $service_channel_content_id, $put_connection_request, string $contentType = self::contentTypes['updateConnection'][0])
+    {
+        list($response) = $this->updateConnectionWithHttpInfo($service_content_id, $service_channel_content_id, $put_connection_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation updateConnectionWithHttpInfo
+     *
+     * Update connection
+     *
+     * @param  string $service_content_id (required)
+     * @param  string $service_channel_content_id (required)
+     * @param  \OpenAPI\Client\Model\PutConnectionRequest $put_connection_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateConnection'] to see the possible values for this operation
+     *
+     * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \OpenAPI\Client\Model\ConnectionResponse|\OpenAPI\Client\Model\ProblemDetailsWithErrorsType|\OpenAPI\Client\Model\ProblemDetailsType|\OpenAPI\Client\Model\ProblemDetailsWithErrorsType|\OpenAPI\Client\Model\ProblemDetailsType, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateConnectionWithHttpInfo($service_content_id, $service_channel_content_id, $put_connection_request, string $contentType = self::contentTypes['updateConnection'][0])
+    {
+        $request = $this->updateConnectionRequest($service_content_id, $service_channel_content_id, $put_connection_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\ConnectionResponse',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\ProblemDetailsWithErrorsType',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\ProblemDetailsType',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\ProblemDetailsWithErrorsType',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\OpenAPI\Client\Model\ProblemDetailsType',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\OpenAPI\Client\Model\ConnectionResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ConnectionResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ProblemDetailsWithErrorsType',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ProblemDetailsType',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ProblemDetailsWithErrorsType',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\OpenAPI\Client\Model\ProblemDetailsType',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateConnectionAsync
+     *
+     * Update connection
+     *
+     * @param  string $service_content_id (required)
+     * @param  string $service_channel_content_id (required)
+     * @param  \OpenAPI\Client\Model\PutConnectionRequest $put_connection_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateConnection'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateConnectionAsync($service_content_id, $service_channel_content_id, $put_connection_request, string $contentType = self::contentTypes['updateConnection'][0])
+    {
+        return $this->updateConnectionAsyncWithHttpInfo($service_content_id, $service_channel_content_id, $put_connection_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateConnectionAsyncWithHttpInfo
+     *
+     * Update connection
+     *
+     * @param  string $service_content_id (required)
+     * @param  string $service_channel_content_id (required)
+     * @param  \OpenAPI\Client\Model\PutConnectionRequest $put_connection_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateConnection'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateConnectionAsyncWithHttpInfo($service_content_id, $service_channel_content_id, $put_connection_request, string $contentType = self::contentTypes['updateConnection'][0])
+    {
+        $returnType = '\OpenAPI\Client\Model\ConnectionResponse';
+        $request = $this->updateConnectionRequest($service_content_id, $service_channel_content_id, $put_connection_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateConnection'
+     *
+     * @param  string $service_content_id (required)
+     * @param  string $service_channel_content_id (required)
+     * @param  \OpenAPI\Client\Model\PutConnectionRequest $put_connection_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateConnection'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateConnectionRequest($service_content_id, $service_channel_content_id, $put_connection_request, string $contentType = self::contentTypes['updateConnection'][0])
+    {
+
+        // verify the required parameter 'service_content_id' is set
+        if ($service_content_id === null || (is_array($service_content_id) && count($service_content_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $service_content_id when calling updateConnection'
+            );
+        }
+
+        // verify the required parameter 'service_channel_content_id' is set
+        if ($service_channel_content_id === null || (is_array($service_channel_content_id) && count($service_channel_content_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $service_channel_content_id when calling updateConnection'
+            );
+        }
+
+        // verify the required parameter 'put_connection_request' is set
+        if ($put_connection_request === null || (is_array($put_connection_request) && count($put_connection_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $put_connection_request when calling updateConnection'
+            );
+        }
+
+
+        $resourcePath = '/api/v12/connection/service/{serviceContentId}/channel/{serviceChannelContentId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($service_content_id !== null) {
+            $resourcePath = str_replace(
+                '{serviceContentId}',
+                ObjectSerializer::toPathValue($service_content_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($service_channel_content_id !== null) {
+            $resourcePath = str_replace(
+                '{serviceChannelContentId}',
+                ObjectSerializer::toPathValue($service_channel_content_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($put_connection_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($put_connection_request));
+            } else {
+                $httpBody = $put_connection_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('x-api-key');
+        if ($apiKey !== null) {
+            $headers['x-api-key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

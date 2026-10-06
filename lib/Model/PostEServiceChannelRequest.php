@@ -64,7 +64,8 @@ class PostEServiceChannelRequest implements ModelInterface, ArrayAccess, \JsonSe
         'area' => '\OpenAPI\Client\Model\AreaTypesRequest',
         'language_versions' => '\OpenAPI\Client\Model\EServiceChannelLanguageVersionsRequest',
         'electronic_signature' => '\OpenAPI\Client\Model\SignatureRequest',
-        'electronic_identification' => '\OpenAPI\Client\Model\ElectronicIdentification'
+        'electronic_identification' => '\OpenAPI\Client\Model\ElectronicIdentification',
+        'support_contact_method_priority' => '\OpenAPI\Client\Model\SupportContactMethodPriorityRequest'
     ];
 
     /**
@@ -81,7 +82,8 @@ class PostEServiceChannelRequest implements ModelInterface, ArrayAccess, \JsonSe
         'area' => null,
         'language_versions' => null,
         'electronic_signature' => null,
-        'electronic_identification' => null
+        'electronic_identification' => null,
+        'support_contact_method_priority' => null
     ];
 
     /**
@@ -96,7 +98,8 @@ class PostEServiceChannelRequest implements ModelInterface, ArrayAccess, \JsonSe
         'area' => false,
         'language_versions' => false,
         'electronic_signature' => false,
-        'electronic_identification' => false
+        'electronic_identification' => false,
+        'support_contact_method_priority' => false
     ];
 
     /**
@@ -191,7 +194,8 @@ class PostEServiceChannelRequest implements ModelInterface, ArrayAccess, \JsonSe
         'area' => 'area',
         'language_versions' => 'languageVersions',
         'electronic_signature' => 'electronicSignature',
-        'electronic_identification' => 'electronicIdentification'
+        'electronic_identification' => 'electronicIdentification',
+        'support_contact_method_priority' => 'supportContactMethodPriority'
     ];
 
     /**
@@ -206,7 +210,8 @@ class PostEServiceChannelRequest implements ModelInterface, ArrayAccess, \JsonSe
         'area' => 'setArea',
         'language_versions' => 'setLanguageVersions',
         'electronic_signature' => 'setElectronicSignature',
-        'electronic_identification' => 'setElectronicIdentification'
+        'electronic_identification' => 'setElectronicIdentification',
+        'support_contact_method_priority' => 'setSupportContactMethodPriority'
     ];
 
     /**
@@ -221,7 +226,8 @@ class PostEServiceChannelRequest implements ModelInterface, ArrayAccess, \JsonSe
         'area' => 'getArea',
         'language_versions' => 'getLanguageVersions',
         'electronic_signature' => 'getElectronicSignature',
-        'electronic_identification' => 'getElectronicIdentification'
+        'electronic_identification' => 'getElectronicIdentification',
+        'support_contact_method_priority' => 'getSupportContactMethodPriority'
     ];
 
     /**
@@ -288,6 +294,7 @@ class PostEServiceChannelRequest implements ModelInterface, ArrayAccess, \JsonSe
         $this->setIfExists('language_versions', $data ?? [], null);
         $this->setIfExists('electronic_signature', $data ?? [], null);
         $this->setIfExists('electronic_identification', $data ?? [], null);
+        $this->setIfExists('support_contact_method_priority', $data ?? [], null);
     }
 
     /**
@@ -341,6 +348,9 @@ class PostEServiceChannelRequest implements ModelInterface, ArrayAccess, \JsonSe
         }
         if ($this->container['electronic_identification'] === null) {
             $invalidProperties[] = "'electronic_identification' can't be null";
+        }
+        if ($this->container['support_contact_method_priority'] === null) {
+            $invalidProperties[] = "'support_contact_method_priority' can't be null";
         }
         return $invalidProperties;
     }
@@ -547,6 +557,33 @@ class PostEServiceChannelRequest implements ModelInterface, ArrayAccess, \JsonSe
             throw new \InvalidArgumentException('non-nullable electronic_identification cannot be null');
         }
         $this->container['electronic_identification'] = $electronic_identification;
+
+        return $this;
+    }
+
+    /**
+     * Gets support_contact_method_priority
+     *
+     * @return \OpenAPI\Client\Model\SupportContactMethodPriorityRequest
+     */
+    public function getSupportContactMethodPriority()
+    {
+        return $this->container['support_contact_method_priority'];
+    }
+
+    /**
+     * Sets support_contact_method_priority
+     *
+     * @param \OpenAPI\Client\Model\SupportContactMethodPriorityRequest $support_contact_method_priority support_contact_method_priority
+     *
+     * @return self
+     */
+    public function setSupportContactMethodPriority($support_contact_method_priority)
+    {
+        if (is_null($support_contact_method_priority)) {
+            throw new \InvalidArgumentException('non-nullable support_contact_method_priority cannot be null');
+        }
+        $this->container['support_contact_method_priority'] = $support_contact_method_priority;
 
         return $this;
     }

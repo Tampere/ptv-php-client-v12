@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **charge_type** | [**\OpenAPI\Client\Model\ServiceChargeType**](ServiceChargeType.md) |  |
 **funding_type** | [**\OpenAPI\Client\Model\ServiceFundingType**](ServiceFundingType.md) |  |
 **service_languages** | [**\OpenAPI\Client\Model\ServiceLanguage[]**](ServiceLanguage.md) | Request service languages |
+**general_description_content_id** | **string** | Content id type |
 **service_type** | **string** |  |
 **language_versions** | [**\OpenAPI\Client\Model\ServiceServiceLanguageVersionsRequest**](ServiceServiceLanguageVersionsRequest.md) |  |
 

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **service_languages** | [**\OpenAPI\Client\Model\ServiceLanguage[]**](ServiceLanguage.md) | Service languages |
 **area** | [**\OpenAPI\Client\Model\AreaTypesResponse**](AreaTypesResponse.md) |  |
 **published_at** | **\DateTime** | string, e.g. 2025-09-22T07:32:52.026Z |
-**service_channel_type** | [**\OpenAPI\Client\Model\PhoneChannelType**](PhoneChannelType.md) |  |
+**service_channel_type** | [**\OpenAPI\Client\Model\TelephoneChannelType**](TelephoneChannelType.md) |  |
 **language_versions** | [**\OpenAPI\Client\Model\PhoneChannelLanguageVersionsResponse**](PhoneChannelLanguageVersionsResponse.md) |  |
 **service_hours** | [**\OpenAPI\Client\Model\ServiceHoursResponse**](ServiceHoursResponse.md) |  |
 

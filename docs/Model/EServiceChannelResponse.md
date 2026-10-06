@@ -16,5 +16,6 @@ Name | Type | Description | Notes
 **electronic_signature** | [**\OpenAPI\Client\Model\Signature**](Signature.md) |  |
 **electronic_identification** | [**\OpenAPI\Client\Model\ElectronicIdentification**](ElectronicIdentification.md) |  |
 **service_hours** | [**\OpenAPI\Client\Model\ServiceHoursResponse**](ServiceHoursResponse.md) |  |
+**support_contact_method_priority** | [**\OpenAPI\Client\Model\SupportContactMethodPriority[]**](SupportContactMethodPriority.md) | Support contact method priority response |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

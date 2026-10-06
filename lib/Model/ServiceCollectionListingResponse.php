@@ -61,7 +61,8 @@ class ServiceCollectionListingResponse implements ModelInterface, ArrayAccess, \
         'migrated_at' => '\DateTime',
         'content_id' => 'string',
         'organization_content_id' => 'string',
-        'language_versions' => '\OpenAPI\Client\Model\ServiceCollectionLanguageVersionsResponse'
+        'language_versions' => '\OpenAPI\Client\Model\ServiceCollectionLanguageVersionsResponse',
+        'published_at' => '\DateTime'
     ];
 
     /**
@@ -75,7 +76,8 @@ class ServiceCollectionListingResponse implements ModelInterface, ArrayAccess, \
         'migrated_at' => 'date-time',
         'content_id' => 'uuid',
         'organization_content_id' => 'uuid',
-        'language_versions' => null
+        'language_versions' => null,
+        'published_at' => 'date-time'
     ];
 
     /**
@@ -87,7 +89,8 @@ class ServiceCollectionListingResponse implements ModelInterface, ArrayAccess, \
         'migrated_at' => true,
         'content_id' => false,
         'organization_content_id' => false,
-        'language_versions' => false
+        'language_versions' => false,
+        'published_at' => true
     ];
 
     /**
@@ -179,7 +182,8 @@ class ServiceCollectionListingResponse implements ModelInterface, ArrayAccess, \
         'migrated_at' => 'migratedAt',
         'content_id' => 'contentId',
         'organization_content_id' => 'organizationContentId',
-        'language_versions' => 'languageVersions'
+        'language_versions' => 'languageVersions',
+        'published_at' => 'publishedAt'
     ];
 
     /**
@@ -191,7 +195,8 @@ class ServiceCollectionListingResponse implements ModelInterface, ArrayAccess, \
         'migrated_at' => 'setMigratedAt',
         'content_id' => 'setContentId',
         'organization_content_id' => 'setOrganizationContentId',
-        'language_versions' => 'setLanguageVersions'
+        'language_versions' => 'setLanguageVersions',
+        'published_at' => 'setPublishedAt'
     ];
 
     /**
@@ -203,7 +208,8 @@ class ServiceCollectionListingResponse implements ModelInterface, ArrayAccess, \
         'migrated_at' => 'getMigratedAt',
         'content_id' => 'getContentId',
         'organization_content_id' => 'getOrganizationContentId',
-        'language_versions' => 'getLanguageVersions'
+        'language_versions' => 'getLanguageVersions',
+        'published_at' => 'getPublishedAt'
     ];
 
     /**
@@ -267,6 +273,7 @@ class ServiceCollectionListingResponse implements ModelInterface, ArrayAccess, \
         $this->setIfExists('content_id', $data ?? [], null);
         $this->setIfExists('organization_content_id', $data ?? [], null);
         $this->setIfExists('language_versions', $data ?? [], null);
+        $this->setIfExists('published_at', $data ?? [], null);
     }
 
     /**
@@ -304,6 +311,9 @@ class ServiceCollectionListingResponse implements ModelInterface, ArrayAccess, \
         }
         if ($this->container['language_versions'] === null) {
             $invalidProperties[] = "'language_versions' can't be null";
+        }
+        if ($this->container['published_at'] === null && !$this->isNullableSetToNull('published_at')) {
+            $invalidProperties[] = "'published_at' is required";
         }
         return $invalidProperties;
     }
@@ -431,6 +441,40 @@ class ServiceCollectionListingResponse implements ModelInterface, ArrayAccess, \
             throw new \InvalidArgumentException('non-nullable language_versions cannot be null');
         }
         $this->container['language_versions'] = $language_versions;
+
+        return $this;
+    }
+
+    /**
+     * Gets published_at
+     *
+     * @return \DateTime|null
+     */
+    public function getPublishedAt()
+    {
+        return $this->container['published_at'];
+    }
+
+    /**
+     * Sets published_at
+     *
+     * @param \DateTime|null $published_at string, e.g. 2025-09-22T07:32:52.026Z
+     *
+     * @return self
+     */
+    public function setPublishedAt($published_at)
+    {
+        if (is_null($published_at)) {
+            array_push($this->openAPINullablesSetToNull, 'published_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('published_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['published_at'] = $published_at;
 
         return $this;
     }

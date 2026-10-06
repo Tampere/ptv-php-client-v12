@@ -299,8 +299,8 @@ class VoucherWithUrlRequestUrlsInner implements ModelInterface, ArrayAccess, \Js
             $invalidProperties[] = "invalid value for 'name', the character length must be bigger than or equal to 1.";
         }
 
-        if (!preg_match("/\\S+/", $this->container['name'])) {
-            $invalidProperties[] = "invalid value for 'name', must be conform to the pattern /\\S+/.";
+        if (!preg_match("/^(\\S+.*\\S+|\\S)$/", $this->container['name'])) {
+            $invalidProperties[] = "invalid value for 'name', must be conform to the pattern /^(\\S+.*\\S+|\\S)$/.";
         }
 
         if ($this->container['url'] === null) {
@@ -325,8 +325,8 @@ class VoucherWithUrlRequestUrlsInner implements ModelInterface, ArrayAccess, \Js
             $invalidProperties[] = "invalid value for 'additional_information', the character length must be bigger than or equal to 1.";
         }
 
-        if (!is_null($this->container['additional_information']) && !preg_match("/\\S+/", $this->container['additional_information'])) {
-            $invalidProperties[] = "invalid value for 'additional_information', must be conform to the pattern /\\S+/.";
+        if (!is_null($this->container['additional_information']) && !preg_match("/^(\\S+.*\\S+|\\S)$/", $this->container['additional_information'])) {
+            $invalidProperties[] = "invalid value for 'additional_information', must be conform to the pattern /^(\\S+.*\\S+|\\S)$/.";
         }
 
         return $invalidProperties;
@@ -372,8 +372,8 @@ class VoucherWithUrlRequestUrlsInner implements ModelInterface, ArrayAccess, \Js
         if ((mb_strlen($name) < 1)) {
             throw new \InvalidArgumentException('invalid length for $name when calling VoucherWithUrlRequestUrlsInner., must be bigger than or equal to 1.');
         }
-        if ((!preg_match("/\\S+/", ObjectSerializer::toString($name)))) {
-            throw new \InvalidArgumentException("invalid value for \$name when calling VoucherWithUrlRequestUrlsInner., must conform to the pattern /\\S+/.");
+        if ((!preg_match("/^(\\S+.*\\S+|\\S)$/", ObjectSerializer::toString($name)))) {
+            throw new \InvalidArgumentException("invalid value for \$name when calling VoucherWithUrlRequestUrlsInner., must conform to the pattern /^(\\S+.*\\S+|\\S)$/.");
         }
 
         $this->container['name'] = $name;
@@ -450,8 +450,8 @@ class VoucherWithUrlRequestUrlsInner implements ModelInterface, ArrayAccess, \Js
         if (!is_null($additional_information) && (mb_strlen($additional_information) < 1)) {
             throw new \InvalidArgumentException('invalid length for $additional_information when calling VoucherWithUrlRequestUrlsInner., must be bigger than or equal to 1.');
         }
-        if (!is_null($additional_information) && (!preg_match("/\\S+/", ObjectSerializer::toString($additional_information)))) {
-            throw new \InvalidArgumentException("invalid value for \$additional_information when calling VoucherWithUrlRequestUrlsInner., must conform to the pattern /\\S+/.");
+        if (!is_null($additional_information) && (!preg_match("/^(\\S+.*\\S+|\\S)$/", ObjectSerializer::toString($additional_information)))) {
+            throw new \InvalidArgumentException("invalid value for \$additional_information when calling VoucherWithUrlRequestUrlsInner., must conform to the pattern /^(\\S+.*\\S+|\\S)$/.");
         }
 
         $this->container['additional_information'] = $additional_information;

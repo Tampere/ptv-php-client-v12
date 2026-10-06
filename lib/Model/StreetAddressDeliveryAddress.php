@@ -58,9 +58,11 @@ class StreetAddressDeliveryAddress implements ModelInterface, ArrayAccess, \Json
      * @var string[]
      */
     protected static $openAPITypes = [
+        'address_source' => '\OpenAPI\Client\Model\AddressSourceResponse',
         'street_name' => '\OpenAPI\Client\Model\WeeklyDateRangeServiceHourHeading',
         'address_detail' => 'string',
         'postal_code' => 'string',
+        'coordinates' => '\OpenAPI\Client\Model\CoordinateResponse[]',
         'additional_information' => '\OpenAPI\Client\Model\WeeklyDateRangeServiceHourHeading',
         'recipient' => '\OpenAPI\Client\Model\StreetAddressDeliveryAddressRecipient',
         'delivery_address_type' => 'string'
@@ -74,9 +76,11 @@ class StreetAddressDeliveryAddress implements ModelInterface, ArrayAccess, \Json
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'address_source' => null,
         'street_name' => null,
         'address_detail' => null,
         'postal_code' => null,
+        'coordinates' => null,
         'additional_information' => null,
         'recipient' => null,
         'delivery_address_type' => null
@@ -88,9 +92,11 @@ class StreetAddressDeliveryAddress implements ModelInterface, ArrayAccess, \Json
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'address_source' => false,
         'street_name' => false,
         'address_detail' => false,
         'postal_code' => false,
+        'coordinates' => false,
         'additional_information' => false,
         'recipient' => false,
         'delivery_address_type' => false
@@ -182,9 +188,11 @@ class StreetAddressDeliveryAddress implements ModelInterface, ArrayAccess, \Json
      * @var string[]
      */
     protected static $attributeMap = [
+        'address_source' => 'addressSource',
         'street_name' => 'streetName',
         'address_detail' => 'addressDetail',
         'postal_code' => 'postalCode',
+        'coordinates' => 'coordinates',
         'additional_information' => 'additionalInformation',
         'recipient' => 'recipient',
         'delivery_address_type' => 'deliveryAddressType'
@@ -196,9 +204,11 @@ class StreetAddressDeliveryAddress implements ModelInterface, ArrayAccess, \Json
      * @var string[]
      */
     protected static $setters = [
+        'address_source' => 'setAddressSource',
         'street_name' => 'setStreetName',
         'address_detail' => 'setAddressDetail',
         'postal_code' => 'setPostalCode',
+        'coordinates' => 'setCoordinates',
         'additional_information' => 'setAdditionalInformation',
         'recipient' => 'setRecipient',
         'delivery_address_type' => 'setDeliveryAddressType'
@@ -210,9 +220,11 @@ class StreetAddressDeliveryAddress implements ModelInterface, ArrayAccess, \Json
      * @var string[]
      */
     protected static $getters = [
+        'address_source' => 'getAddressSource',
         'street_name' => 'getStreetName',
         'address_detail' => 'getAddressDetail',
         'postal_code' => 'getPostalCode',
+        'coordinates' => 'getCoordinates',
         'additional_information' => 'getAdditionalInformation',
         'recipient' => 'getRecipient',
         'delivery_address_type' => 'getDeliveryAddressType'
@@ -290,9 +302,11 @@ class StreetAddressDeliveryAddress implements ModelInterface, ArrayAccess, \Json
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('address_source', $data ?? [], null);
         $this->setIfExists('street_name', $data ?? [], null);
         $this->setIfExists('address_detail', $data ?? [], null);
         $this->setIfExists('postal_code', $data ?? [], null);
+        $this->setIfExists('coordinates', $data ?? [], null);
         $this->setIfExists('additional_information', $data ?? [], null);
         $this->setIfExists('recipient', $data ?? [], null);
         $this->setIfExists('delivery_address_type', $data ?? [], null);
@@ -325,6 +339,9 @@ class StreetAddressDeliveryAddress implements ModelInterface, ArrayAccess, \Json
     {
         $invalidProperties = [];
 
+        if ($this->container['address_source'] === null) {
+            $invalidProperties[] = "'address_source' can't be null";
+        }
         if ($this->container['street_name'] === null) {
             $invalidProperties[] = "'street_name' can't be null";
         }
@@ -333,6 +350,9 @@ class StreetAddressDeliveryAddress implements ModelInterface, ArrayAccess, \Json
         }
         if ($this->container['postal_code'] === null) {
             $invalidProperties[] = "'postal_code' can't be null";
+        }
+        if ($this->container['coordinates'] === null) {
+            $invalidProperties[] = "'coordinates' can't be null";
         }
         if ($this->container['additional_information'] === null) {
             $invalidProperties[] = "'additional_information' can't be null";
@@ -366,6 +386,33 @@ class StreetAddressDeliveryAddress implements ModelInterface, ArrayAccess, \Json
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets address_source
+     *
+     * @return \OpenAPI\Client\Model\AddressSourceResponse
+     */
+    public function getAddressSource()
+    {
+        return $this->container['address_source'];
+    }
+
+    /**
+     * Sets address_source
+     *
+     * @param \OpenAPI\Client\Model\AddressSourceResponse $address_source address_source
+     *
+     * @return self
+     */
+    public function setAddressSource($address_source)
+    {
+        if (is_null($address_source)) {
+            throw new \InvalidArgumentException('non-nullable address_source cannot be null');
+        }
+        $this->container['address_source'] = $address_source;
+
+        return $this;
+    }
 
     /**
      * Gets street_name
@@ -449,6 +496,33 @@ class StreetAddressDeliveryAddress implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
+     * Gets coordinates
+     *
+     * @return \OpenAPI\Client\Model\CoordinateResponse[]
+     */
+    public function getCoordinates()
+    {
+        return $this->container['coordinates'];
+    }
+
+    /**
+     * Sets coordinates
+     *
+     * @param \OpenAPI\Client\Model\CoordinateResponse[] $coordinates coordinates
+     *
+     * @return self
+     */
+    public function setCoordinates($coordinates)
+    {
+        if (is_null($coordinates)) {
+            throw new \InvalidArgumentException('non-nullable coordinates cannot be null');
+        }
+        $this->container['coordinates'] = $coordinates;
+
+        return $this;
+    }
+
+    /**
      * Gets additional_information
      *
      * @return \OpenAPI\Client\Model\WeeklyDateRangeServiceHourHeading
@@ -515,7 +589,7 @@ class StreetAddressDeliveryAddress implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets delivery_address_type
      *
-     * @param string $delivery_address_type delivery_address_type
+     * @param string $delivery_address_type Street address delivery address type
      *
      * @return self
      */

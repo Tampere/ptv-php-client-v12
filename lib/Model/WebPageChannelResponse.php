@@ -66,7 +66,8 @@ class WebPageChannelResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'area' => '\OpenAPI\Client\Model\AreaTypesResponse',
         'published_at' => '\DateTime',
         'service_channel_type' => '\OpenAPI\Client\Model\WebPageChannelType',
-        'language_versions' => '\OpenAPI\Client\Model\WebPageChannelLanguageVersionsResponse'
+        'language_versions' => '\OpenAPI\Client\Model\WebPageChannelLanguageVersionsResponse',
+        'support_contact_method_priority' => '\OpenAPI\Client\Model\SupportContactMethodPriority[]'
     ];
 
     /**
@@ -85,7 +86,8 @@ class WebPageChannelResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'area' => null,
         'published_at' => 'date-time',
         'service_channel_type' => null,
-        'language_versions' => null
+        'language_versions' => null,
+        'support_contact_method_priority' => null
     ];
 
     /**
@@ -102,7 +104,8 @@ class WebPageChannelResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'area' => true,
         'published_at' => true,
         'service_channel_type' => false,
-        'language_versions' => false
+        'language_versions' => false,
+        'support_contact_method_priority' => false
     ];
 
     /**
@@ -199,7 +202,8 @@ class WebPageChannelResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'area' => 'area',
         'published_at' => 'publishedAt',
         'service_channel_type' => 'serviceChannelType',
-        'language_versions' => 'languageVersions'
+        'language_versions' => 'languageVersions',
+        'support_contact_method_priority' => 'supportContactMethodPriority'
     ];
 
     /**
@@ -216,7 +220,8 @@ class WebPageChannelResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'area' => 'setArea',
         'published_at' => 'setPublishedAt',
         'service_channel_type' => 'setServiceChannelType',
-        'language_versions' => 'setLanguageVersions'
+        'language_versions' => 'setLanguageVersions',
+        'support_contact_method_priority' => 'setSupportContactMethodPriority'
     ];
 
     /**
@@ -233,7 +238,8 @@ class WebPageChannelResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'area' => 'getArea',
         'published_at' => 'getPublishedAt',
         'service_channel_type' => 'getServiceChannelType',
-        'language_versions' => 'getLanguageVersions'
+        'language_versions' => 'getLanguageVersions',
+        'support_contact_method_priority' => 'getSupportContactMethodPriority'
     ];
 
     /**
@@ -302,6 +308,7 @@ class WebPageChannelResponse implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('published_at', $data ?? [], null);
         $this->setIfExists('service_channel_type', $data ?? [], null);
         $this->setIfExists('language_versions', $data ?? [], null);
+        $this->setIfExists('support_contact_method_priority', $data ?? [], null);
     }
 
     /**
@@ -354,6 +361,9 @@ class WebPageChannelResponse implements ModelInterface, ArrayAccess, \JsonSerial
         }
         if ($this->container['language_versions'] === null) {
             $invalidProperties[] = "'language_versions' can't be null";
+        }
+        if ($this->container['support_contact_method_priority'] === null) {
+            $invalidProperties[] = "'support_contact_method_priority' can't be null";
         }
         return $invalidProperties;
     }
@@ -630,6 +640,33 @@ class WebPageChannelResponse implements ModelInterface, ArrayAccess, \JsonSerial
             throw new \InvalidArgumentException('non-nullable language_versions cannot be null');
         }
         $this->container['language_versions'] = $language_versions;
+
+        return $this;
+    }
+
+    /**
+     * Gets support_contact_method_priority
+     *
+     * @return \OpenAPI\Client\Model\SupportContactMethodPriority[]
+     */
+    public function getSupportContactMethodPriority()
+    {
+        return $this->container['support_contact_method_priority'];
+    }
+
+    /**
+     * Sets support_contact_method_priority
+     *
+     * @param \OpenAPI\Client\Model\SupportContactMethodPriority[] $support_contact_method_priority Support contact method priority response
+     *
+     * @return self
+     */
+    public function setSupportContactMethodPriority($support_contact_method_priority)
+    {
+        if (is_null($support_contact_method_priority)) {
+            throw new \InvalidArgumentException('non-nullable support_contact_method_priority cannot be null');
+        }
+        $this->container['support_contact_method_priority'] = $support_contact_method_priority;
 
         return $this;
     }

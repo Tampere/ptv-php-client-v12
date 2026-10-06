@@ -62,7 +62,8 @@ class ServiceCollectionResponse implements ModelInterface, ArrayAccess, \JsonSer
         'content_id' => 'string',
         'organization_content_id' => 'string',
         'language_versions' => '\OpenAPI\Client\Model\ServiceCollectionLanguageVersionsResponse',
-        'items' => '\OpenAPI\Client\Model\ServiceCollectionItemResponse[]'
+        'published_at' => '\DateTime',
+        'items' => '\OpenAPI\Client\Model\ServiceCollectionItem[]'
     ];
 
     /**
@@ -77,6 +78,7 @@ class ServiceCollectionResponse implements ModelInterface, ArrayAccess, \JsonSer
         'content_id' => 'uuid',
         'organization_content_id' => 'uuid',
         'language_versions' => null,
+        'published_at' => 'date-time',
         'items' => null
     ];
 
@@ -90,6 +92,7 @@ class ServiceCollectionResponse implements ModelInterface, ArrayAccess, \JsonSer
         'content_id' => false,
         'organization_content_id' => false,
         'language_versions' => false,
+        'published_at' => true,
         'items' => false
     ];
 
@@ -183,6 +186,7 @@ class ServiceCollectionResponse implements ModelInterface, ArrayAccess, \JsonSer
         'content_id' => 'contentId',
         'organization_content_id' => 'organizationContentId',
         'language_versions' => 'languageVersions',
+        'published_at' => 'publishedAt',
         'items' => 'items'
     ];
 
@@ -196,6 +200,7 @@ class ServiceCollectionResponse implements ModelInterface, ArrayAccess, \JsonSer
         'content_id' => 'setContentId',
         'organization_content_id' => 'setOrganizationContentId',
         'language_versions' => 'setLanguageVersions',
+        'published_at' => 'setPublishedAt',
         'items' => 'setItems'
     ];
 
@@ -209,6 +214,7 @@ class ServiceCollectionResponse implements ModelInterface, ArrayAccess, \JsonSer
         'content_id' => 'getContentId',
         'organization_content_id' => 'getOrganizationContentId',
         'language_versions' => 'getLanguageVersions',
+        'published_at' => 'getPublishedAt',
         'items' => 'getItems'
     ];
 
@@ -273,6 +279,7 @@ class ServiceCollectionResponse implements ModelInterface, ArrayAccess, \JsonSer
         $this->setIfExists('content_id', $data ?? [], null);
         $this->setIfExists('organization_content_id', $data ?? [], null);
         $this->setIfExists('language_versions', $data ?? [], null);
+        $this->setIfExists('published_at', $data ?? [], null);
         $this->setIfExists('items', $data ?? [], null);
     }
 
@@ -311,6 +318,9 @@ class ServiceCollectionResponse implements ModelInterface, ArrayAccess, \JsonSer
         }
         if ($this->container['language_versions'] === null) {
             $invalidProperties[] = "'language_versions' can't be null";
+        }
+        if ($this->container['published_at'] === null && !$this->isNullableSetToNull('published_at')) {
+            $invalidProperties[] = "'published_at' is required";
         }
         if ($this->container['items'] === null) {
             $invalidProperties[] = "'items' can't be null";
@@ -446,9 +456,43 @@ class ServiceCollectionResponse implements ModelInterface, ArrayAccess, \JsonSer
     }
 
     /**
+     * Gets published_at
+     *
+     * @return \DateTime|null
+     */
+    public function getPublishedAt()
+    {
+        return $this->container['published_at'];
+    }
+
+    /**
+     * Sets published_at
+     *
+     * @param \DateTime|null $published_at string, e.g. 2025-09-22T07:32:52.026Z
+     *
+     * @return self
+     */
+    public function setPublishedAt($published_at)
+    {
+        if (is_null($published_at)) {
+            array_push($this->openAPINullablesSetToNull, 'published_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('published_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['published_at'] = $published_at;
+
+        return $this;
+    }
+
+    /**
      * Gets items
      *
-     * @return \OpenAPI\Client\Model\ServiceCollectionItemResponse[]
+     * @return \OpenAPI\Client\Model\ServiceCollectionItem[]
      */
     public function getItems()
     {
@@ -458,7 +502,7 @@ class ServiceCollectionResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets items
      *
-     * @param \OpenAPI\Client\Model\ServiceCollectionItemResponse[] $items items
+     * @param \OpenAPI\Client\Model\ServiceCollectionItem[] $items items
      *
      * @return self
      */

@@ -312,6 +312,10 @@ class SignatureRequiredRequest implements ModelInterface, ArrayAccess, \JsonSeri
         if ($this->container['number_of_required_signatures'] === null) {
             $invalidProperties[] = "'number_of_required_signatures' can't be null";
         }
+        if (($this->container['number_of_required_signatures'] > 9)) {
+            $invalidProperties[] = "invalid value for 'number_of_required_signatures', must be smaller than or equal to 9.";
+        }
+
         if (($this->container['number_of_required_signatures'] < 1)) {
             $invalidProperties[] = "invalid value for 'number_of_required_signatures', must be bigger than or equal to 1.";
         }
@@ -385,6 +389,9 @@ class SignatureRequiredRequest implements ModelInterface, ArrayAccess, \JsonSeri
             throw new \InvalidArgumentException('non-nullable number_of_required_signatures cannot be null');
         }
 
+        if (($number_of_required_signatures > 9)) {
+            throw new \InvalidArgumentException('invalid value for $number_of_required_signatures when calling SignatureRequiredRequest., must be smaller than or equal to 9.');
+        }
         if (($number_of_required_signatures < 1)) {
             throw new \InvalidArgumentException('invalid value for $number_of_required_signatures when calling SignatureRequiredRequest., must be bigger than or equal to 1.');
         }

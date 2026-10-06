@@ -65,7 +65,7 @@ class PhoneChannelResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'service_languages' => '\OpenAPI\Client\Model\ServiceLanguage[]',
         'area' => '\OpenAPI\Client\Model\AreaTypesResponse',
         'published_at' => '\DateTime',
-        'service_channel_type' => '\OpenAPI\Client\Model\PhoneChannelType',
+        'service_channel_type' => '\OpenAPI\Client\Model\TelephoneChannelType',
         'language_versions' => '\OpenAPI\Client\Model\PhoneChannelLanguageVersionsResponse',
         'service_hours' => '\OpenAPI\Client\Model\ServiceHoursResponse'
     ];
@@ -593,7 +593,7 @@ class PhoneChannelResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets service_channel_type
      *
-     * @return \OpenAPI\Client\Model\PhoneChannelType
+     * @return \OpenAPI\Client\Model\TelephoneChannelType
      */
     public function getServiceChannelType()
     {
@@ -603,7 +603,7 @@ class PhoneChannelResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets service_channel_type
      *
-     * @param \OpenAPI\Client\Model\PhoneChannelType $service_channel_type service_channel_type
+     * @param \OpenAPI\Client\Model\TelephoneChannelType $service_channel_type service_channel_type
      *
      * @return self
      */

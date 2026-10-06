@@ -14,5 +14,6 @@ Name | Type | Description | Notes
 **service_channel_type** | [**\OpenAPI\Client\Model\PrintableFormChannelType**](PrintableFormChannelType.md) |  |
 **language_versions** | [**\OpenAPI\Client\Model\PrintableFormChannelLanguageVersionsResponse**](PrintableFormChannelLanguageVersionsResponse.md) |  |
 **delivery_addresses** | [**\OpenAPI\Client\Model\DeliveryAddress[]**](DeliveryAddress.md) |  |
+**support_contact_method_priority** | [**\OpenAPI\Client\Model\SupportContactMethodPriority[]**](SupportContactMethodPriority.md) | Support contact method priority response |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

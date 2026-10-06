@@ -99,7 +99,7 @@ class ServiceServiceLanguageVersionRequest implements ModelInterface, ArrayAcces
         'name' => false,
         'alternative_name' => true,
         'summary' => false,
-        'description' => false,
+        'description' => true,
         'user_instructions' => true,
         'conditions' => true,
         'legislation_links' => false,
@@ -349,8 +349,8 @@ class ServiceServiceLanguageVersionRequest implements ModelInterface, ArrayAcces
             $invalidProperties[] = "invalid value for 'name', the character length must be bigger than or equal to 1.";
         }
 
-        if (!preg_match("/\\S+/", $this->container['name'])) {
-            $invalidProperties[] = "invalid value for 'name', must be conform to the pattern /\\S+/.";
+        if (!preg_match("/^(\\S+.*\\S+|\\S)$/", $this->container['name'])) {
+            $invalidProperties[] = "invalid value for 'name', must be conform to the pattern /^(\\S+.*\\S+|\\S)$/.";
         }
 
         if ($this->container['alternative_name'] === null && !$this->isNullableSetToNull('alternative_name')) {
@@ -364,8 +364,8 @@ class ServiceServiceLanguageVersionRequest implements ModelInterface, ArrayAcces
             $invalidProperties[] = "invalid value for 'alternative_name', the character length must be bigger than or equal to 1.";
         }
 
-        if (!is_null($this->container['alternative_name']) && !preg_match("/\\S+/", $this->container['alternative_name'])) {
-            $invalidProperties[] = "invalid value for 'alternative_name', must be conform to the pattern /\\S+/.";
+        if (!is_null($this->container['alternative_name']) && !preg_match("/^(\\S+.*\\S+|\\S)$/", $this->container['alternative_name'])) {
+            $invalidProperties[] = "invalid value for 'alternative_name', must be conform to the pattern /^(\\S+.*\\S+|\\S)$/.";
         }
 
         if ($this->container['summary'] === null) {
@@ -379,32 +379,24 @@ class ServiceServiceLanguageVersionRequest implements ModelInterface, ArrayAcces
             $invalidProperties[] = "invalid value for 'summary', the character length must be bigger than or equal to 1.";
         }
 
-        if (!preg_match("/\\S+/", $this->container['summary'])) {
-            $invalidProperties[] = "invalid value for 'summary', must be conform to the pattern /\\S+/.";
+        if (!preg_match("/^(\\S+.*\\S+|\\S)$/", $this->container['summary'])) {
+            $invalidProperties[] = "invalid value for 'summary', must be conform to the pattern /^(\\S+.*\\S+|\\S)$/.";
         }
 
-        if ($this->container['description'] === null) {
-            $invalidProperties[] = "'description' can't be null";
+        if ($this->container['description'] === null && !$this->isNullableSetToNull('description')) {
+            $invalidProperties[] = "'description' is required";
         }
-        if ((mb_strlen($this->container['description']) > 5000)) {
-            $invalidProperties[] = "invalid value for 'description', the character length must be smaller than or equal to 5000.";
-        }
-
-        if ((mb_strlen($this->container['description']) < 1)) {
+        if (!is_null($this->container['description']) && (mb_strlen($this->container['description']) < 1)) {
             $invalidProperties[] = "invalid value for 'description', the character length must be bigger than or equal to 1.";
         }
 
-        if (!preg_match("/\\S+/", $this->container['description'])) {
+        if (!is_null($this->container['description']) && !preg_match("/\\S+/", $this->container['description'])) {
             $invalidProperties[] = "invalid value for 'description', must be conform to the pattern /\\S+/.";
         }
 
         if ($this->container['user_instructions'] === null && !$this->isNullableSetToNull('user_instructions')) {
             $invalidProperties[] = "'user_instructions' is required";
         }
-        if (!is_null($this->container['user_instructions']) && (mb_strlen($this->container['user_instructions']) > 5000)) {
-            $invalidProperties[] = "invalid value for 'user_instructions', the character length must be smaller than or equal to 5000.";
-        }
-
         if (!is_null($this->container['user_instructions']) && (mb_strlen($this->container['user_instructions']) < 1)) {
             $invalidProperties[] = "invalid value for 'user_instructions', the character length must be bigger than or equal to 1.";
         }
@@ -416,10 +408,6 @@ class ServiceServiceLanguageVersionRequest implements ModelInterface, ArrayAcces
         if ($this->container['conditions'] === null && !$this->isNullableSetToNull('conditions')) {
             $invalidProperties[] = "'conditions' is required";
         }
-        if (!is_null($this->container['conditions']) && (mb_strlen($this->container['conditions']) > 5000)) {
-            $invalidProperties[] = "invalid value for 'conditions', the character length must be smaller than or equal to 5000.";
-        }
-
         if (!is_null($this->container['conditions']) && (mb_strlen($this->container['conditions']) < 1)) {
             $invalidProperties[] = "invalid value for 'conditions', the character length must be bigger than or equal to 1.";
         }
@@ -440,10 +428,6 @@ class ServiceServiceLanguageVersionRequest implements ModelInterface, ArrayAcces
         if ($this->container['charge_type_additional_information'] === null && !$this->isNullableSetToNull('charge_type_additional_information')) {
             $invalidProperties[] = "'charge_type_additional_information' is required";
         }
-        if (!is_null($this->container['charge_type_additional_information']) && (mb_strlen($this->container['charge_type_additional_information']) > 500)) {
-            $invalidProperties[] = "invalid value for 'charge_type_additional_information', the character length must be smaller than or equal to 500.";
-        }
-
         if (!is_null($this->container['charge_type_additional_information']) && (mb_strlen($this->container['charge_type_additional_information']) < 1)) {
             $invalidProperties[] = "invalid value for 'charge_type_additional_information', the character length must be bigger than or equal to 1.";
         }
@@ -495,8 +479,8 @@ class ServiceServiceLanguageVersionRequest implements ModelInterface, ArrayAcces
         if ((mb_strlen($name) < 1)) {
             throw new \InvalidArgumentException('invalid length for $name when calling ServiceServiceLanguageVersionRequest., must be bigger than or equal to 1.');
         }
-        if ((!preg_match("/\\S+/", ObjectSerializer::toString($name)))) {
-            throw new \InvalidArgumentException("invalid value for \$name when calling ServiceServiceLanguageVersionRequest., must conform to the pattern /\\S+/.");
+        if ((!preg_match("/^(\\S+.*\\S+|\\S)$/", ObjectSerializer::toString($name)))) {
+            throw new \InvalidArgumentException("invalid value for \$name when calling ServiceServiceLanguageVersionRequest., must conform to the pattern /^(\\S+.*\\S+|\\S)$/.");
         }
 
         $this->container['name'] = $name;
@@ -539,8 +523,8 @@ class ServiceServiceLanguageVersionRequest implements ModelInterface, ArrayAcces
         if (!is_null($alternative_name) && (mb_strlen($alternative_name) < 1)) {
             throw new \InvalidArgumentException('invalid length for $alternative_name when calling ServiceServiceLanguageVersionRequest., must be bigger than or equal to 1.');
         }
-        if (!is_null($alternative_name) && (!preg_match("/\\S+/", ObjectSerializer::toString($alternative_name)))) {
-            throw new \InvalidArgumentException("invalid value for \$alternative_name when calling ServiceServiceLanguageVersionRequest., must conform to the pattern /\\S+/.");
+        if (!is_null($alternative_name) && (!preg_match("/^(\\S+.*\\S+|\\S)$/", ObjectSerializer::toString($alternative_name)))) {
+            throw new \InvalidArgumentException("invalid value for \$alternative_name when calling ServiceServiceLanguageVersionRequest., must conform to the pattern /^(\\S+.*\\S+|\\S)$/.");
         }
 
         $this->container['alternative_name'] = $alternative_name;
@@ -576,8 +560,8 @@ class ServiceServiceLanguageVersionRequest implements ModelInterface, ArrayAcces
         if ((mb_strlen($summary) < 1)) {
             throw new \InvalidArgumentException('invalid length for $summary when calling ServiceServiceLanguageVersionRequest., must be bigger than or equal to 1.');
         }
-        if ((!preg_match("/\\S+/", ObjectSerializer::toString($summary)))) {
-            throw new \InvalidArgumentException("invalid value for \$summary when calling ServiceServiceLanguageVersionRequest., must conform to the pattern /\\S+/.");
+        if ((!preg_match("/^(\\S+.*\\S+|\\S)$/", ObjectSerializer::toString($summary)))) {
+            throw new \InvalidArgumentException("invalid value for \$summary when calling ServiceServiceLanguageVersionRequest., must conform to the pattern /^(\\S+.*\\S+|\\S)$/.");
         }
 
         $this->container['summary'] = $summary;
@@ -588,7 +572,7 @@ class ServiceServiceLanguageVersionRequest implements ModelInterface, ArrayAcces
     /**
      * Gets description
      *
-     * @return string
+     * @return string|null
      */
     public function getDescription()
     {
@@ -598,22 +582,27 @@ class ServiceServiceLanguageVersionRequest implements ModelInterface, ArrayAcces
     /**
      * Sets description
      *
-     * @param string $description description
+     * @param string|null $description Maximum length: 5000 characters of rendered text. Markdown syntax used for formatting does not count toward this limit. For example, \"### foo\" counts as 3 characters.
      *
      * @return self
      */
     public function setDescription($description)
     {
         if (is_null($description)) {
-            throw new \InvalidArgumentException('non-nullable description cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'description');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('description', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if ((mb_strlen($description) > 5000)) {
-            throw new \InvalidArgumentException('invalid length for $description when calling ServiceServiceLanguageVersionRequest., must be smaller than or equal to 5000.');
-        }
-        if ((mb_strlen($description) < 1)) {
+
+        if (!is_null($description) && (mb_strlen($description) < 1)) {
             throw new \InvalidArgumentException('invalid length for $description when calling ServiceServiceLanguageVersionRequest., must be bigger than or equal to 1.');
         }
-        if ((!preg_match("/\\S+/", ObjectSerializer::toString($description)))) {
+        if (!is_null($description) && (!preg_match("/\\S+/", ObjectSerializer::toString($description)))) {
             throw new \InvalidArgumentException("invalid value for \$description when calling ServiceServiceLanguageVersionRequest., must conform to the pattern /\\S+/.");
         }
 
@@ -635,7 +624,7 @@ class ServiceServiceLanguageVersionRequest implements ModelInterface, ArrayAcces
     /**
      * Sets user_instructions
      *
-     * @param string|null $user_instructions user_instructions
+     * @param string|null $user_instructions Maximum length: 5000 characters of rendered text. Markdown syntax used for formatting does not count toward this limit. For example, \"### foo\" counts as 3 characters.
      *
      * @return self
      */
@@ -651,9 +640,7 @@ class ServiceServiceLanguageVersionRequest implements ModelInterface, ArrayAcces
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        if (!is_null($user_instructions) && (mb_strlen($user_instructions) > 5000)) {
-            throw new \InvalidArgumentException('invalid length for $user_instructions when calling ServiceServiceLanguageVersionRequest., must be smaller than or equal to 5000.');
-        }
+
         if (!is_null($user_instructions) && (mb_strlen($user_instructions) < 1)) {
             throw new \InvalidArgumentException('invalid length for $user_instructions when calling ServiceServiceLanguageVersionRequest., must be bigger than or equal to 1.');
         }
@@ -679,7 +666,7 @@ class ServiceServiceLanguageVersionRequest implements ModelInterface, ArrayAcces
     /**
      * Sets conditions
      *
-     * @param string|null $conditions conditions
+     * @param string|null $conditions Maximum length: 5000 characters of rendered text. Markdown syntax used for formatting does not count toward this limit. For example, \"### foo\" counts as 3 characters.
      *
      * @return self
      */
@@ -695,9 +682,7 @@ class ServiceServiceLanguageVersionRequest implements ModelInterface, ArrayAcces
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        if (!is_null($conditions) && (mb_strlen($conditions) > 5000)) {
-            throw new \InvalidArgumentException('invalid length for $conditions when calling ServiceServiceLanguageVersionRequest., must be smaller than or equal to 5000.');
-        }
+
         if (!is_null($conditions) && (mb_strlen($conditions) < 1)) {
             throw new \InvalidArgumentException('invalid length for $conditions when calling ServiceServiceLanguageVersionRequest., must be bigger than or equal to 1.');
         }
@@ -804,7 +789,7 @@ class ServiceServiceLanguageVersionRequest implements ModelInterface, ArrayAcces
     /**
      * Sets charge_type_additional_information
      *
-     * @param string|null $charge_type_additional_information charge_type_additional_information
+     * @param string|null $charge_type_additional_information Maximum length: 500 characters of rendered text. Markdown syntax used for formatting does not count toward this limit. For example, \"### foo\" counts as 3 characters.
      *
      * @return self
      */
@@ -820,9 +805,7 @@ class ServiceServiceLanguageVersionRequest implements ModelInterface, ArrayAcces
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        if (!is_null($charge_type_additional_information) && (mb_strlen($charge_type_additional_information) > 500)) {
-            throw new \InvalidArgumentException('invalid length for $charge_type_additional_information when calling ServiceServiceLanguageVersionRequest., must be smaller than or equal to 500.');
-        }
+
         if (!is_null($charge_type_additional_information) && (mb_strlen($charge_type_additional_information) < 1)) {
             throw new \InvalidArgumentException('invalid length for $charge_type_additional_information when calling ServiceServiceLanguageVersionRequest., must be bigger than or equal to 1.');
         }

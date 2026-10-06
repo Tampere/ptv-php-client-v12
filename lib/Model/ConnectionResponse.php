@@ -60,12 +60,13 @@ class ConnectionResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static $openAPITypes = [
         'migrated_at' => '\DateTime',
         'service_content_id' => 'string',
-        'channel_content_id' => 'string',
+        'service_channel_content_id' => 'string',
         'contact_addresses' => '\OpenAPI\Client\Model\ConnectionContactAddresses',
         'charge_type' => '\OpenAPI\Client\Model\ConnectionChargeType',
         'service_hours' => '\OpenAPI\Client\Model\ServiceHoursResponse',
         'language_versions' => '\OpenAPI\Client\Model\ConnectionLanguageVersionsResponse',
-        'published_at' => '\DateTime'
+        'published_at' => '\DateTime',
+        'contact_method_priority' => '\OpenAPI\Client\Model\ContactMethodPriority[]'
     ];
 
     /**
@@ -78,12 +79,13 @@ class ConnectionResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static $openAPIFormats = [
         'migrated_at' => 'date-time',
         'service_content_id' => 'uuid',
-        'channel_content_id' => 'uuid',
+        'service_channel_content_id' => 'uuid',
         'contact_addresses' => null,
         'charge_type' => null,
         'service_hours' => null,
         'language_versions' => null,
-        'published_at' => 'date-time'
+        'published_at' => 'date-time',
+        'contact_method_priority' => null
     ];
 
     /**
@@ -94,12 +96,13 @@ class ConnectionResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static array $openAPINullables = [
         'migrated_at' => true,
         'service_content_id' => false,
-        'channel_content_id' => false,
+        'service_channel_content_id' => false,
         'contact_addresses' => false,
         'charge_type' => true,
         'service_hours' => false,
         'language_versions' => false,
-        'published_at' => true
+        'published_at' => true,
+        'contact_method_priority' => false
     ];
 
     /**
@@ -190,12 +193,13 @@ class ConnectionResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static $attributeMap = [
         'migrated_at' => 'migratedAt',
         'service_content_id' => 'serviceContentId',
-        'channel_content_id' => 'channelContentId',
+        'service_channel_content_id' => 'serviceChannelContentId',
         'contact_addresses' => 'contactAddresses',
         'charge_type' => 'chargeType',
         'service_hours' => 'serviceHours',
         'language_versions' => 'languageVersions',
-        'published_at' => 'publishedAt'
+        'published_at' => 'publishedAt',
+        'contact_method_priority' => 'contactMethodPriority'
     ];
 
     /**
@@ -206,12 +210,13 @@ class ConnectionResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static $setters = [
         'migrated_at' => 'setMigratedAt',
         'service_content_id' => 'setServiceContentId',
-        'channel_content_id' => 'setChannelContentId',
+        'service_channel_content_id' => 'setServiceChannelContentId',
         'contact_addresses' => 'setContactAddresses',
         'charge_type' => 'setChargeType',
         'service_hours' => 'setServiceHours',
         'language_versions' => 'setLanguageVersions',
-        'published_at' => 'setPublishedAt'
+        'published_at' => 'setPublishedAt',
+        'contact_method_priority' => 'setContactMethodPriority'
     ];
 
     /**
@@ -222,12 +227,13 @@ class ConnectionResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static $getters = [
         'migrated_at' => 'getMigratedAt',
         'service_content_id' => 'getServiceContentId',
-        'channel_content_id' => 'getChannelContentId',
+        'service_channel_content_id' => 'getServiceChannelContentId',
         'contact_addresses' => 'getContactAddresses',
         'charge_type' => 'getChargeType',
         'service_hours' => 'getServiceHours',
         'language_versions' => 'getLanguageVersions',
-        'published_at' => 'getPublishedAt'
+        'published_at' => 'getPublishedAt',
+        'contact_method_priority' => 'getContactMethodPriority'
     ];
 
     /**
@@ -289,12 +295,13 @@ class ConnectionResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     {
         $this->setIfExists('migrated_at', $data ?? [], null);
         $this->setIfExists('service_content_id', $data ?? [], null);
-        $this->setIfExists('channel_content_id', $data ?? [], null);
+        $this->setIfExists('service_channel_content_id', $data ?? [], null);
         $this->setIfExists('contact_addresses', $data ?? [], null);
         $this->setIfExists('charge_type', $data ?? [], null);
         $this->setIfExists('service_hours', $data ?? [], null);
         $this->setIfExists('language_versions', $data ?? [], null);
         $this->setIfExists('published_at', $data ?? [], null);
+        $this->setIfExists('contact_method_priority', $data ?? [], null);
     }
 
     /**
@@ -327,8 +334,8 @@ class ConnectionResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         if ($this->container['service_content_id'] === null) {
             $invalidProperties[] = "'service_content_id' can't be null";
         }
-        if ($this->container['channel_content_id'] === null) {
-            $invalidProperties[] = "'channel_content_id' can't be null";
+        if ($this->container['service_channel_content_id'] === null) {
+            $invalidProperties[] = "'service_channel_content_id' can't be null";
         }
         if ($this->container['contact_addresses'] === null) {
             $invalidProperties[] = "'contact_addresses' can't be null";
@@ -344,6 +351,9 @@ class ConnectionResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         }
         if ($this->container['published_at'] === null && !$this->isNullableSetToNull('published_at')) {
             $invalidProperties[] = "'published_at' is required";
+        }
+        if ($this->container['contact_method_priority'] === null) {
+            $invalidProperties[] = "'contact_method_priority' can't be null";
         }
         return $invalidProperties;
     }
@@ -422,28 +432,28 @@ class ConnectionResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     }
 
     /**
-     * Gets channel_content_id
+     * Gets service_channel_content_id
      *
      * @return string
      */
-    public function getChannelContentId()
+    public function getServiceChannelContentId()
     {
-        return $this->container['channel_content_id'];
+        return $this->container['service_channel_content_id'];
     }
 
     /**
-     * Sets channel_content_id
+     * Sets service_channel_content_id
      *
-     * @param string $channel_content_id Content id type
+     * @param string $service_channel_content_id Content id type
      *
      * @return self
      */
-    public function setChannelContentId($channel_content_id)
+    public function setServiceChannelContentId($service_channel_content_id)
     {
-        if (is_null($channel_content_id)) {
-            throw new \InvalidArgumentException('non-nullable channel_content_id cannot be null');
+        if (is_null($service_channel_content_id)) {
+            throw new \InvalidArgumentException('non-nullable service_channel_content_id cannot be null');
         }
-        $this->container['channel_content_id'] = $channel_content_id;
+        $this->container['service_channel_content_id'] = $service_channel_content_id;
 
         return $this;
     }
@@ -593,6 +603,33 @@ class ConnectionResponse implements ModelInterface, ArrayAccess, \JsonSerializab
             }
         }
         $this->container['published_at'] = $published_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets contact_method_priority
+     *
+     * @return \OpenAPI\Client\Model\ContactMethodPriority[]
+     */
+    public function getContactMethodPriority()
+    {
+        return $this->container['contact_method_priority'];
+    }
+
+    /**
+     * Sets contact_method_priority
+     *
+     * @param \OpenAPI\Client\Model\ContactMethodPriority[] $contact_method_priority Contact method priority response
+     *
+     * @return self
+     */
+    public function setContactMethodPriority($contact_method_priority)
+    {
+        if (is_null($contact_method_priority)) {
+            throw new \InvalidArgumentException('non-nullable contact_method_priority cannot be null');
+        }
+        $this->container['contact_method_priority'] = $contact_method_priority;
 
         return $this;
     }

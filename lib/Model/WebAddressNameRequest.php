@@ -303,8 +303,8 @@ class WebAddressNameRequest implements ModelInterface, ArrayAccess, \JsonSeriali
             $invalidProperties[] = "invalid value for 'name', the character length must be bigger than or equal to 1.";
         }
 
-        if (!is_null($this->container['name']) && !preg_match("/\\S+/", $this->container['name'])) {
-            $invalidProperties[] = "invalid value for 'name', must be conform to the pattern /\\S+/.";
+        if (!is_null($this->container['name']) && !preg_match("/^(\\S+.*\\S+|\\S)$/", $this->container['name'])) {
+            $invalidProperties[] = "invalid value for 'name', must be conform to the pattern /^(\\S+.*\\S+|\\S)$/.";
         }
 
         return $invalidProperties;
@@ -398,8 +398,8 @@ class WebAddressNameRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         if (!is_null($name) && (mb_strlen($name) < 1)) {
             throw new \InvalidArgumentException('invalid length for $name when calling WebAddressNameRequest., must be bigger than or equal to 1.');
         }
-        if (!is_null($name) && (!preg_match("/\\S+/", ObjectSerializer::toString($name)))) {
-            throw new \InvalidArgumentException("invalid value for \$name when calling WebAddressNameRequest., must conform to the pattern /\\S+/.");
+        if (!is_null($name) && (!preg_match("/^(\\S+.*\\S+|\\S)$/", ObjectSerializer::toString($name)))) {
+            throw new \InvalidArgumentException("invalid value for \$name when calling WebAddressNameRequest., must conform to the pattern /^(\\S+.*\\S+|\\S)$/.");
         }
 
         $this->container['name'] = $name;

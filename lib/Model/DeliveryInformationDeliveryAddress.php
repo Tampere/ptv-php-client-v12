@@ -404,7 +404,7 @@ class DeliveryInformationDeliveryAddress implements ModelInterface, ArrayAccess,
     /**
      * Sets delivery_address_type
      *
-     * @param string $delivery_address_type delivery_address_type
+     * @param string $delivery_address_type Delivery information delivery address type
      *
      * @return self
      */

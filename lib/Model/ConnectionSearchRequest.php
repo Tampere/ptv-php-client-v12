@@ -62,7 +62,7 @@ class ConnectionSearchRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'page_size' => 'int',
         'published_at_or_after' => '\DateTime',
         'service_content_ids' => 'string[]',
-        'channel_content_ids' => 'string[]'
+        'service_channel_content_ids' => 'string[]'
     ];
 
     /**
@@ -77,7 +77,7 @@ class ConnectionSearchRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'page_size' => null,
         'published_at_or_after' => 'date-time',
         'service_content_ids' => 'uuid',
-        'channel_content_ids' => 'uuid'
+        'service_channel_content_ids' => 'uuid'
     ];
 
     /**
@@ -90,7 +90,7 @@ class ConnectionSearchRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'page_size' => false,
         'published_at_or_after' => false,
         'service_content_ids' => false,
-        'channel_content_ids' => false
+        'service_channel_content_ids' => false
     ];
 
     /**
@@ -183,7 +183,7 @@ class ConnectionSearchRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'page_size' => 'pageSize',
         'published_at_or_after' => 'publishedAtOrAfter',
         'service_content_ids' => 'serviceContentIds',
-        'channel_content_ids' => 'channelContentIds'
+        'service_channel_content_ids' => 'serviceChannelContentIds'
     ];
 
     /**
@@ -196,7 +196,7 @@ class ConnectionSearchRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'page_size' => 'setPageSize',
         'published_at_or_after' => 'setPublishedAtOrAfter',
         'service_content_ids' => 'setServiceContentIds',
-        'channel_content_ids' => 'setChannelContentIds'
+        'service_channel_content_ids' => 'setServiceChannelContentIds'
     ];
 
     /**
@@ -209,7 +209,7 @@ class ConnectionSearchRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'page_size' => 'getPageSize',
         'published_at_or_after' => 'getPublishedAtOrAfter',
         'service_content_ids' => 'getServiceContentIds',
-        'channel_content_ids' => 'getChannelContentIds'
+        'service_channel_content_ids' => 'getServiceChannelContentIds'
     ];
 
     /**
@@ -273,7 +273,7 @@ class ConnectionSearchRequest implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('page_size', $data ?? [], 100);
         $this->setIfExists('published_at_or_after', $data ?? [], null);
         $this->setIfExists('service_content_ids', $data ?? [], null);
-        $this->setIfExists('channel_content_ids', $data ?? [], null);
+        $this->setIfExists('service_channel_content_ids', $data ?? [], null);
     }
 
     /**
@@ -329,8 +329,8 @@ class ConnectionSearchRequest implements ModelInterface, ArrayAccess, \JsonSeria
             $invalidProperties[] = "invalid value for 'service_content_ids', number of items must be less than or equal to 20.";
         }
 
-        if (!is_null($this->container['channel_content_ids']) && (count($this->container['channel_content_ids']) > 20)) {
-            $invalidProperties[] = "invalid value for 'channel_content_ids', number of items must be less than or equal to 20.";
+        if (!is_null($this->container['service_channel_content_ids']) && (count($this->container['service_channel_content_ids']) > 20)) {
+            $invalidProperties[] = "invalid value for 'service_channel_content_ids', number of items must be less than or equal to 20.";
         }
 
         return $invalidProperties;
@@ -477,32 +477,32 @@ class ConnectionSearchRequest implements ModelInterface, ArrayAccess, \JsonSeria
     }
 
     /**
-     * Gets channel_content_ids
+     * Gets service_channel_content_ids
      *
      * @return string[]|null
      */
-    public function getChannelContentIds()
+    public function getServiceChannelContentIds()
     {
-        return $this->container['channel_content_ids'];
+        return $this->container['service_channel_content_ids'];
     }
 
     /**
-     * Sets channel_content_ids
+     * Sets service_channel_content_ids
      *
-     * @param string[]|null $channel_content_ids channel_content_ids
+     * @param string[]|null $service_channel_content_ids service_channel_content_ids
      *
      * @return self
      */
-    public function setChannelContentIds($channel_content_ids)
+    public function setServiceChannelContentIds($service_channel_content_ids)
     {
-        if (is_null($channel_content_ids)) {
-            throw new \InvalidArgumentException('non-nullable channel_content_ids cannot be null');
+        if (is_null($service_channel_content_ids)) {
+            throw new \InvalidArgumentException('non-nullable service_channel_content_ids cannot be null');
         }
 
-        if ((count($channel_content_ids) > 20)) {
-            throw new \InvalidArgumentException('invalid value for $channel_content_ids when calling ConnectionSearchRequest., number of items must be less than or equal to 20.');
+        if ((count($service_channel_content_ids) > 20)) {
+            throw new \InvalidArgumentException('invalid value for $service_channel_content_ids when calling ConnectionSearchRequest., number of items must be less than or equal to 20.');
         }
-        $this->container['channel_content_ids'] = $channel_content_ids;
+        $this->container['service_channel_content_ids'] = $service_channel_content_ids;
 
         return $this;
     }

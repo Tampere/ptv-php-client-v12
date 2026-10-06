@@ -6,15 +6,82 @@ All URIs are relative to https://api-gw.palvelutietovaranto.trn.suomi.fi, except
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**archiveService()**](ServiceApi.md#archiveService) | **DELETE** /api/v12/service/{contentId} | Archive |
 | [**archivedServices()**](ServiceApi.md#archivedServices) | **GET** /api/v12/service/archived | Get archived services |
+| [**createByExternalId()**](ServiceApi.md#createByExternalId) | **POST** /api/v12/service/external-id | Create using external id |
+| [**createService()**](ServiceApi.md#createService) | **POST** /api/v12/service | Create |
 | [**getService()**](ServiceApi.md#getService) | **GET** /api/v12/service/{contentId} | By content id |
+| [**getServiceExternalIds()**](ServiceApi.md#getServiceExternalIds) | **GET** /api/v12/service/external-ids | Get external ids |
 | [**searchServices()**](ServiceApi.md#searchServices) | **GET** /api/v12/service/search | Search services |
+| [**updateService()**](ServiceApi.md#updateService) | **PUT** /api/v12/service/{contentId} | Update |
 
+
+## `archiveService()`
+
+```php
+archiveService($content_id)
+```
+
+Archive
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\ServiceApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$content_id = 'content_id_example'; // string
+
+try {
+    $apiInstance->archiveService($content_id);
+} catch (Exception $e) {
+    echo 'Exception when calling ServiceApi->archiveService: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **content_id** | **string**|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth), [apiKeyHeader](../../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `archivedServices()`
 
 ```php
-archivedServices($page, $page_size, $archived_at_or_after): \OpenAPI\Client\Model\ArchivedEntitiesResponse
+archivedServices($page, $page_size, $archived_at_or_after, $organization_content_ids): \OpenAPI\Client\Model\ArchivedEntitiesResponse
 ```
 
 Get archived services
@@ -26,18 +93,25 @@ Get archived services
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
 
 $apiInstance = new OpenAPI\Client\Api\ServiceApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
+    new GuzzleHttp\Client(),
+    $config
 );
 $page = 1; // int | Pagination page
 $page_size = 100; // int | Pagination page size
 $archived_at_or_after = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$organization_content_ids = array('organization_content_ids_example'); // string[] | Filter by comma separated list of [organization](#tag/organization) content id:s
 
 try {
-    $result = $apiInstance->archivedServices($page, $page_size, $archived_at_or_after);
+    $result = $apiInstance->archivedServices($page, $page_size, $archived_at_or_after, $organization_content_ids);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ServiceApi->archivedServices: ', $e->getMessage(), PHP_EOL;
@@ -51,6 +125,7 @@ try {
 | **page** | **int**| Pagination page | [default to 1] |
 | **page_size** | **int**| Pagination page size | [default to 100] |
 | **archived_at_or_after** | **\DateTime**|  | |
+| **organization_content_ids** | [**string[]**](../Model/string.md)| Filter by comma separated list of [organization](#tag/organization) content id:s | [optional] |
 
 ### Return type
 
@@ -58,11 +133,137 @@ try {
 
 ### Authorization
 
-No authorization required
+[apiKeyHeader](../../README.md#apiKeyHeader)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `createByExternalId()`
+
+```php
+createByExternalId($service_external_id_request): \OpenAPI\Client\Model\ServiceResponse
+```
+
+Create using external id
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\ServiceApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$service_external_id_request = new \OpenAPI\Client\Model\ServiceExternalIdRequest(); // \OpenAPI\Client\Model\ServiceExternalIdRequest
+
+try {
+    $result = $apiInstance->createByExternalId($service_external_id_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ServiceApi->createByExternalId: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **service_external_id_request** | [**\OpenAPI\Client\Model\ServiceExternalIdRequest**](../Model/ServiceExternalIdRequest.md)|  | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\ServiceResponse**](../Model/ServiceResponse.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth), [apiKeyHeader](../../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `createService()`
+
+```php
+createService($post_service_request): \OpenAPI\Client\Model\ServiceResponse
+```
+
+Create
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\ServiceApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$post_service_request = new \OpenAPI\Client\Model\PostServiceRequest(); // \OpenAPI\Client\Model\PostServiceRequest
+
+try {
+    $result = $apiInstance->createService($post_service_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ServiceApi->createService: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **post_service_request** | [**\OpenAPI\Client\Model\PostServiceRequest**](../Model/PostServiceRequest.md)|  | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\ServiceResponse**](../Model/ServiceResponse.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth), [apiKeyHeader](../../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -84,11 +285,17 @@ By content id
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
 
 $apiInstance = new OpenAPI\Client\Api\ServiceApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
+    new GuzzleHttp\Client(),
+    $config
 );
 $content_id = 'content_id_example'; // string
 
@@ -112,7 +319,74 @@ try {
 
 ### Authorization
 
-No authorization required
+[apiKeyHeader](../../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getServiceExternalIds()`
+
+```php
+getServiceExternalIds($page, $page_size): \OpenAPI\Client\Model\ExternalIdItemSchema
+```
+
+Get external ids
+
+Retrieves combinations of ExternalIds and ContentIds. The response is specific to the authenticated user identified by the bearer token, as ExternalIds are unique per user.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\ServiceApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$page = 1; // int | Pagination page
+$page_size = 100; // int | Pagination page size
+
+try {
+    $result = $apiInstance->getServiceExternalIds($page, $page_size);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ServiceApi->getServiceExternalIds: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **page** | **int**| Pagination page | [default to 1] |
+| **page_size** | **int**| Pagination page size | [default to 100] |
+
+### Return type
+
+[**\OpenAPI\Client\Model\ExternalIdItemSchema**](../Model/ExternalIdItemSchema.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth), [apiKeyHeader](../../README.md#apiKeyHeader)
 
 ### HTTP request headers
 
@@ -126,7 +400,7 @@ No authorization required
 ## `searchServices()`
 
 ```php
-searchServices($page, $page_size, $area_type, $municipalities, $regions, $wellbeing_services_counties, $municipalities_match, $regions_match, $wellbeing_services_counties_match, $published_at_or_after, $organization_content_ids, $service_types, $industrial_classes, $industrial_classes_match, $ontology_terms, $ontology_terms_match, $service_classes, $service_classes_match, $target_groups, $target_groups_match, $service_collection_content_id): \OpenAPI\Client\Model\ServiceSearchResponse
+searchServices($page, $page_size, $area_type, $municipalities, $regions, $wellbeing_services_counties, $municipalities_match, $regions_match, $wellbeing_services_counties_match, $published_at_or_after, $organization_content_ids, $service_types, $industrial_classes, $industrial_classes_match, $ontology_terms, $ontology_terms_match, $service_classes, $service_classes_match, $target_groups, $target_groups_match, $service_collection_content_id, $language_versions, $language_versions_match): \OpenAPI\Client\Model\ServiceSearchResponse
 ```
 
 Search services
@@ -138,11 +412,17 @@ Search services
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
 
 $apiInstance = new OpenAPI\Client\Api\ServiceApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
+    new GuzzleHttp\Client(),
+    $config
 );
 $page = 1; // int | Pagination page
 $page_size = 100; // int | Pagination page size
@@ -165,9 +445,11 @@ $service_classes_match = new \OpenAPI\Client\Model\\OpenAPI\Client\Model\MatchTy
 $target_groups = array('target_groups_example'); // string[] | array, e.g. KR1.1
 $target_groups_match = new \OpenAPI\Client\Model\\OpenAPI\Client\Model\MatchType(); // \OpenAPI\Client\Model\MatchType
 $service_collection_content_id = 'service_collection_content_id_example'; // string
+$language_versions = array(new \OpenAPI\Client\Model\\OpenAPI\Client\Model\LanguageType()); // \OpenAPI\Client\Model\LanguageType[] | Array of language version keys. Language version keys: fi, sv, en, se, smn, sms.
+$language_versions_match = new \OpenAPI\Client\Model\\OpenAPI\Client\Model\MatchType(); // \OpenAPI\Client\Model\MatchType
 
 try {
-    $result = $apiInstance->searchServices($page, $page_size, $area_type, $municipalities, $regions, $wellbeing_services_counties, $municipalities_match, $regions_match, $wellbeing_services_counties_match, $published_at_or_after, $organization_content_ids, $service_types, $industrial_classes, $industrial_classes_match, $ontology_terms, $ontology_terms_match, $service_classes, $service_classes_match, $target_groups, $target_groups_match, $service_collection_content_id);
+    $result = $apiInstance->searchServices($page, $page_size, $area_type, $municipalities, $regions, $wellbeing_services_counties, $municipalities_match, $regions_match, $wellbeing_services_counties_match, $published_at_or_after, $organization_content_ids, $service_types, $industrial_classes, $industrial_classes_match, $ontology_terms, $ontology_terms_match, $service_classes, $service_classes_match, $target_groups, $target_groups_match, $service_collection_content_id, $language_versions, $language_versions_match);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ServiceApi->searchServices: ', $e->getMessage(), PHP_EOL;
@@ -199,6 +481,8 @@ try {
 | **target_groups** | [**string[]**](../Model/string.md)| array, e.g. KR1.1 | [optional] |
 | **target_groups_match** | [**\OpenAPI\Client\Model\MatchType**](../Model/.md)|  | [optional] |
 | **service_collection_content_id** | **string**|  | [optional] |
+| **language_versions** | [**\OpenAPI\Client\Model\LanguageType[]**](../Model/\OpenAPI\Client\Model\LanguageType.md)| Array of language version keys. Language version keys: fi, sv, en, se, smn, sms. | [optional] |
+| **language_versions_match** | [**\OpenAPI\Client\Model\MatchType**](../Model/.md)|  | [optional] |
 
 ### Return type
 
@@ -206,11 +490,76 @@ try {
 
 ### Authorization
 
-No authorization required
+[apiKeyHeader](../../README.md#apiKeyHeader)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `updateService()`
+
+```php
+updateService($content_id, $put_service_request): \OpenAPI\Client\Model\ServiceResponse
+```
+
+Update
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\ServiceApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$content_id = 'content_id_example'; // string
+$put_service_request = new \OpenAPI\Client\Model\PutServiceRequest(); // \OpenAPI\Client\Model\PutServiceRequest
+
+try {
+    $result = $apiInstance->updateService($content_id, $put_service_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ServiceApi->updateService: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **content_id** | **string**|  | |
+| **put_service_request** | [**\OpenAPI\Client\Model\PutServiceRequest**](../Model/PutServiceRequest.md)|  | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\ServiceResponse**](../Model/ServiceResponse.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth), [apiKeyHeader](../../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

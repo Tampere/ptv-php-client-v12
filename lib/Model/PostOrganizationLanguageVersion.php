@@ -64,7 +64,8 @@ class PostOrganizationLanguageVersion implements ModelInterface, ArrayAccess, \J
         'description' => 'string',
         'summary' => 'string',
         'contact_emails' => '\OpenAPI\Client\Model\PostOrganizationLanguageVersionContactEmailsInner[]',
-        'contact_web_pages' => '\OpenAPI\Client\Model\PostOrganizationLanguageVersionContactWebPagesInner[]'
+        'contact_web_pages' => '\OpenAPI\Client\Model\PostOrganizationLanguageVersionContactWebPagesInner[]',
+        'contact_phone_numbers' => '\OpenAPI\Client\Model\TelephoneNumberRequest[]'
     ];
 
     /**
@@ -81,7 +82,8 @@ class PostOrganizationLanguageVersion implements ModelInterface, ArrayAccess, \J
         'description' => null,
         'summary' => null,
         'contact_emails' => null,
-        'contact_web_pages' => null
+        'contact_web_pages' => null,
+        'contact_phone_numbers' => null
     ];
 
     /**
@@ -96,7 +98,8 @@ class PostOrganizationLanguageVersion implements ModelInterface, ArrayAccess, \J
         'description' => true,
         'summary' => false,
         'contact_emails' => false,
-        'contact_web_pages' => false
+        'contact_web_pages' => false,
+        'contact_phone_numbers' => false
     ];
 
     /**
@@ -191,7 +194,8 @@ class PostOrganizationLanguageVersion implements ModelInterface, ArrayAccess, \J
         'description' => 'description',
         'summary' => 'summary',
         'contact_emails' => 'contactEmails',
-        'contact_web_pages' => 'contactWebPages'
+        'contact_web_pages' => 'contactWebPages',
+        'contact_phone_numbers' => 'contactPhoneNumbers'
     ];
 
     /**
@@ -206,7 +210,8 @@ class PostOrganizationLanguageVersion implements ModelInterface, ArrayAccess, \J
         'description' => 'setDescription',
         'summary' => 'setSummary',
         'contact_emails' => 'setContactEmails',
-        'contact_web_pages' => 'setContactWebPages'
+        'contact_web_pages' => 'setContactWebPages',
+        'contact_phone_numbers' => 'setContactPhoneNumbers'
     ];
 
     /**
@@ -221,7 +226,8 @@ class PostOrganizationLanguageVersion implements ModelInterface, ArrayAccess, \J
         'description' => 'getDescription',
         'summary' => 'getSummary',
         'contact_emails' => 'getContactEmails',
-        'contact_web_pages' => 'getContactWebPages'
+        'contact_web_pages' => 'getContactWebPages',
+        'contact_phone_numbers' => 'getContactPhoneNumbers'
     ];
 
     /**
@@ -288,6 +294,7 @@ class PostOrganizationLanguageVersion implements ModelInterface, ArrayAccess, \J
         $this->setIfExists('summary', $data ?? [], null);
         $this->setIfExists('contact_emails', $data ?? [], null);
         $this->setIfExists('contact_web_pages', $data ?? [], null);
+        $this->setIfExists('contact_phone_numbers', $data ?? [], null);
     }
 
     /**
@@ -328,8 +335,8 @@ class PostOrganizationLanguageVersion implements ModelInterface, ArrayAccess, \J
             $invalidProperties[] = "invalid value for 'name', the character length must be bigger than or equal to 1.";
         }
 
-        if (!preg_match("/\\S+/", $this->container['name'])) {
-            $invalidProperties[] = "invalid value for 'name', must be conform to the pattern /\\S+/.";
+        if (!preg_match("/^(\\S+.*\\S+|\\S)$/", $this->container['name'])) {
+            $invalidProperties[] = "invalid value for 'name', must be conform to the pattern /^(\\S+.*\\S+|\\S)$/.";
         }
 
         if ($this->container['alternative_name'] === null && !$this->isNullableSetToNull('alternative_name')) {
@@ -353,10 +360,6 @@ class PostOrganizationLanguageVersion implements ModelInterface, ArrayAccess, \J
         if ($this->container['description'] === null && !$this->isNullableSetToNull('description')) {
             $invalidProperties[] = "'description' is required";
         }
-        if (!is_null($this->container['description']) && (mb_strlen($this->container['description']) > 2500)) {
-            $invalidProperties[] = "invalid value for 'description', the character length must be smaller than or equal to 2500.";
-        }
-
         if (!is_null($this->container['description']) && (mb_strlen($this->container['description']) < 1)) {
             $invalidProperties[] = "invalid value for 'description', the character length must be bigger than or equal to 1.";
         }
@@ -376,8 +379,8 @@ class PostOrganizationLanguageVersion implements ModelInterface, ArrayAccess, \J
             $invalidProperties[] = "invalid value for 'summary', the character length must be bigger than or equal to 1.";
         }
 
-        if (!preg_match("/\\S+/", $this->container['summary'])) {
-            $invalidProperties[] = "invalid value for 'summary', must be conform to the pattern /\\S+/.";
+        if (!preg_match("/^(\\S+.*\\S+|\\S)$/", $this->container['summary'])) {
+            $invalidProperties[] = "invalid value for 'summary', must be conform to the pattern /^(\\S+.*\\S+|\\S)$/.";
         }
 
         if ($this->container['contact_emails'] === null) {
@@ -385,6 +388,9 @@ class PostOrganizationLanguageVersion implements ModelInterface, ArrayAccess, \J
         }
         if ($this->container['contact_web_pages'] === null) {
             $invalidProperties[] = "'contact_web_pages' can't be null";
+        }
+        if ($this->container['contact_phone_numbers'] === null) {
+            $invalidProperties[] = "'contact_phone_numbers' can't be null";
         }
         return $invalidProperties;
     }
@@ -429,8 +435,8 @@ class PostOrganizationLanguageVersion implements ModelInterface, ArrayAccess, \J
         if ((mb_strlen($name) < 1)) {
             throw new \InvalidArgumentException('invalid length for $name when calling PostOrganizationLanguageVersion., must be bigger than or equal to 1.');
         }
-        if ((!preg_match("/\\S+/", ObjectSerializer::toString($name)))) {
-            throw new \InvalidArgumentException("invalid value for \$name when calling PostOrganizationLanguageVersion., must conform to the pattern /\\S+/.");
+        if ((!preg_match("/^(\\S+.*\\S+|\\S)$/", ObjectSerializer::toString($name)))) {
+            throw new \InvalidArgumentException("invalid value for \$name when calling PostOrganizationLanguageVersion., must conform to the pattern /^(\\S+.*\\S+|\\S)$/.");
         }
 
         $this->container['name'] = $name;
@@ -522,7 +528,7 @@ class PostOrganizationLanguageVersion implements ModelInterface, ArrayAccess, \J
     /**
      * Sets description
      *
-     * @param string|null $description description
+     * @param string|null $description Maximum length: 2500 characters of rendered text. Markdown syntax used for formatting does not count toward this limit. For example, \"### foo\" counts as 3 characters.
      *
      * @return self
      */
@@ -538,9 +544,7 @@ class PostOrganizationLanguageVersion implements ModelInterface, ArrayAccess, \J
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        if (!is_null($description) && (mb_strlen($description) > 2500)) {
-            throw new \InvalidArgumentException('invalid length for $description when calling PostOrganizationLanguageVersion., must be smaller than or equal to 2500.');
-        }
+
         if (!is_null($description) && (mb_strlen($description) < 1)) {
             throw new \InvalidArgumentException('invalid length for $description when calling PostOrganizationLanguageVersion., must be bigger than or equal to 1.');
         }
@@ -581,8 +585,8 @@ class PostOrganizationLanguageVersion implements ModelInterface, ArrayAccess, \J
         if ((mb_strlen($summary) < 1)) {
             throw new \InvalidArgumentException('invalid length for $summary when calling PostOrganizationLanguageVersion., must be bigger than or equal to 1.');
         }
-        if ((!preg_match("/\\S+/", ObjectSerializer::toString($summary)))) {
-            throw new \InvalidArgumentException("invalid value for \$summary when calling PostOrganizationLanguageVersion., must conform to the pattern /\\S+/.");
+        if ((!preg_match("/^(\\S+.*\\S+|\\S)$/", ObjectSerializer::toString($summary)))) {
+            throw new \InvalidArgumentException("invalid value for \$summary when calling PostOrganizationLanguageVersion., must conform to the pattern /^(\\S+.*\\S+|\\S)$/.");
         }
 
         $this->container['summary'] = $summary;
@@ -640,6 +644,33 @@ class PostOrganizationLanguageVersion implements ModelInterface, ArrayAccess, \J
             throw new \InvalidArgumentException('non-nullable contact_web_pages cannot be null');
         }
         $this->container['contact_web_pages'] = $contact_web_pages;
+
+        return $this;
+    }
+
+    /**
+     * Gets contact_phone_numbers
+     *
+     * @return \OpenAPI\Client\Model\TelephoneNumberRequest[]
+     */
+    public function getContactPhoneNumbers()
+    {
+        return $this->container['contact_phone_numbers'];
+    }
+
+    /**
+     * Sets contact_phone_numbers
+     *
+     * @param \OpenAPI\Client\Model\TelephoneNumberRequest[] $contact_phone_numbers contact_phone_numbers
+     *
+     * @return self
+     */
+    public function setContactPhoneNumbers($contact_phone_numbers)
+    {
+        if (is_null($contact_phone_numbers)) {
+            throw new \InvalidArgumentException('non-nullable contact_phone_numbers cannot be null');
+        }
+        $this->container['contact_phone_numbers'] = $contact_phone_numbers;
 
         return $this;
     }

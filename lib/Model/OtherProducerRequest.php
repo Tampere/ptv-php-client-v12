@@ -58,7 +58,7 @@ class OtherProducerRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $openAPITypes = [
-        'name' => '\OpenAPI\Client\Model\OtherProducerRequestName'
+        'name' => '\OpenAPI\Client\Model\PostOfficeBoxDeliveryAddressRequestRecipient'
     ];
 
     /**
@@ -296,7 +296,7 @@ class OtherProducerRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets name
      *
-     * @return \OpenAPI\Client\Model\OtherProducerRequestName
+     * @return \OpenAPI\Client\Model\PostOfficeBoxDeliveryAddressRequestRecipient
      */
     public function getName()
     {
@@ -306,7 +306,7 @@ class OtherProducerRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets name
      *
-     * @param \OpenAPI\Client\Model\OtherProducerRequestName $name name
+     * @param \OpenAPI\Client\Model\PostOfficeBoxDeliveryAddressRequestRecipient $name name
      *
      * @return self
      */

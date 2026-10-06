@@ -70,6 +70,7 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
         'charge_type' => '\OpenAPI\Client\Model\ServiceChargeType',
         'funding_type' => '\OpenAPI\Client\Model\ServiceFundingType',
         'service_languages' => '\OpenAPI\Client\Model\ServiceLanguage[]',
+        'general_description_content_id' => 'string',
         'service_type' => 'string',
         'language_versions' => '\OpenAPI\Client\Model\PermitOrOtherObligationServiceLanguageVersionsRequest1',
         'external_id' => 'string'
@@ -95,6 +96,7 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
         'charge_type' => null,
         'funding_type' => null,
         'service_languages' => null,
+        'general_description_content_id' => 'uuid',
         'service_type' => null,
         'language_versions' => null,
         'external_id' => null
@@ -115,9 +117,10 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
         'other_responsible_organizations' => false,
         'producers' => false,
         'area' => false,
-        'charge_type' => false,
+        'charge_type' => true,
         'funding_type' => false,
         'service_languages' => false,
+        'general_description_content_id' => true,
         'service_type' => false,
         'language_versions' => false,
         'external_id' => false
@@ -221,6 +224,7 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
         'charge_type' => 'chargeType',
         'funding_type' => 'fundingType',
         'service_languages' => 'serviceLanguages',
+        'general_description_content_id' => 'generalDescriptionContentId',
         'service_type' => 'serviceType',
         'language_versions' => 'languageVersions',
         'external_id' => 'externalId'
@@ -244,6 +248,7 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
         'charge_type' => 'setChargeType',
         'funding_type' => 'setFundingType',
         'service_languages' => 'setServiceLanguages',
+        'general_description_content_id' => 'setGeneralDescriptionContentId',
         'service_type' => 'setServiceType',
         'language_versions' => 'setLanguageVersions',
         'external_id' => 'setExternalId'
@@ -267,6 +272,7 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
         'charge_type' => 'getChargeType',
         'funding_type' => 'getFundingType',
         'service_languages' => 'getServiceLanguages',
+        'general_description_content_id' => 'getGeneralDescriptionContentId',
         'service_type' => 'getServiceType',
         'language_versions' => 'getLanguageVersions',
         'external_id' => 'getExternalId'
@@ -356,6 +362,7 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
         $this->setIfExists('charge_type', $data ?? [], null);
         $this->setIfExists('funding_type', $data ?? [], null);
         $this->setIfExists('service_languages', $data ?? [], null);
+        $this->setIfExists('general_description_content_id', $data ?? [], null);
         $this->setIfExists('service_type', $data ?? [], null);
         $this->setIfExists('language_versions', $data ?? [], null);
         $this->setIfExists('external_id', $data ?? [], null);
@@ -394,10 +401,6 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
         if ($this->container['target_groups'] === null) {
             $invalidProperties[] = "'target_groups' can't be null";
         }
-        if ((count($this->container['target_groups']) < 1)) {
-            $invalidProperties[] = "invalid value for 'target_groups', number of items must be greater than or equal to 1.";
-        }
-
         if ($this->container['industrial_classes'] === null) {
             $invalidProperties[] = "'industrial_classes' can't be null";
         }
@@ -411,19 +414,11 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
             $invalidProperties[] = "invalid value for 'ontology_terms', number of items must be less than or equal to 10.";
         }
 
-        if ((count($this->container['ontology_terms']) < 1)) {
-            $invalidProperties[] = "invalid value for 'ontology_terms', number of items must be greater than or equal to 1.";
-        }
-
         if ($this->container['service_classes'] === null) {
             $invalidProperties[] = "'service_classes' can't be null";
         }
         if ((count($this->container['service_classes']) > 4)) {
             $invalidProperties[] = "invalid value for 'service_classes', number of items must be less than or equal to 4.";
-        }
-
-        if ((count($this->container['service_classes']) < 1)) {
-            $invalidProperties[] = "invalid value for 'service_classes', number of items must be greater than or equal to 1.";
         }
 
         if ($this->container['other_responsible_organizations'] === null) {
@@ -435,8 +430,8 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
         if ($this->container['area'] === null) {
             $invalidProperties[] = "'area' can't be null";
         }
-        if ($this->container['charge_type'] === null) {
-            $invalidProperties[] = "'charge_type' can't be null";
+        if ($this->container['charge_type'] === null && !$this->isNullableSetToNull('charge_type')) {
+            $invalidProperties[] = "'charge_type' is required";
         }
         if ($this->container['funding_type'] === null) {
             $invalidProperties[] = "'funding_type' can't be null";
@@ -448,6 +443,9 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
             $invalidProperties[] = "invalid value for 'service_languages', number of items must be greater than or equal to 1.";
         }
 
+        if ($this->container['general_description_content_id'] === null && !$this->isNullableSetToNull('general_description_content_id')) {
+            $invalidProperties[] = "'general_description_content_id' is required";
+        }
         if ($this->container['service_type'] === null) {
             $invalidProperties[] = "'service_type' can't be null";
         }
@@ -474,8 +472,8 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
             $invalidProperties[] = "invalid value for 'external_id', the character length must be bigger than or equal to 1.";
         }
 
-        if (!preg_match("/\\S+/", $this->container['external_id'])) {
-            $invalidProperties[] = "invalid value for 'external_id', must be conform to the pattern /\\S+/.";
+        if (!preg_match("/^(\\S+.*\\S+|\\S)$/", $this->container['external_id'])) {
+            $invalidProperties[] = "invalid value for 'external_id', must be conform to the pattern /^(\\S+.*\\S+|\\S)$/.";
         }
 
         return $invalidProperties;
@@ -544,9 +542,6 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
         }
 
 
-        if ((count($target_groups) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $target_groups when calling PermitOrOtherObligationServiceWithExternalIdRequest., number of items must be greater than or equal to 1.');
-        }
         $this->container['target_groups'] = $target_groups;
 
         return $this;
@@ -574,6 +569,8 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
         if (is_null($industrial_classes)) {
             throw new \InvalidArgumentException('non-nullable industrial_classes cannot be null');
         }
+
+
         $this->container['industrial_classes'] = $industrial_classes;
 
         return $this;
@@ -601,6 +598,8 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
         if (is_null($life_events)) {
             throw new \InvalidArgumentException('non-nullable life_events cannot be null');
         }
+
+
         $this->container['life_events'] = $life_events;
 
         return $this;
@@ -631,9 +630,6 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
 
         if ((count($ontology_terms) > 10)) {
             throw new \InvalidArgumentException('invalid value for $ontology_terms when calling PermitOrOtherObligationServiceWithExternalIdRequest., number of items must be less than or equal to 10.');
-        }
-        if ((count($ontology_terms) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $ontology_terms when calling PermitOrOtherObligationServiceWithExternalIdRequest., number of items must be greater than or equal to 1.');
         }
         $this->container['ontology_terms'] = $ontology_terms;
 
@@ -666,9 +662,6 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
         if ((count($service_classes) > 4)) {
             throw new \InvalidArgumentException('invalid value for $service_classes when calling PermitOrOtherObligationServiceWithExternalIdRequest., number of items must be less than or equal to 4.');
         }
-        if ((count($service_classes) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $service_classes when calling PermitOrOtherObligationServiceWithExternalIdRequest., number of items must be greater than or equal to 1.');
-        }
         $this->container['service_classes'] = $service_classes;
 
         return $this;
@@ -696,6 +689,8 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
         if (is_null($other_responsible_organizations)) {
             throw new \InvalidArgumentException('non-nullable other_responsible_organizations cannot be null');
         }
+
+
         $this->container['other_responsible_organizations'] = $other_responsible_organizations;
 
         return $this;
@@ -758,7 +753,7 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
     /**
      * Gets charge_type
      *
-     * @return \OpenAPI\Client\Model\ServiceChargeType
+     * @return \OpenAPI\Client\Model\ServiceChargeType|null
      */
     public function getChargeType()
     {
@@ -768,14 +763,21 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
     /**
      * Sets charge_type
      *
-     * @param \OpenAPI\Client\Model\ServiceChargeType $charge_type charge_type
+     * @param \OpenAPI\Client\Model\ServiceChargeType|null $charge_type charge_type
      *
      * @return self
      */
     public function setChargeType($charge_type)
     {
         if (is_null($charge_type)) {
-            throw new \InvalidArgumentException('non-nullable charge_type cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'charge_type');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('charge_type', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['charge_type'] = $charge_type;
 
@@ -837,6 +839,40 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
             throw new \InvalidArgumentException('invalid length for $service_languages when calling PermitOrOtherObligationServiceWithExternalIdRequest., number of items must be greater than or equal to 1.');
         }
         $this->container['service_languages'] = $service_languages;
+
+        return $this;
+    }
+
+    /**
+     * Gets general_description_content_id
+     *
+     * @return string|null
+     */
+    public function getGeneralDescriptionContentId()
+    {
+        return $this->container['general_description_content_id'];
+    }
+
+    /**
+     * Sets general_description_content_id
+     *
+     * @param string|null $general_description_content_id Content id type
+     *
+     * @return self
+     */
+    public function setGeneralDescriptionContentId($general_description_content_id)
+    {
+        if (is_null($general_description_content_id)) {
+            array_push($this->openAPINullablesSetToNull, 'general_description_content_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('general_description_content_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['general_description_content_id'] = $general_description_content_id;
 
         return $this;
     }
@@ -927,8 +963,8 @@ class PermitOrOtherObligationServiceWithExternalIdRequest implements ModelInterf
         if ((mb_strlen($external_id) < 1)) {
             throw new \InvalidArgumentException('invalid length for $external_id when calling PermitOrOtherObligationServiceWithExternalIdRequest., must be bigger than or equal to 1.');
         }
-        if ((!preg_match("/\\S+/", ObjectSerializer::toString($external_id)))) {
-            throw new \InvalidArgumentException("invalid value for \$external_id when calling PermitOrOtherObligationServiceWithExternalIdRequest., must conform to the pattern /\\S+/.");
+        if ((!preg_match("/^(\\S+.*\\S+|\\S)$/", ObjectSerializer::toString($external_id)))) {
+            throw new \InvalidArgumentException("invalid value for \$external_id when calling PermitOrOtherObligationServiceWithExternalIdRequest., must conform to the pattern /^(\\S+.*\\S+|\\S)$/.");
         }
 
         $this->container['external_id'] = $external_id;

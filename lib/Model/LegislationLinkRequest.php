@@ -303,8 +303,8 @@ class LegislationLinkRequest implements ModelInterface, ArrayAccess, \JsonSerial
             $invalidProperties[] = "invalid value for 'name', the character length must be bigger than or equal to 1.";
         }
 
-        if (!preg_match("/\\S+/", $this->container['name'])) {
-            $invalidProperties[] = "invalid value for 'name', must be conform to the pattern /\\S+/.";
+        if (!preg_match("/^(\\S+.*\\S+|\\S)$/", $this->container['name'])) {
+            $invalidProperties[] = "invalid value for 'name', must be conform to the pattern /^(\\S+.*\\S+|\\S)$/.";
         }
 
         return $invalidProperties;
@@ -384,8 +384,8 @@ class LegislationLinkRequest implements ModelInterface, ArrayAccess, \JsonSerial
         if ((mb_strlen($name) < 1)) {
             throw new \InvalidArgumentException('invalid length for $name when calling LegislationLinkRequest., must be bigger than or equal to 1.');
         }
-        if ((!preg_match("/\\S+/", ObjectSerializer::toString($name)))) {
-            throw new \InvalidArgumentException("invalid value for \$name when calling LegislationLinkRequest., must conform to the pattern /\\S+/.");
+        if ((!preg_match("/^(\\S+.*\\S+|\\S)$/", ObjectSerializer::toString($name)))) {
+            throw new \InvalidArgumentException("invalid value for \$name when calling LegislationLinkRequest., must conform to the pattern /^(\\S+.*\\S+|\\S)$/.");
         }
 
         $this->container['name'] = $name;

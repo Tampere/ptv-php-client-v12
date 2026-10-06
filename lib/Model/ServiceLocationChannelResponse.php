@@ -69,7 +69,8 @@ class ServiceLocationChannelResponse implements ModelInterface, ArrayAccess, \Js
         'language_versions' => '\OpenAPI\Client\Model\ServiceLocationChannelLanguageVersionsResponse',
         'location' => '\OpenAPI\Client\Model\ServiceLocationChannelLocation',
         'contact_addresses' => '\OpenAPI\Client\Model\ServiceLocationChannelContactAddresses',
-        'service_hours' => '\OpenAPI\Client\Model\ServiceHoursResponse'
+        'service_hours' => '\OpenAPI\Client\Model\ServiceHoursResponse',
+        'contact_method_priority' => '\OpenAPI\Client\Model\ContactMethodPriority[]'
     ];
 
     /**
@@ -91,7 +92,8 @@ class ServiceLocationChannelResponse implements ModelInterface, ArrayAccess, \Js
         'language_versions' => null,
         'location' => null,
         'contact_addresses' => null,
-        'service_hours' => null
+        'service_hours' => null,
+        'contact_method_priority' => null
     ];
 
     /**
@@ -111,7 +113,8 @@ class ServiceLocationChannelResponse implements ModelInterface, ArrayAccess, \Js
         'language_versions' => false,
         'location' => false,
         'contact_addresses' => false,
-        'service_hours' => false
+        'service_hours' => false,
+        'contact_method_priority' => false
     ];
 
     /**
@@ -211,7 +214,8 @@ class ServiceLocationChannelResponse implements ModelInterface, ArrayAccess, \Js
         'language_versions' => 'languageVersions',
         'location' => 'location',
         'contact_addresses' => 'contactAddresses',
-        'service_hours' => 'serviceHours'
+        'service_hours' => 'serviceHours',
+        'contact_method_priority' => 'contactMethodPriority'
     ];
 
     /**
@@ -231,7 +235,8 @@ class ServiceLocationChannelResponse implements ModelInterface, ArrayAccess, \Js
         'language_versions' => 'setLanguageVersions',
         'location' => 'setLocation',
         'contact_addresses' => 'setContactAddresses',
-        'service_hours' => 'setServiceHours'
+        'service_hours' => 'setServiceHours',
+        'contact_method_priority' => 'setContactMethodPriority'
     ];
 
     /**
@@ -251,7 +256,8 @@ class ServiceLocationChannelResponse implements ModelInterface, ArrayAccess, \Js
         'language_versions' => 'getLanguageVersions',
         'location' => 'getLocation',
         'contact_addresses' => 'getContactAddresses',
-        'service_hours' => 'getServiceHours'
+        'service_hours' => 'getServiceHours',
+        'contact_method_priority' => 'getContactMethodPriority'
     ];
 
     /**
@@ -323,6 +329,7 @@ class ServiceLocationChannelResponse implements ModelInterface, ArrayAccess, \Js
         $this->setIfExists('location', $data ?? [], null);
         $this->setIfExists('contact_addresses', $data ?? [], null);
         $this->setIfExists('service_hours', $data ?? [], null);
+        $this->setIfExists('contact_method_priority', $data ?? [], null);
     }
 
     /**
@@ -384,6 +391,9 @@ class ServiceLocationChannelResponse implements ModelInterface, ArrayAccess, \Js
         }
         if ($this->container['service_hours'] === null) {
             $invalidProperties[] = "'service_hours' can't be null";
+        }
+        if ($this->container['contact_method_priority'] === null) {
+            $invalidProperties[] = "'contact_method_priority' can't be null";
         }
         return $invalidProperties;
     }
@@ -741,6 +751,33 @@ class ServiceLocationChannelResponse implements ModelInterface, ArrayAccess, \Js
             throw new \InvalidArgumentException('non-nullable service_hours cannot be null');
         }
         $this->container['service_hours'] = $service_hours;
+
+        return $this;
+    }
+
+    /**
+     * Gets contact_method_priority
+     *
+     * @return \OpenAPI\Client\Model\ContactMethodPriority[]
+     */
+    public function getContactMethodPriority()
+    {
+        return $this->container['contact_method_priority'];
+    }
+
+    /**
+     * Sets contact_method_priority
+     *
+     * @param \OpenAPI\Client\Model\ContactMethodPriority[] $contact_method_priority Contact method priority response
+     *
+     * @return self
+     */
+    public function setContactMethodPriority($contact_method_priority)
+    {
+        if (is_null($contact_method_priority)) {
+            throw new \InvalidArgumentException('non-nullable contact_method_priority cannot be null');
+        }
+        $this->container['contact_method_priority'] = $contact_method_priority;
 
         return $this;
     }

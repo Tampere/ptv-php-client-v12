@@ -325,6 +325,8 @@ class ProducerRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($organizations)) {
             throw new \InvalidArgumentException('non-nullable organizations cannot be null');
         }
+
+
         $this->container['organizations'] = $organizations;
 
         return $this;

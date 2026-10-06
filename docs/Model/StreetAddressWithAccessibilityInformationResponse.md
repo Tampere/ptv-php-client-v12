@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**address_source** | [**\OpenAPI\Client\Model\AddressSourceResponse**](AddressSourceResponse.md) |  |
 **street_name** | [**\OpenAPI\Client\Model\WeeklyDateRangeServiceHourHeading**](WeeklyDateRangeServiceHourHeading.md) |  |
 **address_detail** | **string** |  |
 **postal_code** | **string** |  |

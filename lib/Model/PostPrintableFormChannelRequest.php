@@ -63,7 +63,8 @@ class PostPrintableFormChannelRequest implements ModelInterface, ArrayAccess, \J
         'service_languages' => '\OpenAPI\Client\Model\ServiceLanguage[]',
         'area' => '\OpenAPI\Client\Model\AreaTypesRequest',
         'language_versions' => '\OpenAPI\Client\Model\PrintableFormChannelLanguageVersionsRequest',
-        'delivery_addresses' => '\OpenAPI\Client\Model\PostOfficeBoxDeliveryAddressRequest[]'
+        'delivery_addresses' => '\OpenAPI\Client\Model\DeliveryAddressRequest[]',
+        'support_contact_method_priority' => '\OpenAPI\Client\Model\SupportContactMethodPriorityRequest'
     ];
 
     /**
@@ -79,7 +80,8 @@ class PostPrintableFormChannelRequest implements ModelInterface, ArrayAccess, \J
         'service_languages' => null,
         'area' => null,
         'language_versions' => null,
-        'delivery_addresses' => null
+        'delivery_addresses' => null,
+        'support_contact_method_priority' => null
     ];
 
     /**
@@ -93,7 +95,8 @@ class PostPrintableFormChannelRequest implements ModelInterface, ArrayAccess, \J
         'service_languages' => false,
         'area' => false,
         'language_versions' => false,
-        'delivery_addresses' => false
+        'delivery_addresses' => false,
+        'support_contact_method_priority' => false
     ];
 
     /**
@@ -187,7 +190,8 @@ class PostPrintableFormChannelRequest implements ModelInterface, ArrayAccess, \J
         'service_languages' => 'serviceLanguages',
         'area' => 'area',
         'language_versions' => 'languageVersions',
-        'delivery_addresses' => 'deliveryAddresses'
+        'delivery_addresses' => 'deliveryAddresses',
+        'support_contact_method_priority' => 'supportContactMethodPriority'
     ];
 
     /**
@@ -201,7 +205,8 @@ class PostPrintableFormChannelRequest implements ModelInterface, ArrayAccess, \J
         'service_languages' => 'setServiceLanguages',
         'area' => 'setArea',
         'language_versions' => 'setLanguageVersions',
-        'delivery_addresses' => 'setDeliveryAddresses'
+        'delivery_addresses' => 'setDeliveryAddresses',
+        'support_contact_method_priority' => 'setSupportContactMethodPriority'
     ];
 
     /**
@@ -215,7 +220,8 @@ class PostPrintableFormChannelRequest implements ModelInterface, ArrayAccess, \J
         'service_languages' => 'getServiceLanguages',
         'area' => 'getArea',
         'language_versions' => 'getLanguageVersions',
-        'delivery_addresses' => 'getDeliveryAddresses'
+        'delivery_addresses' => 'getDeliveryAddresses',
+        'support_contact_method_priority' => 'getSupportContactMethodPriority'
     ];
 
     /**
@@ -281,6 +287,7 @@ class PostPrintableFormChannelRequest implements ModelInterface, ArrayAccess, \J
         $this->setIfExists('area', $data ?? [], null);
         $this->setIfExists('language_versions', $data ?? [], null);
         $this->setIfExists('delivery_addresses', $data ?? [], null);
+        $this->setIfExists('support_contact_method_priority', $data ?? [], null);
     }
 
     /**
@@ -331,6 +338,9 @@ class PostPrintableFormChannelRequest implements ModelInterface, ArrayAccess, \J
         }
         if ($this->container['delivery_addresses'] === null) {
             $invalidProperties[] = "'delivery_addresses' can't be null";
+        }
+        if ($this->container['support_contact_method_priority'] === null) {
+            $invalidProperties[] = "'support_contact_method_priority' can't be null";
         }
         return $invalidProperties;
     }
@@ -490,7 +500,7 @@ class PostPrintableFormChannelRequest implements ModelInterface, ArrayAccess, \J
     /**
      * Gets delivery_addresses
      *
-     * @return \OpenAPI\Client\Model\PostOfficeBoxDeliveryAddressRequest[]
+     * @return \OpenAPI\Client\Model\DeliveryAddressRequest[]
      */
     public function getDeliveryAddresses()
     {
@@ -500,7 +510,7 @@ class PostPrintableFormChannelRequest implements ModelInterface, ArrayAccess, \J
     /**
      * Sets delivery_addresses
      *
-     * @param \OpenAPI\Client\Model\PostOfficeBoxDeliveryAddressRequest[] $delivery_addresses delivery_addresses
+     * @param \OpenAPI\Client\Model\DeliveryAddressRequest[] $delivery_addresses delivery_addresses
      *
      * @return self
      */
@@ -510,6 +520,33 @@ class PostPrintableFormChannelRequest implements ModelInterface, ArrayAccess, \J
             throw new \InvalidArgumentException('non-nullable delivery_addresses cannot be null');
         }
         $this->container['delivery_addresses'] = $delivery_addresses;
+
+        return $this;
+    }
+
+    /**
+     * Gets support_contact_method_priority
+     *
+     * @return \OpenAPI\Client\Model\SupportContactMethodPriorityRequest
+     */
+    public function getSupportContactMethodPriority()
+    {
+        return $this->container['support_contact_method_priority'];
+    }
+
+    /**
+     * Sets support_contact_method_priority
+     *
+     * @param \OpenAPI\Client\Model\SupportContactMethodPriorityRequest $support_contact_method_priority support_contact_method_priority
+     *
+     * @return self
+     */
+    public function setSupportContactMethodPriority($support_contact_method_priority)
+    {
+        if (is_null($support_contact_method_priority)) {
+            throw new \InvalidArgumentException('non-nullable support_contact_method_priority cannot be null');
+        }
+        $this->container['support_contact_method_priority'] = $support_contact_method_priority;
 
         return $this;
     }

@@ -320,8 +320,8 @@ class VoucherWithAdditionalInformationRequest implements ModelInterface, ArrayAc
             $invalidProperties[] = "invalid value for 'additional_information', the character length must be bigger than or equal to 1.";
         }
 
-        if (!is_null($this->container['additional_information']) && !preg_match("/\\S+/", $this->container['additional_information'])) {
-            $invalidProperties[] = "invalid value for 'additional_information', must be conform to the pattern /\\S+/.";
+        if (!is_null($this->container['additional_information']) && !preg_match("/^(\\S+.*\\S+|\\S)$/", $this->container['additional_information'])) {
+            $invalidProperties[] = "invalid value for 'additional_information', must be conform to the pattern /^(\\S+.*\\S+|\\S)$/.";
         }
 
         return $invalidProperties;
@@ -405,8 +405,8 @@ class VoucherWithAdditionalInformationRequest implements ModelInterface, ArrayAc
         if (!is_null($additional_information) && (mb_strlen($additional_information) < 1)) {
             throw new \InvalidArgumentException('invalid length for $additional_information when calling VoucherWithAdditionalInformationRequest., must be bigger than or equal to 1.');
         }
-        if (!is_null($additional_information) && (!preg_match("/\\S+/", ObjectSerializer::toString($additional_information)))) {
-            throw new \InvalidArgumentException("invalid value for \$additional_information when calling VoucherWithAdditionalInformationRequest., must conform to the pattern /\\S+/.");
+        if (!is_null($additional_information) && (!preg_match("/^(\\S+.*\\S+|\\S)$/", ObjectSerializer::toString($additional_information)))) {
+            throw new \InvalidArgumentException("invalid value for \$additional_information when calling VoucherWithAdditionalInformationRequest., must conform to the pattern /^(\\S+.*\\S+|\\S)$/.");
         }
 
         $this->container['additional_information'] = $additional_information;

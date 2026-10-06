@@ -78,7 +78,9 @@ class SearchServicesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'service_classes_match' => '\OpenAPI\Client\Model\MatchType',
         'target_groups' => 'string[]',
         'target_groups_match' => '\OpenAPI\Client\Model\MatchType',
-        'service_collection_content_id' => 'string'
+        'service_collection_content_id' => 'string',
+        'language_versions' => '\OpenAPI\Client\Model\LanguageType[]',
+        'language_versions_match' => '\OpenAPI\Client\Model\MatchType'
     ];
 
     /**
@@ -109,7 +111,9 @@ class SearchServicesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'service_classes_match' => null,
         'target_groups' => null,
         'target_groups_match' => null,
-        'service_collection_content_id' => 'uuid'
+        'service_collection_content_id' => 'uuid',
+        'language_versions' => null,
+        'language_versions_match' => null
     ];
 
     /**
@@ -138,7 +142,9 @@ class SearchServicesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'service_classes_match' => false,
         'target_groups' => false,
         'target_groups_match' => false,
-        'service_collection_content_id' => false
+        'service_collection_content_id' => false,
+        'language_versions' => false,
+        'language_versions_match' => false
     ];
 
     /**
@@ -247,7 +253,9 @@ class SearchServicesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'service_classes_match' => 'serviceClassesMatch',
         'target_groups' => 'targetGroups',
         'target_groups_match' => 'targetGroupsMatch',
-        'service_collection_content_id' => 'serviceCollectionContentId'
+        'service_collection_content_id' => 'serviceCollectionContentId',
+        'language_versions' => 'languageVersions',
+        'language_versions_match' => 'languageVersionsMatch'
     ];
 
     /**
@@ -276,7 +284,9 @@ class SearchServicesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'service_classes_match' => 'setServiceClassesMatch',
         'target_groups' => 'setTargetGroups',
         'target_groups_match' => 'setTargetGroupsMatch',
-        'service_collection_content_id' => 'setServiceCollectionContentId'
+        'service_collection_content_id' => 'setServiceCollectionContentId',
+        'language_versions' => 'setLanguageVersions',
+        'language_versions_match' => 'setLanguageVersionsMatch'
     ];
 
     /**
@@ -305,7 +315,9 @@ class SearchServicesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'service_classes_match' => 'getServiceClassesMatch',
         'target_groups' => 'getTargetGroups',
         'target_groups_match' => 'getTargetGroupsMatch',
-        'service_collection_content_id' => 'getServiceCollectionContentId'
+        'service_collection_content_id' => 'getServiceCollectionContentId',
+        'language_versions' => 'getLanguageVersions',
+        'language_versions_match' => 'getLanguageVersionsMatch'
     ];
 
     /**
@@ -405,6 +417,8 @@ class SearchServicesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('target_groups', $data ?? [], null);
         $this->setIfExists('target_groups_match', $data ?? [], null);
         $this->setIfExists('service_collection_content_id', $data ?? [], null);
+        $this->setIfExists('language_versions', $data ?? [], null);
+        $this->setIfExists('language_versions_match', $data ?? [], null);
     }
 
     /**
@@ -495,6 +509,10 @@ class SearchServicesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
 
         if (!is_null($this->container['target_groups']) && (count($this->container['target_groups']) > 20)) {
             $invalidProperties[] = "invalid value for 'target_groups', number of items must be less than or equal to 20.";
+        }
+
+        if (!is_null($this->container['language_versions']) && (count($this->container['language_versions']) < 1)) {
+            $invalidProperties[] = "invalid value for 'language_versions', number of items must be greater than or equal to 1.";
         }
 
         return $invalidProperties;
@@ -1129,6 +1147,65 @@ class SearchServicesRequest implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable service_collection_content_id cannot be null');
         }
         $this->container['service_collection_content_id'] = $service_collection_content_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets language_versions
+     *
+     * @return \OpenAPI\Client\Model\LanguageType[]|null
+     */
+    public function getLanguageVersions()
+    {
+        return $this->container['language_versions'];
+    }
+
+    /**
+     * Sets language_versions
+     *
+     * @param \OpenAPI\Client\Model\LanguageType[]|null $language_versions Array of language version keys. Language version keys: fi, sv, en, se, smn, sms.
+     *
+     * @return self
+     */
+    public function setLanguageVersions($language_versions)
+    {
+        if (is_null($language_versions)) {
+            throw new \InvalidArgumentException('non-nullable language_versions cannot be null');
+        }
+
+
+        if ((count($language_versions) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $language_versions when calling SearchServicesRequest., number of items must be greater than or equal to 1.');
+        }
+        $this->container['language_versions'] = $language_versions;
+
+        return $this;
+    }
+
+    /**
+     * Gets language_versions_match
+     *
+     * @return \OpenAPI\Client\Model\MatchType|null
+     */
+    public function getLanguageVersionsMatch()
+    {
+        return $this->container['language_versions_match'];
+    }
+
+    /**
+     * Sets language_versions_match
+     *
+     * @param \OpenAPI\Client\Model\MatchType|null $language_versions_match language_versions_match
+     *
+     * @return self
+     */
+    public function setLanguageVersionsMatch($language_versions_match)
+    {
+        if (is_null($language_versions_match)) {
+            throw new \InvalidArgumentException('non-nullable language_versions_match cannot be null');
+        }
+        $this->container['language_versions_match'] = $language_versions_match;
 
         return $this;
     }

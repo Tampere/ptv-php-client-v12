@@ -478,7 +478,7 @@ class PostOfficeBoxDeliveryAddress implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets delivery_address_type
      *
-     * @param string $delivery_address_type delivery_address_type
+     * @param string $delivery_address_type Post office box delivery address type
      *
      * @return self
      */

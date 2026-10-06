@@ -16,5 +16,6 @@ Name | Type | Description | Notes
 **location** | [**\OpenAPI\Client\Model\ServiceLocationChannelLocation**](ServiceLocationChannelLocation.md) |  |
 **contact_addresses** | [**\OpenAPI\Client\Model\ServiceLocationChannelContactAddresses**](ServiceLocationChannelContactAddresses.md) |  |
 **service_hours** | [**\OpenAPI\Client\Model\ServiceHoursResponse**](ServiceHoursResponse.md) |  |
+**contact_method_priority** | [**\OpenAPI\Client\Model\ContactMethodPriority[]**](ContactMethodPriority.md) | Contact method priority response |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

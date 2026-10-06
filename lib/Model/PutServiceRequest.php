@@ -43,7 +43,7 @@ use \OpenAPI\Client\ObjectSerializer;
  */
 class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 {
-    public const DISCRIMINATOR = null;
+    public const DISCRIMINATOR = 'service_type';
 
     /**
      * The original name of the model.
@@ -70,6 +70,7 @@ class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'charge_type' => '\OpenAPI\Client\Model\ServiceChargeType',
         'funding_type' => '\OpenAPI\Client\Model\ServiceFundingType',
         'service_languages' => '\OpenAPI\Client\Model\ServiceLanguage[]',
+        'general_description_content_id' => 'string',
         'service_type' => 'string',
         'language_versions' => '\OpenAPI\Client\Model\PermitOrOtherObligationServiceRequestLanguageVersions'
     ];
@@ -94,6 +95,7 @@ class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'charge_type' => null,
         'funding_type' => null,
         'service_languages' => null,
+        'general_description_content_id' => 'uuid',
         'service_type' => null,
         'language_versions' => null
     ];
@@ -116,6 +118,7 @@ class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'charge_type' => false,
         'funding_type' => false,
         'service_languages' => false,
+        'general_description_content_id' => false,
         'service_type' => false,
         'language_versions' => false
     ];
@@ -218,6 +221,7 @@ class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'charge_type' => 'chargeType',
         'funding_type' => 'fundingType',
         'service_languages' => 'serviceLanguages',
+        'general_description_content_id' => 'generalDescriptionContentId',
         'service_type' => 'serviceType',
         'language_versions' => 'languageVersions'
     ];
@@ -240,6 +244,7 @@ class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'charge_type' => 'setChargeType',
         'funding_type' => 'setFundingType',
         'service_languages' => 'setServiceLanguages',
+        'general_description_content_id' => 'setGeneralDescriptionContentId',
         'service_type' => 'setServiceType',
         'language_versions' => 'setLanguageVersions'
     ];
@@ -262,6 +267,7 @@ class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'charge_type' => 'getChargeType',
         'funding_type' => 'getFundingType',
         'service_languages' => 'getServiceLanguages',
+        'general_description_content_id' => 'getGeneralDescriptionContentId',
         'service_type' => 'getServiceType',
         'language_versions' => 'getLanguageVersions'
     ];
@@ -350,8 +356,12 @@ class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('charge_type', $data ?? [], null);
         $this->setIfExists('funding_type', $data ?? [], null);
         $this->setIfExists('service_languages', $data ?? [], null);
+        $this->setIfExists('general_description_content_id', $data ?? [], null);
         $this->setIfExists('service_type', $data ?? [], null);
         $this->setIfExists('language_versions', $data ?? [], null);
+
+        // Initialize discriminator property with the model name.
+        $this->container['service_type'] = static::$openAPIModelName;
     }
 
     /**
@@ -387,10 +397,6 @@ class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         if ($this->container['target_groups'] === null) {
             $invalidProperties[] = "'target_groups' can't be null";
         }
-        if ((count($this->container['target_groups']) < 1)) {
-            $invalidProperties[] = "invalid value for 'target_groups', number of items must be greater than or equal to 1.";
-        }
-
         if ($this->container['industrial_classes'] === null) {
             $invalidProperties[] = "'industrial_classes' can't be null";
         }
@@ -404,19 +410,11 @@ class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
             $invalidProperties[] = "invalid value for 'ontology_terms', number of items must be less than or equal to 10.";
         }
 
-        if ((count($this->container['ontology_terms']) < 1)) {
-            $invalidProperties[] = "invalid value for 'ontology_terms', number of items must be greater than or equal to 1.";
-        }
-
         if ($this->container['service_classes'] === null) {
             $invalidProperties[] = "'service_classes' can't be null";
         }
         if ((count($this->container['service_classes']) > 4)) {
             $invalidProperties[] = "invalid value for 'service_classes', number of items must be less than or equal to 4.";
-        }
-
-        if ((count($this->container['service_classes']) < 1)) {
-            $invalidProperties[] = "invalid value for 'service_classes', number of items must be greater than or equal to 1.";
         }
 
         if ($this->container['other_responsible_organizations'] === null) {
@@ -441,6 +439,9 @@ class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
             $invalidProperties[] = "invalid value for 'service_languages', number of items must be greater than or equal to 1.";
         }
 
+        if ($this->container['general_description_content_id'] === null) {
+            $invalidProperties[] = "'general_description_content_id' can't be null";
+        }
         if ($this->container['service_type'] === null) {
             $invalidProperties[] = "'service_type' can't be null";
         }
@@ -522,9 +523,6 @@ class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         }
 
 
-        if ((count($target_groups) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $target_groups when calling PutServiceRequest., number of items must be greater than or equal to 1.');
-        }
         $this->container['target_groups'] = $target_groups;
 
         return $this;
@@ -552,6 +550,8 @@ class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         if (is_null($industrial_classes)) {
             throw new \InvalidArgumentException('non-nullable industrial_classes cannot be null');
         }
+
+
         $this->container['industrial_classes'] = $industrial_classes;
 
         return $this;
@@ -579,6 +579,8 @@ class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         if (is_null($life_events)) {
             throw new \InvalidArgumentException('non-nullable life_events cannot be null');
         }
+
+
         $this->container['life_events'] = $life_events;
 
         return $this;
@@ -609,9 +611,6 @@ class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
 
         if ((count($ontology_terms) > 10)) {
             throw new \InvalidArgumentException('invalid value for $ontology_terms when calling PutServiceRequest., number of items must be less than or equal to 10.');
-        }
-        if ((count($ontology_terms) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $ontology_terms when calling PutServiceRequest., number of items must be greater than or equal to 1.');
         }
         $this->container['ontology_terms'] = $ontology_terms;
 
@@ -644,9 +643,6 @@ class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         if ((count($service_classes) > 4)) {
             throw new \InvalidArgumentException('invalid value for $service_classes when calling PutServiceRequest., number of items must be less than or equal to 4.');
         }
-        if ((count($service_classes) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $service_classes when calling PutServiceRequest., number of items must be greater than or equal to 1.');
-        }
         $this->container['service_classes'] = $service_classes;
 
         return $this;
@@ -674,6 +670,8 @@ class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         if (is_null($other_responsible_organizations)) {
             throw new \InvalidArgumentException('non-nullable other_responsible_organizations cannot be null');
         }
+
+
         $this->container['other_responsible_organizations'] = $other_responsible_organizations;
 
         return $this;
@@ -815,6 +813,33 @@ class PutServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('invalid length for $service_languages when calling PutServiceRequest., number of items must be greater than or equal to 1.');
         }
         $this->container['service_languages'] = $service_languages;
+
+        return $this;
+    }
+
+    /**
+     * Gets general_description_content_id
+     *
+     * @return string
+     */
+    public function getGeneralDescriptionContentId()
+    {
+        return $this->container['general_description_content_id'];
+    }
+
+    /**
+     * Sets general_description_content_id
+     *
+     * @param string $general_description_content_id Content id type
+     *
+     * @return self
+     */
+    public function setGeneralDescriptionContentId($general_description_content_id)
+    {
+        if (is_null($general_description_content_id)) {
+            throw new \InvalidArgumentException('non-nullable general_description_content_id cannot be null');
+        }
+        $this->container['general_description_content_id'] = $general_description_content_id;
 
         return $this;
     }

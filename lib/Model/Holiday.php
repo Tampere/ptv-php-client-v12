@@ -35,7 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * Holiday Class Doc Comment
  *
  * @category Class
- * @description Holiday
+ * @description Holiday. Use a third-party date library to resolve the calendar date for movable holidays, such as Easter Sunday.
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

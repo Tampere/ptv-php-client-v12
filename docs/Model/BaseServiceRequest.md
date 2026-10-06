@@ -16,5 +16,6 @@ Name | Type | Description | Notes
 **charge_type** | [**\OpenAPI\Client\Model\ServiceChargeType**](ServiceChargeType.md) |  |
 **funding_type** | [**\OpenAPI\Client\Model\ServiceFundingType**](ServiceFundingType.md) |  |
 **service_languages** | [**\OpenAPI\Client\Model\ServiceLanguage[]**](ServiceLanguage.md) | Request service languages |
+**general_description_content_id** | **string** | Content id type |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

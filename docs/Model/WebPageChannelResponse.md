@@ -13,5 +13,6 @@ Name | Type | Description | Notes
 **published_at** | **\DateTime** | string, e.g. 2025-09-22T07:32:52.026Z |
 **service_channel_type** | [**\OpenAPI\Client\Model\WebPageChannelType**](WebPageChannelType.md) |  |
 **language_versions** | [**\OpenAPI\Client\Model\WebPageChannelLanguageVersionsResponse**](WebPageChannelLanguageVersionsResponse.md) |  |
+**support_contact_method_priority** | [**\OpenAPI\Client\Model\SupportContactMethodPriority[]**](SupportContactMethodPriority.md) | Support contact method priority response |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

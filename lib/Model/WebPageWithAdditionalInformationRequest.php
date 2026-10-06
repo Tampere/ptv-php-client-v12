@@ -318,6 +318,18 @@ class WebPageWithAdditionalInformationRequest implements ModelInterface, ArrayAc
         if ($this->container['additional_information'] === null && !$this->isNullableSetToNull('additional_information')) {
             $invalidProperties[] = "'additional_information' is required";
         }
+        if (!is_null($this->container['additional_information']) && (mb_strlen($this->container['additional_information']) > 500)) {
+            $invalidProperties[] = "invalid value for 'additional_information', the character length must be smaller than or equal to 500.";
+        }
+
+        if (!is_null($this->container['additional_information']) && (mb_strlen($this->container['additional_information']) < 1)) {
+            $invalidProperties[] = "invalid value for 'additional_information', the character length must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['additional_information']) && !preg_match("/^(\\S+.*\\S+|\\S)$/", $this->container['additional_information'])) {
+            $invalidProperties[] = "invalid value for 'additional_information', must be conform to the pattern /^(\\S+.*\\S+|\\S)$/.";
+        }
+
         return $invalidProperties;
     }
 
@@ -433,6 +445,16 @@ class WebPageWithAdditionalInformationRequest implements ModelInterface, ArrayAc
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
+        if (!is_null($additional_information) && (mb_strlen($additional_information) > 500)) {
+            throw new \InvalidArgumentException('invalid length for $additional_information when calling WebPageWithAdditionalInformationRequest., must be smaller than or equal to 500.');
+        }
+        if (!is_null($additional_information) && (mb_strlen($additional_information) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $additional_information when calling WebPageWithAdditionalInformationRequest., must be bigger than or equal to 1.');
+        }
+        if (!is_null($additional_information) && (!preg_match("/^(\\S+.*\\S+|\\S)$/", ObjectSerializer::toString($additional_information)))) {
+            throw new \InvalidArgumentException("invalid value for \$additional_information when calling WebPageWithAdditionalInformationRequest., must conform to the pattern /^(\\S+.*\\S+|\\S)$/.");
+        }
+
         $this->container['additional_information'] = $additional_information;
 
         return $this;

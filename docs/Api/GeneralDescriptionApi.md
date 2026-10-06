@@ -14,7 +14,7 @@ All URIs are relative to https://api-gw.palvelutietovaranto.trn.suomi.fi, except
 ## `archivedGeneralDescriptions()`
 
 ```php
-archivedGeneralDescriptions($page, $page_size, $archived_at_or_after): \OpenAPI\Client\Model\ArchivedEntitiesResponse
+archivedGeneralDescriptions($page, $page_size, $archived_at_or_after, $organization_content_ids): \OpenAPI\Client\Model\ArchivedEntitiesResponse
 ```
 
 Get archived general descriptions
@@ -26,18 +26,25 @@ Get archived general descriptions
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
 
 $apiInstance = new OpenAPI\Client\Api\GeneralDescriptionApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
+    new GuzzleHttp\Client(),
+    $config
 );
 $page = 1; // int | Pagination page
 $page_size = 100; // int | Pagination page size
 $archived_at_or_after = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$organization_content_ids = array('organization_content_ids_example'); // string[] | Filter by comma separated list of [organization](#tag/organization) content id:s
 
 try {
-    $result = $apiInstance->archivedGeneralDescriptions($page, $page_size, $archived_at_or_after);
+    $result = $apiInstance->archivedGeneralDescriptions($page, $page_size, $archived_at_or_after, $organization_content_ids);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling GeneralDescriptionApi->archivedGeneralDescriptions: ', $e->getMessage(), PHP_EOL;
@@ -51,6 +58,7 @@ try {
 | **page** | **int**| Pagination page | [default to 1] |
 | **page_size** | **int**| Pagination page size | [default to 100] |
 | **archived_at_or_after** | **\DateTime**|  | |
+| **organization_content_ids** | [**string[]**](../Model/string.md)| Filter by comma separated list of [organization](#tag/organization) content id:s | [optional] |
 
 ### Return type
 
@@ -58,7 +66,7 @@ try {
 
 ### Authorization
 
-No authorization required
+[apiKeyHeader](../../README.md#apiKeyHeader)
 
 ### HTTP request headers
 
@@ -84,11 +92,17 @@ By content id
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
 
 $apiInstance = new OpenAPI\Client\Api\GeneralDescriptionApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
+    new GuzzleHttp\Client(),
+    $config
 );
 $content_id = 'content_id_example'; // string | Content id type
 
@@ -112,7 +126,7 @@ try {
 
 ### Authorization
 
-No authorization required
+[apiKeyHeader](../../README.md#apiKeyHeader)
 
 ### HTTP request headers
 
@@ -138,11 +152,17 @@ Search general descriptions
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
 
 $apiInstance = new OpenAPI\Client\Api\GeneralDescriptionApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
+    new GuzzleHttp\Client(),
+    $config
 );
 $page = 1; // int | Pagination page
 $page_size = 100; // int | Pagination page size
@@ -194,7 +214,7 @@ try {
 
 ### Authorization
 
-No authorization required
+[apiKeyHeader](../../README.md#apiKeyHeader)
 
 ### HTTP request headers
 

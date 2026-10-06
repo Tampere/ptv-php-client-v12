@@ -70,6 +70,8 @@ class SearchChannelsRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'published_at_or_after' => '\DateTime',
         'organization_content_ids' => 'string[]',
         'service_collection_content_id' => 'string',
+        'language_versions' => '\OpenAPI\Client\Model\LanguageType[]',
+        'language_versions_match' => '\OpenAPI\Client\Model\MatchType',
         'channel_types' => '\OpenAPI\Client\Model\ChannelType[]'
     ];
 
@@ -93,6 +95,8 @@ class SearchChannelsRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'published_at_or_after' => 'date-time',
         'organization_content_ids' => 'uuid',
         'service_collection_content_id' => 'uuid',
+        'language_versions' => null,
+        'language_versions_match' => null,
         'channel_types' => null
     ];
 
@@ -114,6 +118,8 @@ class SearchChannelsRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'published_at_or_after' => false,
         'organization_content_ids' => false,
         'service_collection_content_id' => false,
+        'language_versions' => false,
+        'language_versions_match' => false,
         'channel_types' => false
     ];
 
@@ -215,6 +221,8 @@ class SearchChannelsRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'published_at_or_after' => 'publishedAtOrAfter',
         'organization_content_ids' => 'organizationContentIds',
         'service_collection_content_id' => 'serviceCollectionContentId',
+        'language_versions' => 'languageVersions',
+        'language_versions_match' => 'languageVersionsMatch',
         'channel_types' => 'channelTypes'
     ];
 
@@ -236,6 +244,8 @@ class SearchChannelsRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'published_at_or_after' => 'setPublishedAtOrAfter',
         'organization_content_ids' => 'setOrganizationContentIds',
         'service_collection_content_id' => 'setServiceCollectionContentId',
+        'language_versions' => 'setLanguageVersions',
+        'language_versions_match' => 'setLanguageVersionsMatch',
         'channel_types' => 'setChannelTypes'
     ];
 
@@ -257,6 +267,8 @@ class SearchChannelsRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'published_at_or_after' => 'getPublishedAtOrAfter',
         'organization_content_ids' => 'getOrganizationContentIds',
         'service_collection_content_id' => 'getServiceCollectionContentId',
+        'language_versions' => 'getLanguageVersions',
+        'language_versions_match' => 'getLanguageVersionsMatch',
         'channel_types' => 'getChannelTypes'
     ];
 
@@ -348,6 +360,8 @@ class SearchChannelsRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('published_at_or_after', $data ?? [], null);
         $this->setIfExists('organization_content_ids', $data ?? [], null);
         $this->setIfExists('service_collection_content_id', $data ?? [], null);
+        $this->setIfExists('language_versions', $data ?? [], null);
+        $this->setIfExists('language_versions_match', $data ?? [], null);
         $this->setIfExists('channel_types', $data ?? [], null);
     }
 
@@ -423,6 +437,10 @@ class SearchChannelsRequest implements ModelInterface, ArrayAccess, \JsonSeriali
 
         if (!is_null($this->container['organization_content_ids']) && (count($this->container['organization_content_ids']) > 20)) {
             $invalidProperties[] = "invalid value for 'organization_content_ids', number of items must be less than or equal to 20.";
+        }
+
+        if (!is_null($this->container['language_versions']) && (count($this->container['language_versions']) < 1)) {
+            $invalidProperties[] = "invalid value for 'language_versions', number of items must be greater than or equal to 1.";
         }
 
         return $invalidProperties;
@@ -796,6 +814,65 @@ class SearchChannelsRequest implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable service_collection_content_id cannot be null');
         }
         $this->container['service_collection_content_id'] = $service_collection_content_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets language_versions
+     *
+     * @return \OpenAPI\Client\Model\LanguageType[]|null
+     */
+    public function getLanguageVersions()
+    {
+        return $this->container['language_versions'];
+    }
+
+    /**
+     * Sets language_versions
+     *
+     * @param \OpenAPI\Client\Model\LanguageType[]|null $language_versions Array of language version keys. Language version keys: fi, sv, en, se, smn, sms.
+     *
+     * @return self
+     */
+    public function setLanguageVersions($language_versions)
+    {
+        if (is_null($language_versions)) {
+            throw new \InvalidArgumentException('non-nullable language_versions cannot be null');
+        }
+
+
+        if ((count($language_versions) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $language_versions when calling SearchChannelsRequest., number of items must be greater than or equal to 1.');
+        }
+        $this->container['language_versions'] = $language_versions;
+
+        return $this;
+    }
+
+    /**
+     * Gets language_versions_match
+     *
+     * @return \OpenAPI\Client\Model\MatchType|null
+     */
+    public function getLanguageVersionsMatch()
+    {
+        return $this->container['language_versions_match'];
+    }
+
+    /**
+     * Sets language_versions_match
+     *
+     * @param \OpenAPI\Client\Model\MatchType|null $language_versions_match language_versions_match
+     *
+     * @return self
+     */
+    public function setLanguageVersionsMatch($language_versions_match)
+    {
+        if (is_null($language_versions_match)) {
+            throw new \InvalidArgumentException('non-nullable language_versions_match cannot be null');
+        }
+        $this->container['language_versions_match'] = $language_versions_match;
 
         return $this;
     }

@@ -59,8 +59,8 @@ class PostOfficeBoxDeliveryAddressRequest implements ModelInterface, ArrayAccess
      */
     protected static $openAPITypes = [
         'postal_code' => 'string',
-        'post_office_box' => '\OpenAPI\Client\Model\PostOfficeBoxDeliveryAddressRequestPostOfficeBox',
-        'additional_information' => '\OpenAPI\Client\Model\PostOfficeBoxDeliveryAddressRequestAdditionalInformation',
+        'post_office_box' => '\OpenAPI\Client\Model\PostOfficeBoxAddressRequestPostOfficeBox',
+        'additional_information' => '\OpenAPI\Client\Model\PostOfficeBoxAddressRequestAdditionalInformation',
         'recipient' => '\OpenAPI\Client\Model\PostOfficeBoxDeliveryAddressRequestRecipient',
         'delivery_address_type' => 'string'
     ];
@@ -396,7 +396,7 @@ class PostOfficeBoxDeliveryAddressRequest implements ModelInterface, ArrayAccess
     /**
      * Gets post_office_box
      *
-     * @return \OpenAPI\Client\Model\PostOfficeBoxDeliveryAddressRequestPostOfficeBox
+     * @return \OpenAPI\Client\Model\PostOfficeBoxAddressRequestPostOfficeBox
      */
     public function getPostOfficeBox()
     {
@@ -406,7 +406,7 @@ class PostOfficeBoxDeliveryAddressRequest implements ModelInterface, ArrayAccess
     /**
      * Sets post_office_box
      *
-     * @param \OpenAPI\Client\Model\PostOfficeBoxDeliveryAddressRequestPostOfficeBox $post_office_box post_office_box
+     * @param \OpenAPI\Client\Model\PostOfficeBoxAddressRequestPostOfficeBox $post_office_box post_office_box
      *
      * @return self
      */
@@ -423,7 +423,7 @@ class PostOfficeBoxDeliveryAddressRequest implements ModelInterface, ArrayAccess
     /**
      * Gets additional_information
      *
-     * @return \OpenAPI\Client\Model\PostOfficeBoxDeliveryAddressRequestAdditionalInformation
+     * @return \OpenAPI\Client\Model\PostOfficeBoxAddressRequestAdditionalInformation
      */
     public function getAdditionalInformation()
     {
@@ -433,7 +433,7 @@ class PostOfficeBoxDeliveryAddressRequest implements ModelInterface, ArrayAccess
     /**
      * Sets additional_information
      *
-     * @param \OpenAPI\Client\Model\PostOfficeBoxDeliveryAddressRequestAdditionalInformation $additional_information additional_information
+     * @param \OpenAPI\Client\Model\PostOfficeBoxAddressRequestAdditionalInformation $additional_information additional_information
      *
      * @return self
      */
@@ -487,7 +487,7 @@ class PostOfficeBoxDeliveryAddressRequest implements ModelInterface, ArrayAccess
     /**
      * Sets delivery_address_type
      *
-     * @param string $delivery_address_type delivery_address_type
+     * @param string $delivery_address_type Post office box delivery address type
      *
      * @return self
      */

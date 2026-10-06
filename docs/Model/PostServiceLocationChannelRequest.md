@@ -9,5 +9,8 @@ Name | Type | Description | Notes
 **service_languages** | [**\OpenAPI\Client\Model\ServiceLanguage[]**](ServiceLanguage.md) | Request service languages |
 **area** | [**\OpenAPI\Client\Model\AreaTypesRequest**](AreaTypesRequest.md) |  |
 **language_versions** | [**\OpenAPI\Client\Model\ServiceLocationChannelLanguageVersionsRequest**](ServiceLocationChannelLanguageVersionsRequest.md) |  |
+**contact_addresses** | [**\OpenAPI\Client\Model\ServiceLocationChannelContactAddressesRequest**](ServiceLocationChannelContactAddressesRequest.md) |  |
+**location** | [**\OpenAPI\Client\Model\ServiceLocationChannelLocationRequest**](ServiceLocationChannelLocationRequest.md) |  |
+**contact_method_priority** | [**\OpenAPI\Client\Model\ContactMethodPriorityRequest**](ContactMethodPriorityRequest.md) |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

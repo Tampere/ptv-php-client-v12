@@ -1,0 +1,9 @@
+{
+  "invokerPackage": "OpenAPI\\Client",
+  "apiPackage": "Api",
+  "modelPackage": "Model",
+  "composerPackageName": "tampere/ptv-client-v12",
+  "library": "guzzle",
+  "hideGenerationTimestamp": true,
+  "enumUnknownDefaultCase": true
+}

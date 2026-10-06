@@ -6,14 +6,211 @@ All URIs are relative to https://api-gw.palvelutietovaranto.trn.suomi.fi, except
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**getConnection()**](ConnectionApi.md#getConnection) | **GET** /api/v12/connection/{serviceContentId}/{channelContentId} | By service and channel content id:s |
+| [**archiveConnection()**](ConnectionApi.md#archiveConnection) | **DELETE** /api/v12/connection/service/{serviceContentId}/channel/{serviceChannelContentId} | Archive connection |
+| [**archivedConnections()**](ConnectionApi.md#archivedConnections) | **GET** /api/v12/connection/archived | Get archived connections |
+| [**createConnection()**](ConnectionApi.md#createConnection) | **POST** /api/v12/connection | Create connection |
+| [**getConnection()**](ConnectionApi.md#getConnection) | **GET** /api/v12/connection/{serviceContentId}/{serviceChannelContentId} | By service and channel content id:s |
 | [**searchConnections()**](ConnectionApi.md#searchConnections) | **GET** /api/v12/connection/search | Search Connections |
+| [**updateConnection()**](ConnectionApi.md#updateConnection) | **PUT** /api/v12/connection/service/{serviceContentId}/channel/{serviceChannelContentId} | Update connection |
 
+
+## `archiveConnection()`
+
+```php
+archiveConnection($service_content_id, $service_channel_content_id)
+```
+
+Archive connection
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\ConnectionApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$service_content_id = 'service_content_id_example'; // string
+$service_channel_content_id = 'service_channel_content_id_example'; // string
+
+try {
+    $apiInstance->archiveConnection($service_content_id, $service_channel_content_id);
+} catch (Exception $e) {
+    echo 'Exception when calling ConnectionApi->archiveConnection: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **service_content_id** | **string**|  | |
+| **service_channel_content_id** | **string**|  | |
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth), [apiKeyHeader](../../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `archivedConnections()`
+
+```php
+archivedConnections($page, $page_size, $archived_at_or_after, $organization_content_ids): \OpenAPI\Client\Model\ArchivedConnections200Response
+```
+
+Get archived connections
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\ConnectionApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$page = 1; // int | Pagination page
+$page_size = 100; // int | Pagination page size
+$archived_at_or_after = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$organization_content_ids = array('organization_content_ids_example'); // string[] | Filter by comma separated list of [organization](#tag/organization) content id:s
+
+try {
+    $result = $apiInstance->archivedConnections($page, $page_size, $archived_at_or_after, $organization_content_ids);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ConnectionApi->archivedConnections: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **page** | **int**| Pagination page | [default to 1] |
+| **page_size** | **int**| Pagination page size | [default to 100] |
+| **archived_at_or_after** | **\DateTime**|  | |
+| **organization_content_ids** | [**string[]**](../Model/string.md)| Filter by comma separated list of [organization](#tag/organization) content id:s | [optional] |
+
+### Return type
+
+[**\OpenAPI\Client\Model\ArchivedConnections200Response**](../Model/ArchivedConnections200Response.md)
+
+### Authorization
+
+[apiKeyHeader](../../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `createConnection()`
+
+```php
+createConnection($post_connection_request): \OpenAPI\Client\Model\ConnectionResponse
+```
+
+Create connection
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\ConnectionApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$post_connection_request = new \OpenAPI\Client\Model\PostConnectionRequest(); // \OpenAPI\Client\Model\PostConnectionRequest
+
+try {
+    $result = $apiInstance->createConnection($post_connection_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ConnectionApi->createConnection: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **post_connection_request** | [**\OpenAPI\Client\Model\PostConnectionRequest**](../Model/PostConnectionRequest.md)|  | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\ConnectionResponse**](../Model/ConnectionResponse.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth), [apiKeyHeader](../../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `getConnection()`
 
 ```php
-getConnection($service_content_id, $channel_content_id): \OpenAPI\Client\Model\ConnectionResponse
+getConnection($service_content_id, $service_channel_content_id): \OpenAPI\Client\Model\ConnectionResponse
 ```
 
 By service and channel content id:s
@@ -25,17 +222,23 @@ By service and channel content id:s
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
 
 $apiInstance = new OpenAPI\Client\Api\ConnectionApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
+    new GuzzleHttp\Client(),
+    $config
 );
 $service_content_id = 'service_content_id_example'; // string
-$channel_content_id = 'channel_content_id_example'; // string
+$service_channel_content_id = 'service_channel_content_id_example'; // string
 
 try {
-    $result = $apiInstance->getConnection($service_content_id, $channel_content_id);
+    $result = $apiInstance->getConnection($service_content_id, $service_channel_content_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ConnectionApi->getConnection: ', $e->getMessage(), PHP_EOL;
@@ -47,7 +250,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **service_content_id** | **string**|  | |
-| **channel_content_id** | **string**|  | |
+| **service_channel_content_id** | **string**|  | |
 
 ### Return type
 
@@ -55,7 +258,7 @@ try {
 
 ### Authorization
 
-No authorization required
+[apiKeyHeader](../../README.md#apiKeyHeader)
 
 ### HTTP request headers
 
@@ -69,7 +272,7 @@ No authorization required
 ## `searchConnections()`
 
 ```php
-searchConnections($page, $page_size, $published_at_or_after, $service_content_ids, $channel_content_ids): \OpenAPI\Client\Model\ConnectionSearchResponse
+searchConnections($page, $page_size, $published_at_or_after, $service_content_ids, $service_channel_content_ids): \OpenAPI\Client\Model\ConnectionSearchResponse
 ```
 
 Search Connections
@@ -81,20 +284,26 @@ Search Connections
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
 
 $apiInstance = new OpenAPI\Client\Api\ConnectionApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
+    new GuzzleHttp\Client(),
+    $config
 );
 $page = 1; // int | Pagination page
 $page_size = 100; // int | Pagination page size
 $published_at_or_after = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
 $service_content_ids = array('service_content_ids_example'); // string[]
-$channel_content_ids = array('channel_content_ids_example'); // string[]
+$service_channel_content_ids = array('service_channel_content_ids_example'); // string[]
 
 try {
-    $result = $apiInstance->searchConnections($page, $page_size, $published_at_or_after, $service_content_ids, $channel_content_ids);
+    $result = $apiInstance->searchConnections($page, $page_size, $published_at_or_after, $service_content_ids, $service_channel_content_ids);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ConnectionApi->searchConnections: ', $e->getMessage(), PHP_EOL;
@@ -109,7 +318,7 @@ try {
 | **page_size** | **int**| Pagination page size | [default to 100] |
 | **published_at_or_after** | **\DateTime**|  | [optional] |
 | **service_content_ids** | [**string[]**](../Model/string.md)|  | [optional] |
-| **channel_content_ids** | [**string[]**](../Model/string.md)|  | [optional] |
+| **service_channel_content_ids** | [**string[]**](../Model/string.md)|  | [optional] |
 
 ### Return type
 
@@ -117,11 +326,78 @@ try {
 
 ### Authorization
 
-No authorization required
+[apiKeyHeader](../../README.md#apiKeyHeader)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `updateConnection()`
+
+```php
+updateConnection($service_content_id, $service_channel_content_id, $put_connection_request): \OpenAPI\Client\Model\ConnectionResponse
+```
+
+Update connection
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: bearerAuth
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure API key authorization: apiKeyHeader
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('x-api-key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('x-api-key', 'Bearer');
+
+
+$apiInstance = new OpenAPI\Client\Api\ConnectionApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$service_content_id = 'service_content_id_example'; // string
+$service_channel_content_id = 'service_channel_content_id_example'; // string
+$put_connection_request = new \OpenAPI\Client\Model\PutConnectionRequest(); // \OpenAPI\Client\Model\PutConnectionRequest
+
+try {
+    $result = $apiInstance->updateConnection($service_content_id, $service_channel_content_id, $put_connection_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ConnectionApi->updateConnection: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **service_content_id** | **string**|  | |
+| **service_channel_content_id** | **string**|  | |
+| **put_connection_request** | [**\OpenAPI\Client\Model\PutConnectionRequest**](../Model/PutConnectionRequest.md)|  | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\ConnectionResponse**](../Model/ConnectionResponse.md)
+
+### Authorization
+
+[bearerAuth](../../README.md#bearerAuth), [apiKeyHeader](../../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

@@ -69,7 +69,8 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
         'area' => '\OpenAPI\Client\Model\AreaTypesRequest',
         'charge_type' => '\OpenAPI\Client\Model\ServiceChargeType',
         'funding_type' => '\OpenAPI\Client\Model\ServiceFundingType',
-        'service_languages' => '\OpenAPI\Client\Model\ServiceLanguage[]'
+        'service_languages' => '\OpenAPI\Client\Model\ServiceLanguage[]',
+        'general_description_content_id' => 'string'
     ];
 
     /**
@@ -91,7 +92,8 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
         'area' => null,
         'charge_type' => null,
         'funding_type' => null,
-        'service_languages' => null
+        'service_languages' => null,
+        'general_description_content_id' => 'uuid'
     ];
 
     /**
@@ -109,9 +111,10 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
         'other_responsible_organizations' => false,
         'producers' => false,
         'area' => false,
-        'charge_type' => false,
+        'charge_type' => true,
         'funding_type' => false,
-        'service_languages' => false
+        'service_languages' => false,
+        'general_description_content_id' => true
     ];
 
     /**
@@ -211,7 +214,8 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
         'area' => 'area',
         'charge_type' => 'chargeType',
         'funding_type' => 'fundingType',
-        'service_languages' => 'serviceLanguages'
+        'service_languages' => 'serviceLanguages',
+        'general_description_content_id' => 'generalDescriptionContentId'
     ];
 
     /**
@@ -231,7 +235,8 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
         'area' => 'setArea',
         'charge_type' => 'setChargeType',
         'funding_type' => 'setFundingType',
-        'service_languages' => 'setServiceLanguages'
+        'service_languages' => 'setServiceLanguages',
+        'general_description_content_id' => 'setGeneralDescriptionContentId'
     ];
 
     /**
@@ -251,7 +256,8 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
         'area' => 'getArea',
         'charge_type' => 'getChargeType',
         'funding_type' => 'getFundingType',
-        'service_languages' => 'getServiceLanguages'
+        'service_languages' => 'getServiceLanguages',
+        'general_description_content_id' => 'getGeneralDescriptionContentId'
     ];
 
     /**
@@ -323,6 +329,7 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('charge_type', $data ?? [], null);
         $this->setIfExists('funding_type', $data ?? [], null);
         $this->setIfExists('service_languages', $data ?? [], null);
+        $this->setIfExists('general_description_content_id', $data ?? [], null);
     }
 
     /**
@@ -358,10 +365,6 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
         if ($this->container['target_groups'] === null) {
             $invalidProperties[] = "'target_groups' can't be null";
         }
-        if ((count($this->container['target_groups']) < 1)) {
-            $invalidProperties[] = "invalid value for 'target_groups', number of items must be greater than or equal to 1.";
-        }
-
         if ($this->container['industrial_classes'] === null) {
             $invalidProperties[] = "'industrial_classes' can't be null";
         }
@@ -375,19 +378,11 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
             $invalidProperties[] = "invalid value for 'ontology_terms', number of items must be less than or equal to 10.";
         }
 
-        if ((count($this->container['ontology_terms']) < 1)) {
-            $invalidProperties[] = "invalid value for 'ontology_terms', number of items must be greater than or equal to 1.";
-        }
-
         if ($this->container['service_classes'] === null) {
             $invalidProperties[] = "'service_classes' can't be null";
         }
         if ((count($this->container['service_classes']) > 4)) {
             $invalidProperties[] = "invalid value for 'service_classes', number of items must be less than or equal to 4.";
-        }
-
-        if ((count($this->container['service_classes']) < 1)) {
-            $invalidProperties[] = "invalid value for 'service_classes', number of items must be greater than or equal to 1.";
         }
 
         if ($this->container['other_responsible_organizations'] === null) {
@@ -399,8 +394,8 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
         if ($this->container['area'] === null) {
             $invalidProperties[] = "'area' can't be null";
         }
-        if ($this->container['charge_type'] === null) {
-            $invalidProperties[] = "'charge_type' can't be null";
+        if ($this->container['charge_type'] === null && !$this->isNullableSetToNull('charge_type')) {
+            $invalidProperties[] = "'charge_type' is required";
         }
         if ($this->container['funding_type'] === null) {
             $invalidProperties[] = "'funding_type' can't be null";
@@ -412,6 +407,9 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
             $invalidProperties[] = "invalid value for 'service_languages', number of items must be greater than or equal to 1.";
         }
 
+        if ($this->container['general_description_content_id'] === null && !$this->isNullableSetToNull('general_description_content_id')) {
+            $invalidProperties[] = "'general_description_content_id' is required";
+        }
         return $invalidProperties;
     }
 
@@ -478,9 +476,6 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
         }
 
 
-        if ((count($target_groups) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $target_groups when calling BaseServiceRequest., number of items must be greater than or equal to 1.');
-        }
         $this->container['target_groups'] = $target_groups;
 
         return $this;
@@ -508,6 +503,8 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
         if (is_null($industrial_classes)) {
             throw new \InvalidArgumentException('non-nullable industrial_classes cannot be null');
         }
+
+
         $this->container['industrial_classes'] = $industrial_classes;
 
         return $this;
@@ -535,6 +532,8 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
         if (is_null($life_events)) {
             throw new \InvalidArgumentException('non-nullable life_events cannot be null');
         }
+
+
         $this->container['life_events'] = $life_events;
 
         return $this;
@@ -565,9 +564,6 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
 
         if ((count($ontology_terms) > 10)) {
             throw new \InvalidArgumentException('invalid value for $ontology_terms when calling BaseServiceRequest., number of items must be less than or equal to 10.');
-        }
-        if ((count($ontology_terms) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $ontology_terms when calling BaseServiceRequest., number of items must be greater than or equal to 1.');
         }
         $this->container['ontology_terms'] = $ontology_terms;
 
@@ -600,9 +596,6 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
         if ((count($service_classes) > 4)) {
             throw new \InvalidArgumentException('invalid value for $service_classes when calling BaseServiceRequest., number of items must be less than or equal to 4.');
         }
-        if ((count($service_classes) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $service_classes when calling BaseServiceRequest., number of items must be greater than or equal to 1.');
-        }
         $this->container['service_classes'] = $service_classes;
 
         return $this;
@@ -630,6 +623,8 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
         if (is_null($other_responsible_organizations)) {
             throw new \InvalidArgumentException('non-nullable other_responsible_organizations cannot be null');
         }
+
+
         $this->container['other_responsible_organizations'] = $other_responsible_organizations;
 
         return $this;
@@ -692,7 +687,7 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets charge_type
      *
-     * @return \OpenAPI\Client\Model\ServiceChargeType
+     * @return \OpenAPI\Client\Model\ServiceChargeType|null
      */
     public function getChargeType()
     {
@@ -702,14 +697,21 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets charge_type
      *
-     * @param \OpenAPI\Client\Model\ServiceChargeType $charge_type charge_type
+     * @param \OpenAPI\Client\Model\ServiceChargeType|null $charge_type charge_type
      *
      * @return self
      */
     public function setChargeType($charge_type)
     {
         if (is_null($charge_type)) {
-            throw new \InvalidArgumentException('non-nullable charge_type cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'charge_type');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('charge_type', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['charge_type'] = $charge_type;
 
@@ -771,6 +773,40 @@ class BaseServiceRequest implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('invalid length for $service_languages when calling BaseServiceRequest., number of items must be greater than or equal to 1.');
         }
         $this->container['service_languages'] = $service_languages;
+
+        return $this;
+    }
+
+    /**
+     * Gets general_description_content_id
+     *
+     * @return string|null
+     */
+    public function getGeneralDescriptionContentId()
+    {
+        return $this->container['general_description_content_id'];
+    }
+
+    /**
+     * Sets general_description_content_id
+     *
+     * @param string|null $general_description_content_id Content id type
+     *
+     * @return self
+     */
+    public function setGeneralDescriptionContentId($general_description_content_id)
+    {
+        if (is_null($general_description_content_id)) {
+            array_push($this->openAPINullablesSetToNull, 'general_description_content_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('general_description_content_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['general_description_content_id'] = $general_description_content_id;
 
         return $this;
     }

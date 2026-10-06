@@ -315,17 +315,13 @@ class BaseChannelLanguageVersionRequest implements ModelInterface, ArrayAccess, 
             $invalidProperties[] = "invalid value for 'summary', the character length must be bigger than or equal to 1.";
         }
 
-        if (!preg_match("/\\S+/", $this->container['summary'])) {
-            $invalidProperties[] = "invalid value for 'summary', must be conform to the pattern /\\S+/.";
+        if (!preg_match("/^(\\S+.*\\S+|\\S)$/", $this->container['summary'])) {
+            $invalidProperties[] = "invalid value for 'summary', must be conform to the pattern /^(\\S+.*\\S+|\\S)$/.";
         }
 
         if ($this->container['description'] === null) {
             $invalidProperties[] = "'description' can't be null";
         }
-        if ((mb_strlen($this->container['description']) > 5000)) {
-            $invalidProperties[] = "invalid value for 'description', the character length must be smaller than or equal to 5000.";
-        }
-
         if ((mb_strlen($this->container['description']) < 1)) {
             $invalidProperties[] = "invalid value for 'description', the character length must be bigger than or equal to 1.";
         }
@@ -414,8 +410,8 @@ class BaseChannelLanguageVersionRequest implements ModelInterface, ArrayAccess, 
         if ((mb_strlen($summary) < 1)) {
             throw new \InvalidArgumentException('invalid length for $summary when calling BaseChannelLanguageVersionRequest., must be bigger than or equal to 1.');
         }
-        if ((!preg_match("/\\S+/", ObjectSerializer::toString($summary)))) {
-            throw new \InvalidArgumentException("invalid value for \$summary when calling BaseChannelLanguageVersionRequest., must conform to the pattern /\\S+/.");
+        if ((!preg_match("/^(\\S+.*\\S+|\\S)$/", ObjectSerializer::toString($summary)))) {
+            throw new \InvalidArgumentException("invalid value for \$summary when calling BaseChannelLanguageVersionRequest., must conform to the pattern /^(\\S+.*\\S+|\\S)$/.");
         }
 
         $this->container['summary'] = $summary;
@@ -436,7 +432,7 @@ class BaseChannelLanguageVersionRequest implements ModelInterface, ArrayAccess, 
     /**
      * Sets description
      *
-     * @param string $description description
+     * @param string $description Maximum length: 5000 characters of rendered text. Markdown syntax used for formatting does not count toward this limit. For example, \"### foo\" counts as 3 characters.
      *
      * @return self
      */
@@ -445,9 +441,7 @@ class BaseChannelLanguageVersionRequest implements ModelInterface, ArrayAccess, 
         if (is_null($description)) {
             throw new \InvalidArgumentException('non-nullable description cannot be null');
         }
-        if ((mb_strlen($description) > 5000)) {
-            throw new \InvalidArgumentException('invalid length for $description when calling BaseChannelLanguageVersionRequest., must be smaller than or equal to 5000.');
-        }
+
         if ((mb_strlen($description) < 1)) {
             throw new \InvalidArgumentException('invalid length for $description when calling BaseChannelLanguageVersionRequest., must be bigger than or equal to 1.');
         }

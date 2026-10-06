@@ -314,6 +314,10 @@ class PrintableFormChannelLanguageVersionRequestFormFilesInner implements ModelI
         if ($this->container['name'] === null) {
             $invalidProperties[] = "'name' can't be null";
         }
+        if ((mb_strlen($this->container['name']) > 100)) {
+            $invalidProperties[] = "invalid value for 'name', the character length must be smaller than or equal to 100.";
+        }
+
         if ((mb_strlen($this->container['name']) < 1)) {
             $invalidProperties[] = "invalid value for 'name', the character length must be bigger than or equal to 1.";
         }
@@ -382,7 +386,9 @@ class PrintableFormChannelLanguageVersionRequestFormFilesInner implements ModelI
         if (is_null($name)) {
             throw new \InvalidArgumentException('non-nullable name cannot be null');
         }
-
+        if ((mb_strlen($name) > 100)) {
+            throw new \InvalidArgumentException('invalid length for $name when calling PrintableFormChannelLanguageVersionRequestFormFilesInner., must be smaller than or equal to 100.');
+        }
         if ((mb_strlen($name) < 1)) {
             throw new \InvalidArgumentException('invalid length for $name when calling PrintableFormChannelLanguageVersionRequestFormFilesInner., must be bigger than or equal to 1.');
         }
