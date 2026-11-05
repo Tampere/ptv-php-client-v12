@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **string** |  |
 **summary** | **string** |  |
-**description** | **string** |  |
+**description** | **string** | Markdown-formatted content. Use a Markdown parser/renderer when presenting it. |
 **attachment_links** | [**\OpenAPI\Client\Model\WebPageWithAdditionalInformationResponse[]**](WebPageWithAdditionalInformationResponse.md) |  |
 **support_emails** | [**\OpenAPI\Client\Model\EmailResponse[]**](EmailResponse.md) |  |
 **support_phone_numbers** | [**\OpenAPI\Client\Model\TelephoneNumberResponse[]**](TelephoneNumberResponse.md) |  |

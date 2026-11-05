@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **name** | **string** |  |
 **alternative_name** | **string** |  |
 **is_alternative_name_primary** | **bool** |  |
-**description** | **string** |  |
+**description** | **string** | Markdown-formatted content. Use a Markdown parser/renderer when presenting it. |
 **summary** | **string** |  |
 **contact_emails** | [**\OpenAPI\Client\Model\OrganizationEmailAddressResponse[]**](OrganizationEmailAddressResponse.md) |  |
 **contact_web_pages** | [**\OpenAPI\Client\Model\WebPageResponse[]**](WebPageResponse.md) |  |

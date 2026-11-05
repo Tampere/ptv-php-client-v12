@@ -5,10 +5,11 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **address_source** | [**\OpenAPI\Client\Model\AddressSourceResponse**](AddressSourceResponse.md) |  |
-**street_name** | [**\OpenAPI\Client\Model\WeeklyDateRangeServiceHourHeading**](WeeklyDateRangeServiceHourHeading.md) |  |
+**street_name** | [**\OpenAPI\Client\Model\WeeklyDateRangeServiceHourResponseHeading**](WeeklyDateRangeServiceHourResponseHeading.md) |  |
 **address_detail** | **string** |  |
 **postal_code** | **string** |  |
+**municipality_code** | **string** | Municipality code |
 **coordinates** | [**\OpenAPI\Client\Model\CoordinateResponse[]**](CoordinateResponse.md) |  |
-**additional_information** | [**\OpenAPI\Client\Model\WeeklyDateRangeServiceHourHeading**](WeeklyDateRangeServiceHourHeading.md) |  |
+**additional_information** | [**\OpenAPI\Client\Model\WeeklyDateRangeServiceHourResponseHeading**](WeeklyDateRangeServiceHourResponseHeading.md) |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

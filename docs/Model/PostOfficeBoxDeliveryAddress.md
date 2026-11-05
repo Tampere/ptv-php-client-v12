@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **postal_code** | **string** |  |
-**post_office_box** | [**\OpenAPI\Client\Model\WeeklyDateRangeServiceHourHeading**](WeeklyDateRangeServiceHourHeading.md) |  |
-**additional_information** | [**\OpenAPI\Client\Model\WeeklyDateRangeServiceHourHeading**](WeeklyDateRangeServiceHourHeading.md) |  |
+**post_office_box** | [**\OpenAPI\Client\Model\WeeklyDateRangeServiceHourResponseHeading**](WeeklyDateRangeServiceHourResponseHeading.md) |  |
+**additional_information** | [**\OpenAPI\Client\Model\WeeklyDateRangeServiceHourResponseHeading**](WeeklyDateRangeServiceHourResponseHeading.md) |  |
 **recipient** | [**\OpenAPI\Client\Model\StreetAddressDeliveryAddressRecipient**](StreetAddressDeliveryAddressRecipient.md) |  |
 **delivery_address_type** | **string** | Post office box delivery address type |
 

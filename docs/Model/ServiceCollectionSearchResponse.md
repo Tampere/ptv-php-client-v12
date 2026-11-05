@@ -8,6 +8,6 @@ Name | Type | Description | Notes
 **page_size** | **int** | Pagination current page size |
 **total_items** | **int** | Total items found |
 **total_pages** | **int** | Total number of pages |
-**items** | [**\OpenAPI\Client\Model\ServiceCollectionListingResponse[]**](ServiceCollectionListingResponse.md) |  |
+**items** | [**\OpenAPI\Client\Model\ServiceCollectionResponse[]**](ServiceCollectionResponse.md) |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

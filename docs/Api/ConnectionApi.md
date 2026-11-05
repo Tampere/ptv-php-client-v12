@@ -81,7 +81,7 @@ void (empty response body)
 ## `archivedConnections()`
 
 ```php
-archivedConnections($page, $page_size, $archived_at_or_after, $organization_content_ids): \OpenAPI\Client\Model\ArchivedConnections200Response
+archivedConnections($page, $page_size, $archived_at_or_after, $organization_content_ids): \OpenAPI\Client\Model\ArchivedConnectionsResponse
 ```
 
 Get archived connections
@@ -129,7 +129,7 @@ try {
 
 ### Return type
 
-[**\OpenAPI\Client\Model\ArchivedConnections200Response**](../Model/ArchivedConnections200Response.md)
+[**\OpenAPI\Client\Model\ArchivedConnectionsResponse**](../Model/ArchivedConnectionsResponse.md)
 
 ### Authorization
 
@@ -272,7 +272,7 @@ try {
 ## `searchConnections()`
 
 ```php
-searchConnections($page, $page_size, $published_at_or_after, $service_content_ids, $service_channel_content_ids): \OpenAPI\Client\Model\ConnectionSearchResponse
+searchConnections($page, $page_size, $published_at_or_after, $service_content_ids, $service_channel_content_ids, $service_organization_content_ids, $service_channel_organization_content_ids, $service_types, $service_channel_types): \OpenAPI\Client\Model\ConnectionSearchResponse
 ```
 
 Search Connections
@@ -301,9 +301,13 @@ $page_size = 100; // int | Pagination page size
 $published_at_or_after = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
 $service_content_ids = array('service_content_ids_example'); // string[]
 $service_channel_content_ids = array('service_channel_content_ids_example'); // string[]
+$service_organization_content_ids = array('service_organization_content_ids_example'); // string[]
+$service_channel_organization_content_ids = array('service_channel_organization_content_ids_example'); // string[]
+$service_types = array(new \OpenAPI\Client\Model\\OpenAPI\Client\Model\ServiceType()); // \OpenAPI\Client\Model\ServiceType[]
+$service_channel_types = array(new \OpenAPI\Client\Model\\OpenAPI\Client\Model\ChannelType()); // \OpenAPI\Client\Model\ChannelType[]
 
 try {
-    $result = $apiInstance->searchConnections($page, $page_size, $published_at_or_after, $service_content_ids, $service_channel_content_ids);
+    $result = $apiInstance->searchConnections($page, $page_size, $published_at_or_after, $service_content_ids, $service_channel_content_ids, $service_organization_content_ids, $service_channel_organization_content_ids, $service_types, $service_channel_types);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ConnectionApi->searchConnections: ', $e->getMessage(), PHP_EOL;
@@ -319,6 +323,10 @@ try {
 | **published_at_or_after** | **\DateTime**|  | [optional] |
 | **service_content_ids** | [**string[]**](../Model/string.md)|  | [optional] |
 | **service_channel_content_ids** | [**string[]**](../Model/string.md)|  | [optional] |
+| **service_organization_content_ids** | [**string[]**](../Model/string.md)|  | [optional] |
+| **service_channel_organization_content_ids** | [**string[]**](../Model/string.md)|  | [optional] |
+| **service_types** | [**\OpenAPI\Client\Model\ServiceType[]**](../Model/\OpenAPI\Client\Model\ServiceType.md)|  | [optional] |
+| **service_channel_types** | [**\OpenAPI\Client\Model\ChannelType[]**](../Model/\OpenAPI\Client\Model\ChannelType.md)|  | [optional] |
 
 ### Return type
 

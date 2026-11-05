@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **service_languages** | [**\OpenAPI\Client\Model\ServiceLanguage[]**](ServiceLanguage.md) | Request service languages |
 **area** | [**\OpenAPI\Client\Model\AreaTypesRequest**](AreaTypesRequest.md) |  |
 **language_versions** | [**\OpenAPI\Client\Model\TelephoneChannelLanguageVersionsRequest**](TelephoneChannelLanguageVersionsRequest.md) |  |
+**service_hours** | [**\OpenAPI\Client\Model\ServiceHoursRequest**](ServiceHoursRequest.md) |  |
 **external_id** | **string** | External id type |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

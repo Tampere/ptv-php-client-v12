@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **ontology_terms** | **string[]** |  |
 **organization_content_id** | **string** | Content id type |
 **service_classes** | **string[]** |  |
+**suggested_service_channels** | [**\OpenAPI\Client\Model\SuggestedServiceChannelResponse[]**](SuggestedServiceChannelResponse.md) |  |
 **target_groups** | **string[]** |  |
 **published_at** | **\DateTime** | string, e.g. 2025-09-22T07:32:52.026Z |
 

@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **language_versions** | [**\OpenAPI\Client\Model\EServiceChannelLanguageVersionsRequest**](EServiceChannelLanguageVersionsRequest.md) |  |
 **electronic_signature** | [**\OpenAPI\Client\Model\SignatureRequest**](SignatureRequest.md) |  |
 **electronic_identification** | [**\OpenAPI\Client\Model\ElectronicIdentification**](ElectronicIdentification.md) |  |
+**service_hours** | [**\OpenAPI\Client\Model\ServiceHoursRequest**](ServiceHoursRequest.md) |  |
 **support_contact_method_priority** | [**\OpenAPI\Client\Model\SupportContactMethodPriorityRequest**](SupportContactMethodPriorityRequest.md) |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **string** |  |
 **summary** | **string** |  |
-**description** | **string** |  |
+**description** | **string** | Markdown-formatted content. Use a Markdown parser/renderer when presenting it. |
 **alternative_name** | **string** |  |
 **is_alternative_name_primary** | **bool** |  |
 **contact_emails** | [**\OpenAPI\Client\Model\EmailResponse[]**](EmailResponse.md) |  |

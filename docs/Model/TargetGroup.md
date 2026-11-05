@@ -8,6 +8,6 @@ Name | Type | Description | Notes
 **uri** | **string** |  |
 **parent_uri** | **string** |  |
 **is_valid** | **bool** | Validity of target group |
-**name** | [**\OpenAPI\Client\Model\WeeklyDateRangeServiceHourHeading**](WeeklyDateRangeServiceHourHeading.md) |  |
+**name** | [**\OpenAPI\Client\Model\WeeklyDateRangeServiceHourResponseHeading**](WeeklyDateRangeServiceHourResponseHeading.md) |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

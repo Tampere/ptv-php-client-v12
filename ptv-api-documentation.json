@@ -2,7 +2,7 @@
   "openapi": "3.1.1",
   "info": {
     "title": "PTV API documentation",
-    "description": "# Description\n\nThis is the beta version of the v12 api. **For more information see the [suomi.fi service developer's documentation](https://kehittajille.suomi.fi/palvelut/palvelutietovaranto/rajapinta-ja-arkkitehtuuriuudistus)**\n\n## Authentication\n\nAPI key is required to use the API. On how to create and API key see the [API key user guide](https://kehittajille.suomi.fi/palvelut/palvelutietovaranto/rajapinta-ja-arkkitehtuuriuudistus/api-avaimen-kayttoohje-ptv-rajapintaversio-12)\n\n## Code Generation\n\nWhen generating code from the api specification make sure the code generator supports [OpenAPI Specification v3.1.1](https://spec.openapis.org/oas/v3.1.1.html). Some code generators only support older versions which typically means they do not know how to process `ref`, `anyOf` or `oneOf` correctly causing code generation to generate same type/class multiple times.\n\nThe [OpenAPI Generator](https://openapi-generator.tech/) ([GitHub](https://github.com/OpenAPITools/openapi-generator)) has beta support for OAS v3.1.\n",
+    "description": "# Description\n\nThis is the beta version of the v12 api. Content is retrieved using the [Core](#tag-group/core) endpoints. The content references various types of reference data, for which there are dedicated endpoints under the [Reference data](#tag-group/reference-data) section.\n\n**For more information, see Suomi.fi service developer documentation**\n\n- [API and architecture reform](https://kehittajille.suomi.fi/services/servicecatalogue/api-and-architecture-reform)\n- [API version 12 changelog](https://kehittajille.suomi.fi/palvelut/palvelutietovaranto/rajapinta-ja-arkkitehtuuriuudistus/asiakastestiympariston-v12-rajapinnan-muutosloki) (in Finnish)\n- [Technical documentation for the implementer of the integration (API version 12)](https://kehittajille.suomi.fi/services/servicecatalogue/utilisation-of-fsc-data-and-integrations/technical-documentation-for-the-implementer-of-the-integration-api-version-12)\n- [Business rules for the interpretation of API data](https://kehittajille.suomi.fi/services/servicecatalogue/utilisation-of-fsc-data-and-integrations/business-rules-for-the-interpretation-of-api-data)\n- [Data model overview for users of FSC data](https://kehittajille.suomi.fi/services/servicecatalogue/utilisation-of-fsc-data-and-integrations/data-model-overview-for-users-of-fsc-data)\n\n## Authentication\n\nAPI key is required to use the API. On how to create and API key see the [API key user guide](https://kehittajille.suomi.fi/palvelut/palvelutietovaranto/rajapinta-ja-arkkitehtuuriuudistus/api-avaimen-kayttoohje-ptv-rajapintaversio-12)\n\n## Code Generation\n\nWhen generating code from the api specification make sure the code generator supports [OpenAPI Specification v3.1.1](https://spec.openapis.org/oas/v3.1.1.html). Some code generators only support older versions which typically means they do not know how to process `ref`, `anyOf` or `oneOf` correctly causing code generation to generate same type/class multiple times.\n\nThe [OpenAPI Generator](https://openapi-generator.tech/) ([GitHub](https://github.com/OpenAPITools/openapi-generator)) has beta support for OAS v3.1.\n",
     "version": "0.1.0"
   },
   "components": {
@@ -382,7 +382,26 @@
         "description": "Validation error type",
         "title": "ValidationErrorType"
       },
-      "RepetitionType": {
+      "RepetitionTypeRequest": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "description": "Repetition",
+        "discriminator": {
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/RepetitionEveryYearRequest"
+          },
+          {
+            "$ref": "#/components/schemas/RepetitionInSelectedYearsRequest"
+          }
+        ],
+        "title": "RepetitionTypeRequest"
+      },
+      "RepetitionTypeResponse": {
         "type": "object",
         "required": [
           "type"
@@ -391,21 +410,21 @@
         "discriminator": {
           "propertyName": "type",
           "mapping": {
-            "RepetitionEveryYear": "#/components/schemas/RepetitionEveryYear",
-            "RepetitionInSelectedYears": "#/components/schemas/RepetitionInSelectedYears"
+            "RepetitionEveryYear": "#/components/schemas/RepetitionEveryYearResponse",
+            "RepetitionInSelectedYears": "#/components/schemas/RepetitionInSelectedYearsResponse"
           }
         },
         "oneOf": [
           {
-            "$ref": "#/components/schemas/RepetitionEveryYear"
+            "$ref": "#/components/schemas/RepetitionEveryYearResponse"
           },
           {
-            "$ref": "#/components/schemas/RepetitionInSelectedYears"
+            "$ref": "#/components/schemas/RepetitionInSelectedYearsResponse"
           }
         ],
-        "title": "RepetitionType"
+        "title": "RepetitionTypeResponse"
       },
-      "RepetitionEveryYear": {
+      "RepetitionEveryYearResponse": {
         "type": "object",
         "required": [
           "type"
@@ -422,7 +441,48 @@
         "description": "Repetition every year",
         "title": "RepetitionEveryYear"
       },
-      "RepetitionInSelectedYears": {
+      "RepetitionInSelectedYearsResponse": {
+        "type": "object",
+        "required": [
+          "type",
+          "years"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "RepetitionInSelectedYears"
+            ]
+          },
+          "years": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Repetition in selected years",
+        "title": "RepetitionInSelectedYears"
+      },
+      "RepetitionEveryYearRequest": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "RepetitionEveryYear"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Repetition every year",
+        "title": "RepetitionEveryYear"
+      },
+      "RepetitionInSelectedYearsRequest": {
         "type": "object",
         "required": [
           "type",
@@ -634,13 +694,13 @@
           "hours": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/NormalServiceHoursType"
+              "$ref": "#/components/schemas/NormalServiceHoursTypeResponse"
             }
           },
           "holidayServiceHours": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/HolidayServiceHourType"
+                "$ref": "#/components/schemas/HolidayServiceHourTypeResponse"
               },
               {
                 "type": "null"
@@ -651,7 +711,7 @@
         "description": "Service hours",
         "title": "ServiceHoursResponse"
       },
-      "NormalServiceHoursType": {
+      "NormalServiceHoursTypeResponse": {
         "type": "object",
         "required": [
           "type"
@@ -661,11 +721,11 @@
           "propertyName": "type",
           "mapping": {
             "WeeklyUntilFurtherNoticeServiceHour": "#/components/schemas/WeeklyUntilFurtherNoticeServiceHour",
-            "WeeklyDateRangeServiceHour": "#/components/schemas/WeeklyDateRangeServiceHour",
-            "ContinuousAlwaysValidServiceHour": "#/components/schemas/ContinuousAlwaysValidServiceHour",
-            "ContinuousDateRangeServiceHour": "#/components/schemas/ContinuousDateRangeServiceHour",
-            "ContinuousWeekdaysUntilFurtherNoticeServiceHour": "#/components/schemas/ContinuousWeekdaysUntilFurtherNoticeServiceHour",
-            "ExceptionalDateRangeServiceHour": "#/components/schemas/ExceptionalDateRangeServiceHour"
+            "WeeklyDateRangeServiceHour": "#/components/schemas/WeeklyDateRangeServiceHourResponse",
+            "ContinuousAlwaysValidServiceHour": "#/components/schemas/ContinuousAlwaysValidServiceHourResponse",
+            "ContinuousDateRangeServiceHour": "#/components/schemas/ContinuousDateRangeServiceHourResponse",
+            "ContinuousWeekdaysUntilFurtherNoticeServiceHour": "#/components/schemas/ContinuousWeekdaysUntilFurtherNoticeServiceHourResponse",
+            "ExceptionalDateRangeServiceHour": "#/components/schemas/ExceptionalDateRangeServiceHourResponse"
           }
         },
         "oneOf": [
@@ -673,24 +733,208 @@
             "$ref": "#/components/schemas/WeeklyUntilFurtherNoticeServiceHour"
           },
           {
-            "$ref": "#/components/schemas/WeeklyDateRangeServiceHour"
+            "$ref": "#/components/schemas/WeeklyDateRangeServiceHourResponse"
           },
           {
-            "$ref": "#/components/schemas/ContinuousAlwaysValidServiceHour"
+            "$ref": "#/components/schemas/ContinuousAlwaysValidServiceHourResponse"
           },
           {
-            "$ref": "#/components/schemas/ContinuousDateRangeServiceHour"
+            "$ref": "#/components/schemas/ContinuousDateRangeServiceHourResponse"
           },
           {
-            "$ref": "#/components/schemas/ContinuousWeekdaysUntilFurtherNoticeServiceHour"
+            "$ref": "#/components/schemas/ContinuousWeekdaysUntilFurtherNoticeServiceHourResponse"
           },
           {
-            "$ref": "#/components/schemas/ExceptionalDateRangeServiceHour"
+            "$ref": "#/components/schemas/ExceptionalDateRangeServiceHourResponse"
           }
         ],
-        "title": "NormalServiceHoursType"
+        "title": "NormalServiceHoursTypeResponse"
       },
-      "WeeklyDateRangeServiceHour": {
+      "ServiceHoursRequest": {
+        "type": "object",
+        "required": [
+          "hours",
+          "holidayServiceHours"
+        ],
+        "properties": {
+          "hours": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NormalServiceHoursTypeRequest"
+            }
+          },
+          "holidayServiceHours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HolidayServiceHourTypeRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Service hours",
+        "title": "ServiceHoursRequest"
+      },
+      "NormalServiceHoursTypeRequest": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "description": "Service hours",
+        "discriminator": {
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ContinuousAlwaysValidServiceHourRequest"
+          },
+          {
+            "$ref": "#/components/schemas/WeeklyUntilFurtherNoticeServiceHourRequest"
+          },
+          {
+            "$ref": "#/components/schemas/WeeklyDateRangeServiceHourRequest"
+          },
+          {
+            "$ref": "#/components/schemas/ContinuousDateRangeServiceHourRequest"
+          },
+          {
+            "$ref": "#/components/schemas/ContinuousWeekdaysUntilFurtherNoticeServiceHourReq"
+          },
+          {
+            "$ref": "#/components/schemas/ExceptionalDateRangeServiceHourRequest"
+          }
+        ],
+        "title": "NormalServiceHoursTypeRequest"
+      },
+      "WeeklyDateRangeServiceHourRequest": {
+        "type": "object",
+        "required": [
+          "type",
+          "fromDate",
+          "toDate",
+          "heading",
+          "additionalInformation",
+          "weeklyHours"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "WeeklyDateRangeServiceHour"
+            ]
+          },
+          "fromDate": {
+            "type": "string",
+            "title": "iso-date",
+            "description": "Date in ISO 8601 format YYYY-MM-DD e.g. 2026-01-15",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-01-15"
+          },
+          "toDate": {
+            "type": "string",
+            "title": "iso-date",
+            "description": "Date in ISO 8601 format YYYY-MM-DD e.g. 2026-01-15",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-01-15"
+          },
+          "heading": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sv": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "se": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "smn": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sms": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "additionalInformation": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sv": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "se": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "smn": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sms": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "weeklyHours": {
+            "$ref": "#/components/schemas/PartialWeekRequest"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Weekly date range service hour",
+        "title": "WeeklyDateRangeServiceHour"
+      },
+      "WeeklyDateRangeServiceHourResponse": {
         "type": "object",
         "required": [
           "type",
@@ -768,14 +1012,14 @@
             "additionalProperties": false
           },
           "weeklyHours": {
-            "$ref": "#/components/schemas/PartialWeek"
+            "$ref": "#/components/schemas/PartialWeekResponse"
           }
         },
         "description": "Weekly date range service hour",
         "additionalProperties": false,
         "title": "WeeklyDateRangeServiceHour"
       },
-      "ContinuousAlwaysValidServiceHour": {
+      "ContinuousAlwaysValidServiceHourResponse": {
         "type": "object",
         "required": [
           "type",
@@ -845,7 +1089,263 @@
         "description": "Continuous always valid service hour",
         "title": "ContinuousAlwaysValidServiceHour"
       },
-      "ContinuousDateRangeServiceHour": {
+      "ContinuousAlwaysValidServiceHourRequest": {
+        "type": "object",
+        "required": [
+          "type",
+          "openingStatus",
+          "heading",
+          "additionalInformation"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "ContinuousAlwaysValidServiceHour"
+            ]
+          },
+          "openingStatus": {
+            "$ref": "#/components/schemas/OpeningStatusType"
+          },
+          "heading": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sv": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "se": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "smn": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sms": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "additionalInformation": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sv": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "se": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "smn": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sms": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "description": "Continuous always valid service hour",
+        "title": "ContinuousAlwaysValidServiceHour"
+      },
+      "ContinuousDateRangeServiceHourRequest": {
+        "type": "object",
+        "required": [
+          "type",
+          "openingStatus",
+          "heading",
+          "additionalInformation",
+          "fromDate",
+          "toDate",
+          "fromTime",
+          "toTime",
+          "fromDay",
+          "toDay"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "ContinuousDateRangeServiceHour"
+            ]
+          },
+          "openingStatus": {
+            "$ref": "#/components/schemas/OpeningStatusType"
+          },
+          "heading": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sv": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "se": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "smn": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sms": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "additionalInformation": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sv": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "se": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "smn": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sms": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "fromDate": {
+            "type": "string",
+            "title": "iso-date",
+            "description": "Date in ISO 8601 format YYYY-MM-DD e.g. 2026-01-15",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-01-15"
+          },
+          "toDate": {
+            "type": "string",
+            "title": "iso-date",
+            "description": "Date in ISO 8601 format YYYY-MM-DD e.g. 2026-01-15",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-01-15"
+          },
+          "fromTime": {
+            "type": "string",
+            "title": "iso-time",
+            "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
+            "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+            "example": "17:59"
+          },
+          "toTime": {
+            "type": "string",
+            "title": "iso-time",
+            "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
+            "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+            "example": "17:59"
+          },
+          "fromDay": {
+            "$ref": "#/components/schemas/WeekdayNamesType"
+          },
+          "toDay": {
+            "$ref": "#/components/schemas/WeekdayNamesType"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Continuous date range service hour",
+        "title": "ContinuousDateRangeServiceHour"
+      },
+      "ContinuousDateRangeServiceHourResponse": {
         "type": "object",
         "required": [
           "type",
@@ -950,7 +1450,132 @@
         "additionalProperties": false,
         "title": "ContinuousDateRangeServiceHour"
       },
-      "ExceptionalDateRangeServiceHour": {
+      "ExceptionalDateRangeServiceHourRequest": {
+        "type": "object",
+        "required": [
+          "type",
+          "heading",
+          "additionalInformation",
+          "fromDate",
+          "toDate",
+          "weeklyHours"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "ExceptionalDateRangeServiceHour"
+            ]
+          },
+          "heading": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sv": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "se": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "smn": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sms": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "additionalInformation": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sv": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "se": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "smn": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sms": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "fromDate": {
+            "type": "string",
+            "title": "iso-date",
+            "description": "Date in ISO 8601 format YYYY-MM-DD e.g. 2026-01-15",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-01-15"
+          },
+          "toDate": {
+            "type": "string",
+            "title": "iso-date",
+            "description": "Date in ISO 8601 format YYYY-MM-DD e.g. 2026-01-15",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "example": "2026-01-15"
+          },
+          "weeklyHours": {
+            "$ref": "#/components/schemas/PartialExceptionalWeekRequest"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Exceptional date range service hour",
+        "title": "ExceptionalDateRangeServiceHour"
+      },
+      "ExceptionalDateRangeServiceHourResponse": {
         "type": "object",
         "required": [
           "type",
@@ -1028,12 +1653,119 @@
             "format": "date"
           },
           "weeklyHours": {
-            "$ref": "#/components/schemas/PartialExceptionalWeek"
+            "$ref": "#/components/schemas/PartialExceptionalWeekResponse"
           }
         },
         "description": "Exceptional date range service hour",
         "additionalProperties": false,
         "title": "ExceptionalDateRangeServiceHour"
+      },
+      "WeeklyUntilFurtherNoticeServiceHourRequest": {
+        "type": "object",
+        "required": [
+          "type",
+          "heading",
+          "additionalInformation",
+          "weeklyHours"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "WeeklyUntilFurtherNoticeServiceHour"
+            ]
+          },
+          "heading": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sv": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "se": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "smn": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sms": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "additionalInformation": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sv": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "se": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "smn": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sms": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "weeklyHours": {
+            "$ref": "#/components/schemas/PartialWeekRequest"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Weekly until further notice service hour",
+        "title": "WeeklyUntilFurtherNoticeServiceHour"
       },
       "WeeklyUntilFurtherNoticeServiceHour": {
         "type": "object",
@@ -1099,14 +1831,145 @@
             "additionalProperties": false
           },
           "weeklyHours": {
-            "$ref": "#/components/schemas/PartialWeek"
+            "$ref": "#/components/schemas/PartialWeekResponse"
           }
         },
         "description": "Weekly until further notice service hour",
         "additionalProperties": false,
         "title": "WeeklyUntilFurtherNoticeServiceHour"
       },
-      "ContinuousWeekdaysUntilFurtherNoticeServiceHour": {
+      "ContinuousWeekdaysUntilFurtherNoticeServiceHourReq": {
+        "type": "object",
+        "required": [
+          "type",
+          "openingStatus",
+          "heading",
+          "additionalInformation",
+          "fromDay",
+          "toDay",
+          "fromTime",
+          "toTime"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "ContinuousWeekdaysUntilFurtherNoticeServiceHour"
+            ]
+          },
+          "openingStatus": {
+            "$ref": "#/components/schemas/OpeningStatusType"
+          },
+          "heading": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sv": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "se": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "smn": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sms": {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "additionalInformation": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sv": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "se": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "smn": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sms": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "fromDay": {
+            "$ref": "#/components/schemas/WeekdayNamesType"
+          },
+          "toDay": {
+            "$ref": "#/components/schemas/WeekdayNamesType"
+          },
+          "fromTime": {
+            "type": "string",
+            "title": "iso-time",
+            "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
+            "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+            "example": "17:59"
+          },
+          "toTime": {
+            "type": "string",
+            "title": "iso-time",
+            "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
+            "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+            "example": "17:59"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Continuous weekdays until further notice service hour",
+        "title": "ContinuousWeekdaysUntilFurtherNoticeServiceHour"
+      },
+      "ContinuousWeekdaysUntilFurtherNoticeServiceHourResponse": {
         "type": "object",
         "required": [
           "type",
@@ -1567,7 +2430,171 @@
         "type": "string",
         "title": "WeekdayNamesType"
       },
-      "ExceptionalWeekdayHourType": {
+      "ExceptionalWeekdayHourTypeRequest": {
+        "type": "object",
+        "required": [
+          "openingStatus"
+        ],
+        "description": "Exceptional weekday hour",
+        "discriminator": {
+          "propertyName": "openingStatus"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/OpenExceptionalWeekdayHourRequest"
+          },
+          {
+            "$ref": "#/components/schemas/ClosedExceptionalWeekdayHourRequest"
+          }
+        ],
+        "title": "ExceptionalWeekdayHourTypeRequest"
+      },
+      "OpenExceptionalWeekdayHourRequest": {
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "openingStatus",
+          "repetition",
+          "additionalInformation"
+        ],
+        "properties": {
+          "start": {
+            "type": "string",
+            "title": "iso-time",
+            "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
+            "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+            "example": "17:59"
+          },
+          "end": {
+            "type": "string",
+            "title": "iso-time",
+            "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
+            "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+            "example": "17:59"
+          },
+          "openingStatus": {
+            "enum": [
+              "Open",
+              "OpenOnReservation"
+            ],
+            "type": "string"
+          },
+          "repetition": {
+            "$ref": "#/components/schemas/WeeklyRepetitionType"
+          },
+          "additionalInformation": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sv": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "se": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "smn": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sms": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "description": "Open exceptional weekday hour",
+        "title": "OpenExceptionalWeekdayHourRequest"
+      },
+      "ClosedExceptionalWeekdayHourRequest": {
+        "type": "object",
+        "required": [
+          "openingStatus",
+          "repetition",
+          "additionalInformation"
+        ],
+        "properties": {
+          "openingStatus": {
+            "type": "string",
+            "enum": [
+              "Closed"
+            ]
+          },
+          "repetition": {
+            "$ref": "#/components/schemas/WeeklyRepetitionType"
+          },
+          "additionalInformation": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sv": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "se": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "smn": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sms": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "description": "Closed exceptional weekday hour. A closed hour has no start or end time.",
+        "title": "ClosedExceptionalWeekdayHourRequest"
+      },
+      "OpenExceptionalWeekdayHourResponse": {
         "type": "object",
         "required": [
           "start",
@@ -1588,7 +2615,11 @@
             "description": "Time in ISO 8601 format hh:mm e.g. 17:59"
           },
           "openingStatus": {
-            "$ref": "#/components/schemas/ExceptionalServiceHourOpeningStatusType"
+            "enum": [
+              "Open",
+              "OpenOnReservation"
+            ],
+            "type": "string"
           },
           "repetition": {
             "$ref": "#/components/schemas/WeeklyRepetitionType"
@@ -1618,10 +2649,152 @@
             "additionalProperties": false
           }
         },
-        "description": "Exceptional weekday hour",
-        "title": "ExceptionalWeekdayHourType"
+        "description": "Open exceptional weekday hour",
+        "title": "OpenExceptionalWeekdayHourResponse"
       },
-      "HolidayHourType": {
+      "ClosedExceptionalWeekdayHourResponse": {
+        "type": "object",
+        "required": [
+          "openingStatus",
+          "repetition",
+          "additionalInformation"
+        ],
+        "properties": {
+          "openingStatus": {
+            "type": "string",
+            "enum": [
+              "Closed"
+            ]
+          },
+          "repetition": {
+            "$ref": "#/components/schemas/WeeklyRepetitionType"
+          },
+          "additionalInformation": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string"
+              },
+              "sv": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              },
+              "se": {
+                "type": "string"
+              },
+              "smn": {
+                "type": "string"
+              },
+              "sms": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "description": "Closed exceptional weekday hour. A closed hour has no start or end time.",
+        "title": "ClosedExceptionalWeekdayHourResponse"
+      },
+      "ExceptionalWeekdayHourTypeResponse": {
+        "type": "object",
+        "required": [
+          "openingStatus"
+        ],
+        "description": "Exceptional weekday hour",
+        "discriminator": {
+          "propertyName": "openingStatus",
+          "mapping": {
+            "Open": "#/components/schemas/OpenExceptionalWeekdayHourResponse",
+            "OpenOnReservation": "#/components/schemas/OpenExceptionalWeekdayHourResponse",
+            "Closed": "#/components/schemas/ClosedExceptionalWeekdayHourResponse"
+          }
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/OpenExceptionalWeekdayHourResponse"
+          },
+          {
+            "$ref": "#/components/schemas/ClosedExceptionalWeekdayHourResponse"
+          }
+        ],
+        "title": "ExceptionalWeekdayHourTypeResponse"
+      },
+      "HolidayHourTypeRequest": {
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "openingStatus",
+          "additionalInformation"
+        ],
+        "properties": {
+          "start": {
+            "type": "string",
+            "title": "iso-time",
+            "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
+            "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+            "example": "17:59"
+          },
+          "end": {
+            "type": "string",
+            "title": "iso-time",
+            "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
+            "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+            "example": "17:59"
+          },
+          "openingStatus": {
+            "$ref": "#/components/schemas/ExceptionalServiceHourOpeningStatusType"
+          },
+          "additionalInformation": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sv": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "se": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "smn": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sms": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "description": "Holiday hour",
+        "title": "HolidayHourTypeRequest"
+      },
+      "HolidayHourTypeResponse": {
         "type": "object",
         "required": [
           "start",
@@ -1669,9 +2842,9 @@
           }
         },
         "description": "Holiday hour",
-        "title": "HolidayHourType"
+        "title": "HolidayHourTypeResponse"
       },
-      "Holiday": {
+      "HolidayRequest": {
         "type": "object",
         "required": [
           "holidayName",
@@ -1704,14 +2877,55 @@
           "hours": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/HolidayHourType"
+              "$ref": "#/components/schemas/HolidayHourTypeRequest"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Holiday. Use a third-party date library to resolve the calendar date for movable holidays, such as Easter Sunday.",
+        "title": "HolidayRequest"
+      },
+      "HolidayResponse": {
+        "type": "object",
+        "required": [
+          "holidayName",
+          "hours"
+        ],
+        "properties": {
+          "holidayName": {
+            "enum": [
+              "NewYearEve",
+              "NewYearDay",
+              "Epiphany",
+              "MaundyThursday",
+              "GoodFriday",
+              "EasterSunday",
+              "EasterMonday",
+              "MayDayEve",
+              "MayDay",
+              "AscensionDay",
+              "WhitSunday",
+              "MidsummerEve",
+              "MidsummerDay",
+              "AllSaintsDay",
+              "IndependenceDay",
+              "ChristmasEve",
+              "ChristmasDay",
+              "SecondDayOfChristmas"
+            ],
+            "type": "string"
+          },
+          "hours": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HolidayHourTypeResponse"
             }
           }
         },
         "description": "Holiday. Use a third-party date library to resolve the calendar date for movable holidays, such as Easter Sunday.",
-        "title": "Holiday"
+        "title": "HolidayResponse"
       },
-      "HolidayServiceHourType": {
+      "HolidayServiceHourTypeRequest": {
         "type": "object",
         "required": [
           "repetition",
@@ -1719,20 +2933,75 @@
         ],
         "properties": {
           "repetition": {
-            "$ref": "#/components/schemas/RepetitionType"
+            "$ref": "#/components/schemas/RepetitionTypeRequest"
           },
           "holidays": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Holiday"
+              "$ref": "#/components/schemas/HolidayRequest"
             }
           }
         },
         "additionalProperties": false,
         "description": "Holiday service hour",
-        "title": "HolidayServiceHourType"
+        "title": "HolidayServiceHourTypeRequest"
       },
-      "WeekType": {
+      "HolidayServiceHourTypeResponse": {
+        "type": "object",
+        "required": [
+          "repetition",
+          "holidays"
+        ],
+        "properties": {
+          "repetition": {
+            "$ref": "#/components/schemas/RepetitionTypeResponse"
+          },
+          "holidays": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HolidayResponse"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Holiday service hour",
+        "title": "HolidayServiceHourTypeResponse"
+      },
+      "ExceptionalWeekdayTypeRequest": {
+        "type": "object",
+        "required": [
+          "hours"
+        ],
+        "properties": {
+          "hours": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExceptionalWeekdayHourTypeRequest"
+            },
+            "minItems": 1,
+            "maxItems": 4
+          }
+        },
+        "description": "Exceptional weekday",
+        "title": "ExceptionalWeekdayTypeRequest"
+      },
+      "ExceptionalWeekdayTypeResponse": {
+        "type": "object",
+        "required": [
+          "hours"
+        ],
+        "properties": {
+          "hours": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExceptionalWeekdayHourTypeResponse"
+            }
+          }
+        },
+        "description": "Exceptional weekday",
+        "title": "ExceptionalWeekdayTypeResponse"
+      },
+      "WeekTypeRequest": {
         "type": "object",
         "required": [
           "monday",
@@ -1745,164 +3014,273 @@
         ],
         "properties": {
           "monday": {
-            "$ref": "#/components/schemas/WeekdayType"
+            "$ref": "#/components/schemas/WeekdayTypeRequest"
           },
           "tuesday": {
-            "$ref": "#/components/schemas/WeekdayType"
+            "$ref": "#/components/schemas/WeekdayTypeRequest"
           },
           "wednesday": {
-            "$ref": "#/components/schemas/WeekdayType"
+            "$ref": "#/components/schemas/WeekdayTypeRequest"
           },
           "thursday": {
-            "$ref": "#/components/schemas/WeekdayType"
+            "$ref": "#/components/schemas/WeekdayTypeRequest"
           },
           "friday": {
-            "$ref": "#/components/schemas/WeekdayType"
+            "$ref": "#/components/schemas/WeekdayTypeRequest"
           },
           "saturday": {
-            "$ref": "#/components/schemas/WeekdayType"
+            "$ref": "#/components/schemas/WeekdayTypeRequest"
           },
           "sunday": {
-            "$ref": "#/components/schemas/WeekdayType"
+            "$ref": "#/components/schemas/WeekdayTypeRequest"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Week",
+        "title": "WeekTypeRequest"
+      },
+      "WeekTypeResponse": {
+        "type": "object",
+        "required": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday"
+        ],
+        "properties": {
+          "monday": {
+            "$ref": "#/components/schemas/WeekdayTypeResponse"
+          },
+          "tuesday": {
+            "$ref": "#/components/schemas/WeekdayTypeResponse"
+          },
+          "wednesday": {
+            "$ref": "#/components/schemas/WeekdayTypeResponse"
+          },
+          "thursday": {
+            "$ref": "#/components/schemas/WeekdayTypeResponse"
+          },
+          "friday": {
+            "$ref": "#/components/schemas/WeekdayTypeResponse"
+          },
+          "saturday": {
+            "$ref": "#/components/schemas/WeekdayTypeResponse"
+          },
+          "sunday": {
+            "$ref": "#/components/schemas/WeekdayTypeResponse"
           }
         },
         "description": "Week",
-        "title": "WeekType"
+        "title": "WeekTypeResponse"
       },
-      "PartialWeek": {
+      "PartialWeekRequest": {
         "type": "object",
         "properties": {
           "monday": {
-            "$ref": "#/components/schemas/WeekdayType"
+            "$ref": "#/components/schemas/WeekdayTypeRequest"
           },
           "tuesday": {
-            "$ref": "#/components/schemas/WeekdayType"
+            "$ref": "#/components/schemas/WeekdayTypeRequest"
           },
           "wednesday": {
-            "$ref": "#/components/schemas/WeekdayType"
+            "$ref": "#/components/schemas/WeekdayTypeRequest"
           },
           "thursday": {
-            "$ref": "#/components/schemas/WeekdayType"
+            "$ref": "#/components/schemas/WeekdayTypeRequest"
           },
           "friday": {
-            "$ref": "#/components/schemas/WeekdayType"
+            "$ref": "#/components/schemas/WeekdayTypeRequest"
           },
           "saturday": {
-            "$ref": "#/components/schemas/WeekdayType"
+            "$ref": "#/components/schemas/WeekdayTypeRequest"
           },
           "sunday": {
-            "$ref": "#/components/schemas/WeekdayType"
+            "$ref": "#/components/schemas/WeekdayTypeRequest"
           }
         },
         "description": "Partial week",
-        "title": "PartialWeek"
+        "additionalProperties": false,
+        "title": "PartialWeekRequest"
       },
-      "PartialExceptionalWeek": {
+      "PartialWeekResponse": {
         "type": "object",
         "properties": {
           "monday": {
-            "type": "object",
-            "required": [
-              "hours"
-            ],
-            "properties": {
-              "hours": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/ExceptionalWeekdayHourType"
-                }
-              }
-            }
+            "$ref": "#/components/schemas/WeekdayTypeResponse"
           },
           "tuesday": {
-            "type": "object",
-            "required": [
-              "hours"
-            ],
-            "properties": {
-              "hours": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/ExceptionalWeekdayHourType"
-                }
-              }
-            }
+            "$ref": "#/components/schemas/WeekdayTypeResponse"
           },
           "wednesday": {
-            "type": "object",
-            "required": [
-              "hours"
-            ],
-            "properties": {
-              "hours": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/ExceptionalWeekdayHourType"
-                }
-              }
-            }
+            "$ref": "#/components/schemas/WeekdayTypeResponse"
           },
           "thursday": {
-            "type": "object",
-            "required": [
-              "hours"
-            ],
-            "properties": {
-              "hours": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/ExceptionalWeekdayHourType"
-                }
-              }
-            }
+            "$ref": "#/components/schemas/WeekdayTypeResponse"
           },
           "friday": {
-            "type": "object",
-            "required": [
-              "hours"
-            ],
-            "properties": {
-              "hours": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/ExceptionalWeekdayHourType"
-                }
-              }
-            }
+            "$ref": "#/components/schemas/WeekdayTypeResponse"
           },
           "saturday": {
-            "type": "object",
-            "required": [
-              "hours"
-            ],
-            "properties": {
-              "hours": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/ExceptionalWeekdayHourType"
-                }
-              }
-            }
+            "$ref": "#/components/schemas/WeekdayTypeResponse"
           },
           "sunday": {
-            "type": "object",
-            "required": [
-              "hours"
-            ],
-            "properties": {
-              "hours": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/ExceptionalWeekdayHourType"
-                }
-              }
-            }
+            "$ref": "#/components/schemas/WeekdayTypeResponse"
+          }
+        },
+        "description": "Partial week",
+        "title": "PartialWeekResponse"
+      },
+      "PartialExceptionalWeekRequest": {
+        "type": "object",
+        "properties": {
+          "monday": {
+            "$ref": "#/components/schemas/ExceptionalWeekdayTypeRequest"
+          },
+          "tuesday": {
+            "$ref": "#/components/schemas/ExceptionalWeekdayTypeRequest"
+          },
+          "wednesday": {
+            "$ref": "#/components/schemas/ExceptionalWeekdayTypeRequest"
+          },
+          "thursday": {
+            "$ref": "#/components/schemas/ExceptionalWeekdayTypeRequest"
+          },
+          "friday": {
+            "$ref": "#/components/schemas/ExceptionalWeekdayTypeRequest"
+          },
+          "saturday": {
+            "$ref": "#/components/schemas/ExceptionalWeekdayTypeRequest"
+          },
+          "sunday": {
+            "$ref": "#/components/schemas/ExceptionalWeekdayTypeRequest"
+          }
+        },
+        "description": "Partial exceptional week. At least one weekday is required, with 1-4 hours per day.",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "title": "PartialExceptionalWeekRequest"
+      },
+      "PartialExceptionalWeekResponse": {
+        "type": "object",
+        "properties": {
+          "monday": {
+            "$ref": "#/components/schemas/ExceptionalWeekdayTypeResponse"
+          },
+          "tuesday": {
+            "$ref": "#/components/schemas/ExceptionalWeekdayTypeResponse"
+          },
+          "wednesday": {
+            "$ref": "#/components/schemas/ExceptionalWeekdayTypeResponse"
+          },
+          "thursday": {
+            "$ref": "#/components/schemas/ExceptionalWeekdayTypeResponse"
+          },
+          "friday": {
+            "$ref": "#/components/schemas/ExceptionalWeekdayTypeResponse"
+          },
+          "saturday": {
+            "$ref": "#/components/schemas/ExceptionalWeekdayTypeResponse"
+          },
+          "sunday": {
+            "$ref": "#/components/schemas/ExceptionalWeekdayTypeResponse"
           }
         },
         "description": "Partial exceptional week",
-        "title": "PartialExceptionalWeek"
+        "title": "PartialExceptionalWeekResponse"
       },
-      "WeekdayType": {
+      "WeekdayTypeRequest": {
+        "type": "object",
+        "required": [
+          "hours"
+        ],
+        "properties": {
+          "hours": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "start",
+                "end",
+                "openingStatus",
+                "repetition",
+                "additionalInformation"
+              ],
+              "properties": {
+                "start": {
+                  "type": "string",
+                  "title": "iso-time",
+                  "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
+                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                  "example": "17:59"
+                },
+                "end": {
+                  "type": "string",
+                  "title": "iso-time",
+                  "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
+                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                  "example": "17:59"
+                },
+                "openingStatus": {
+                  "$ref": "#/components/schemas/OpeningStatusType"
+                },
+                "repetition": {
+                  "$ref": "#/components/schemas/WeeklyRepetitionType"
+                },
+                "additionalInformation": {
+                  "type": "object",
+                  "properties": {
+                    "fi": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "minLength": 1,
+                      "pattern": "^(\\S+.*\\S+|\\S)$"
+                    },
+                    "sv": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "minLength": 1,
+                      "pattern": "^(\\S+.*\\S+|\\S)$"
+                    },
+                    "en": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "minLength": 1,
+                      "pattern": "^(\\S+.*\\S+|\\S)$"
+                    },
+                    "se": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "minLength": 1,
+                      "pattern": "^(\\S+.*\\S+|\\S)$"
+                    },
+                    "smn": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "minLength": 1,
+                      "pattern": "^(\\S+.*\\S+|\\S)$"
+                    },
+                    "sms": {
+                      "type": "string",
+                      "maxLength": 300,
+                      "minLength": 1,
+                      "pattern": "^(\\S+.*\\S+|\\S)$"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Weekday",
+        "title": "WeekdayTypeRequest"
+      },
+      "WeekdayTypeResponse": {
         "type": "object",
         "required": [
           "hours"
@@ -1965,7 +3343,7 @@
           }
         },
         "description": "Weekday",
-        "title": "WeekdayType"
+        "title": "WeekdayTypeResponse"
       },
       "CoordinateResponse": {
         "type": "object",
@@ -2383,6 +3761,7 @@
           "streetName",
           "addressDetail",
           "postalCode",
+          "municipalityCode",
           "coordinates",
           "additionalInformation"
         ],
@@ -2419,6 +3798,10 @@
           },
           "postalCode": {
             "type": "string"
+          },
+          "municipalityCode": {
+            "type": "string",
+            "description": "Municipality code"
           },
           "coordinates": {
             "type": "array",
@@ -2461,6 +3844,7 @@
           "streetName",
           "addressDetail",
           "postalCode",
+          "municipalityCode",
           "coordinates",
           "additionalInformation",
           "accessibilityRegisterServicePointId"
@@ -2498,6 +3882,10 @@
           },
           "postalCode": {
             "type": "string"
+          },
+          "municipalityCode": {
+            "type": "string",
+            "description": "Municipality code"
           },
           "coordinates": {
             "type": "array",
@@ -3344,6 +4732,7 @@
           "streetName",
           "addressDetail",
           "postalCode",
+          "municipalityCode",
           "coordinates",
           "additionalInformation"
         ],
@@ -3399,6 +4788,11 @@
           "postalCode": {
             "type": "string",
             "pattern": "^\\d{5}$"
+          },
+          "municipalityCode": {
+            "type": "string",
+            "pattern": "^\\d{3}$",
+            "description": "Municipality code, e.g. 091. The postal code must belong to this municipality."
           },
           "coordinates": {
             "anyOf": [
@@ -3705,6 +5099,7 @@
           "streetName",
           "addressDetail",
           "postalCode",
+          "municipalityCode",
           "coordinates",
           "additionalInformation",
           "recipient",
@@ -3743,6 +5138,10 @@
           },
           "postalCode": {
             "type": "string"
+          },
+          "municipalityCode": {
+            "type": "string",
+            "description": "Municipality code"
           },
           "coordinates": {
             "type": "array",
@@ -4615,7 +6014,8 @@
           "description": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -4768,6 +6168,7 @@
           "languageVersions",
           "electronicSignature",
           "electronicIdentification",
+          "serviceHours",
           "supportContactMethodPriority"
         ],
         "properties": {
@@ -4792,6 +6193,9 @@
           "electronicIdentification": {
             "$ref": "#/components/schemas/ElectronicIdentification"
           },
+          "serviceHours": {
+            "$ref": "#/components/schemas/ServiceHoursRequest"
+          },
           "supportContactMethodPriority": {
             "$ref": "#/components/schemas/SupportContactMethodPriorityRequest"
           }
@@ -4810,6 +6214,7 @@
           "languageVersions",
           "electronicSignature",
           "electronicIdentification",
+          "serviceHours",
           "supportContactMethodPriority",
           "externalId"
         ],
@@ -4835,6 +6240,9 @@
           "electronicIdentification": {
             "$ref": "#/components/schemas/ElectronicIdentification"
           },
+          "serviceHours": {
+            "$ref": "#/components/schemas/ServiceHoursRequest"
+          },
           "supportContactMethodPriority": {
             "$ref": "#/components/schemas/SupportContactMethodPriorityRequest"
           },
@@ -4856,6 +6264,7 @@
           "languageVersions",
           "electronicSignature",
           "electronicIdentification",
+          "serviceHours",
           "supportContactMethodPriority"
         ],
         "properties": {
@@ -4879,6 +6288,9 @@
           },
           "electronicIdentification": {
             "$ref": "#/components/schemas/ElectronicIdentification"
+          },
+          "serviceHours": {
+            "$ref": "#/components/schemas/ServiceHoursRequest"
           },
           "supportContactMethodPriority": {
             "$ref": "#/components/schemas/SupportContactMethodPriorityRequest"
@@ -4916,7 +6328,8 @@
           "description": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -5255,7 +6668,8 @@
           "description": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -5583,7 +6997,8 @@
           "description": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -5750,6 +7165,7 @@
           "languageVersions",
           "contactAddresses",
           "location",
+          "serviceHours",
           "contactMethodPriority",
           "externalId"
         ],
@@ -5775,6 +7191,9 @@
           "location": {
             "$ref": "#/components/schemas/ServiceLocationChannelLocationRequest"
           },
+          "serviceHours": {
+            "$ref": "#/components/schemas/ServiceHoursRequest"
+          },
           "contactMethodPriority": {
             "$ref": "#/components/schemas/ContactMethodPriorityRequest"
           },
@@ -5796,6 +7215,7 @@
           "languageVersions",
           "contactAddresses",
           "location",
+          "serviceHours",
           "contactMethodPriority"
         ],
         "properties": {
@@ -5819,6 +7239,9 @@
           },
           "location": {
             "$ref": "#/components/schemas/ServiceLocationChannelLocationRequest"
+          },
+          "serviceHours": {
+            "$ref": "#/components/schemas/ServiceHoursRequest"
           },
           "contactMethodPriority": {
             "$ref": "#/components/schemas/ContactMethodPriorityRequest"
@@ -5838,6 +7261,7 @@
           "languageVersions",
           "contactAddresses",
           "location",
+          "serviceHours",
           "contactMethodPriority"
         ],
         "properties": {
@@ -5861,6 +7285,9 @@
           },
           "location": {
             "$ref": "#/components/schemas/ServiceLocationChannelLocationRequest"
+          },
+          "serviceHours": {
+            "$ref": "#/components/schemas/ServiceHoursRequest"
           },
           "contactMethodPriority": {
             "$ref": "#/components/schemas/ContactMethodPriorityRequest"
@@ -5998,7 +7425,8 @@
           "description": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -6102,6 +7530,7 @@
           "serviceLanguages",
           "area",
           "languageVersions",
+          "serviceHours",
           "externalId"
         ],
         "properties": {
@@ -6120,6 +7549,9 @@
           "languageVersions": {
             "$ref": "#/components/schemas/TelephoneChannelLanguageVersionsRequest"
           },
+          "serviceHours": {
+            "$ref": "#/components/schemas/ServiceHoursRequest"
+          },
           "externalId": {
             "$ref": "#/components/schemas/ExternalIdType"
           }
@@ -6135,7 +7567,8 @@
           "allowedConnectionType",
           "serviceLanguages",
           "area",
-          "languageVersions"
+          "languageVersions",
+          "serviceHours"
         ],
         "properties": {
           "organizationContentId": {
@@ -6152,6 +7585,9 @@
           },
           "languageVersions": {
             "$ref": "#/components/schemas/TelephoneChannelLanguageVersionsRequest"
+          },
+          "serviceHours": {
+            "$ref": "#/components/schemas/ServiceHoursRequest"
           }
         },
         "description": "Post Telephone channel request",
@@ -6165,7 +7601,8 @@
           "allowedConnectionType",
           "serviceLanguages",
           "area",
-          "languageVersions"
+          "languageVersions",
+          "serviceHours"
         ],
         "properties": {
           "organizationContentId": {
@@ -6182,6 +7619,9 @@
           },
           "languageVersions": {
             "$ref": "#/components/schemas/TelephoneChannelLanguageVersionsRequest"
+          },
+          "serviceHours": {
+            "$ref": "#/components/schemas/ServiceHoursRequest"
           }
         },
         "description": "Put Telephone channel request",
@@ -6778,6 +8218,7 @@
           "streetName",
           "addressDetail",
           "postalCode",
+          "municipalityCode",
           "coordinates",
           "additionalInformation",
           "recipient",
@@ -6835,6 +8276,11 @@
           "postalCode": {
             "type": "string",
             "pattern": "^\\d{5}$"
+          },
+          "municipalityCode": {
+            "type": "string",
+            "pattern": "^\\d{3}$",
+            "description": "Municipality code, e.g. 091. The postal code must belong to this municipality."
           },
           "coordinates": {
             "anyOf": [
@@ -8437,7 +9883,8 @@
           "description": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -8447,7 +9894,8 @@
           "userInstructions": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -8457,7 +9905,8 @@
           "conditions": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -8482,7 +9931,8 @@
           "chargeTypeAdditionalInformation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -10840,7 +12290,8 @@
           "description": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -10850,7 +12301,8 @@
           "userInstructions": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -10860,7 +12312,8 @@
           "conditions": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -10885,7 +12338,8 @@
           "chargeTypeAdditionalInformation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -10895,7 +12349,8 @@
           "processingTimeAdditionalInformation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -10905,7 +12360,8 @@
           "deadlineAdditionalInformation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -10915,7 +12371,8 @@
           "validityTimeAdditionalInformation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -10971,7 +12428,8 @@
           "description": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -10981,7 +12439,8 @@
           "userInstructions": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -10991,7 +12450,8 @@
           "conditions": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -11016,7 +12476,8 @@
           "chargeTypeAdditionalInformation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -11026,7 +12487,8 @@
           "processingTimeAdditionalInformation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -11036,7 +12498,8 @@
           "deadlineAdditionalInformation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -11046,7 +12509,8 @@
           "validityTimeAdditionalInformation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -11553,7 +13017,8 @@
           "chargeTypeAdditionalInformation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -11563,7 +13028,8 @@
           "description": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -11629,6 +13095,7 @@
         "required": [
           "serviceContentId",
           "serviceChannelContentId",
+          "orderNumber",
           "contactAddresses",
           "chargeType",
           "serviceHours",
@@ -11652,6 +13119,16 @@
           },
           "serviceChannelContentId": {
             "$ref": "#/components/schemas/ContentIdType"
+          },
+          "orderNumber": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "contactAddresses": {
             "$ref": "#/components/schemas/ConnectionContactAddresses"
@@ -11728,6 +13205,36 @@
               "$ref": "#/components/schemas/ContentIdType"
             },
             "maxItems": 20,
+            "uniqueItems": true
+          },
+          "serviceOrganizationContentIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContentIdType"
+            },
+            "maxItems": 20,
+            "uniqueItems": true
+          },
+          "serviceChannelOrganizationContentIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContentIdType"
+            },
+            "maxItems": 20,
+            "uniqueItems": true
+          },
+          "serviceTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceType"
+            },
+            "uniqueItems": true
+          },
+          "serviceChannelTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChannelType"
+            },
             "uniqueItems": true
           }
         },
@@ -11845,7 +13352,8 @@
           "chargeTypeAdditionalInformation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -11855,7 +13363,8 @@
           "description": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -11916,6 +13425,22 @@
         "description": "Connection language versions request",
         "title": "ConnectionLanguageVersionsRequestSchema"
       },
+      "ConnectionOrderNumberRequest": {
+        "anyOf": [
+          {
+            "enum": [
+              null
+            ]
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        ],
+        "description": "Connection order number",
+        "title": "ConnectionOrderNumberRequest"
+      },
       "PostConnectionRequest": {
         "type": "object",
         "required": [
@@ -11925,7 +13450,8 @@
           "chargeType",
           "serviceHours",
           "languageVersions",
-          "contactMethodPriority"
+          "contactMethodPriority",
+          "orderNumber"
         ],
         "properties": {
           "serviceContentId": {
@@ -11941,13 +13467,16 @@
             "$ref": "#/components/schemas/ConnectionChargeType"
           },
           "serviceHours": {
-            "type": "null"
+            "$ref": "#/components/schemas/ServiceHoursRequest"
           },
           "languageVersions": {
             "$ref": "#/components/schemas/ConnectionLanguageVersionsRequestSchema"
           },
           "contactMethodPriority": {
             "$ref": "#/components/schemas/ContactMethodPriorityRequest"
+          },
+          "orderNumber": {
+            "$ref": "#/components/schemas/ConnectionOrderNumberRequest"
           }
         },
         "additionalProperties": false,
@@ -11961,7 +13490,8 @@
           "chargeType",
           "serviceHours",
           "languageVersions",
-          "contactMethodPriority"
+          "contactMethodPriority",
+          "orderNumber"
         ],
         "properties": {
           "contactAddresses": {
@@ -11971,18 +13501,74 @@
             "$ref": "#/components/schemas/ConnectionChargeType"
           },
           "serviceHours": {
-            "type": "null"
+            "$ref": "#/components/schemas/ServiceHoursRequest"
           },
           "languageVersions": {
             "$ref": "#/components/schemas/ConnectionLanguageVersionsRequestSchema"
           },
           "contactMethodPriority": {
             "$ref": "#/components/schemas/ContactMethodPriorityRequest"
+          },
+          "orderNumber": {
+            "$ref": "#/components/schemas/ConnectionOrderNumberRequest"
           }
         },
         "additionalProperties": false,
         "description": "Put connection request",
         "title": "PutConnectionRequest"
+      },
+      "ArchivedConnectionResponse": {
+        "type": "object",
+        "required": [
+          "serviceContentId",
+          "serviceChannelContentId"
+        ],
+        "properties": {
+          "serviceContentId": {
+            "$ref": "#/components/schemas/ContentIdType"
+          },
+          "serviceChannelContentId": {
+            "$ref": "#/components/schemas/ContentIdType"
+          }
+        },
+        "description": "Archived connection response",
+        "title": "ArchivedConnectionResponse"
+      },
+      "ArchivedConnectionsResponse": {
+        "type": "object",
+        "required": [
+          "page",
+          "pageSize",
+          "totalItems",
+          "totalPages",
+          "items"
+        ],
+        "properties": {
+          "page": {
+            "type": "integer",
+            "description": "Pagination current page"
+          },
+          "pageSize": {
+            "type": "integer",
+            "description": "Pagination current page size"
+          },
+          "totalItems": {
+            "type": "integer",
+            "description": "Total items found"
+          },
+          "totalPages": {
+            "type": "integer",
+            "description": "Total number of pages"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArchivedConnectionResponse"
+            }
+          }
+        },
+        "description": "Archived connections response",
+        "title": "ArchivedConnectionsResponse"
       },
       "BaseOrganizationResponse": {
         "type": "object",
@@ -12268,7 +13854,8 @@
           "description": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -16581,7 +18168,8 @@
           "backgroundDescription": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -16591,7 +18179,8 @@
           "chargeTypeAdditionalInformation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -16601,7 +18190,8 @@
           "conditions": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -16611,7 +18201,8 @@
           "description": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -16636,7 +18227,8 @@
           "userInstructions": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -16666,7 +18258,8 @@
           "backgroundDescription": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -16676,7 +18269,8 @@
           "chargeTypeAdditionalInformation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -16686,7 +18280,8 @@
           "conditions": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -16696,7 +18291,8 @@
           "description": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -16721,7 +18317,8 @@
           "userInstructions": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -16731,7 +18328,8 @@
           "processingTimeAdditionalInformation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -16741,7 +18339,8 @@
           "deadlineAdditionalInformation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -16751,7 +18350,8 @@
           "validityTimeAdditionalInformation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -16852,6 +18452,7 @@
           "ontologyTerms",
           "organizationContentId",
           "serviceClasses",
+          "suggestedServiceChannels",
           "targetGroups",
           "publishedAt"
         ],
@@ -16916,6 +18517,12 @@
               "pattern": "^(?!\\.)[a-zA-Z0-9\\.]+(?<!\\.)$"
             }
           },
+          "suggestedServiceChannels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SuggestedServiceChannelResponse"
+            }
+          },
           "targetGroups": {
             "type": "array",
             "items": {
@@ -16949,6 +18556,7 @@
           "ontologyTerms",
           "organizationContentId",
           "serviceClasses",
+          "suggestedServiceChannels",
           "targetGroups",
           "publishedAt",
           "serviceType",
@@ -17013,6 +18621,12 @@
             "items": {
               "type": "string",
               "pattern": "^(?!\\.)[a-zA-Z0-9\\.]+(?<!\\.)$"
+            }
+          },
+          "suggestedServiceChannels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SuggestedServiceChannelResponse"
             }
           },
           "targetGroups": {
@@ -17057,6 +18671,7 @@
           "ontologyTerms",
           "organizationContentId",
           "serviceClasses",
+          "suggestedServiceChannels",
           "targetGroups",
           "publishedAt",
           "serviceType",
@@ -17121,6 +18736,12 @@
             "items": {
               "type": "string",
               "pattern": "^(?!\\.)[a-zA-Z0-9\\.]+(?<!\\.)$"
+            }
+          },
+          "suggestedServiceChannels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SuggestedServiceChannelResponse"
             }
           },
           "targetGroups": {
@@ -17165,6 +18786,7 @@
           "ontologyTerms",
           "organizationContentId",
           "serviceClasses",
+          "suggestedServiceChannels",
           "targetGroups",
           "publishedAt",
           "serviceType",
@@ -17229,6 +18851,12 @@
             "items": {
               "type": "string",
               "pattern": "^(?!\\.)[a-zA-Z0-9\\.]+(?<!\\.)$"
+            }
+          },
+          "suggestedServiceChannels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SuggestedServiceChannelResponse"
             }
           },
           "targetGroups": {
@@ -17446,6 +19074,24 @@
         "type": "string",
         "title": "GeneralDescriptionType"
       },
+      "SuggestedServiceChannelResponse": {
+        "type": "object",
+        "required": [
+          "serviceChannelContentId",
+          "channelType"
+        ],
+        "properties": {
+          "serviceChannelContentId": {
+            "$ref": "#/components/schemas/ContentIdType"
+          },
+          "channelType": {
+            "$ref": "#/components/schemas/ChannelType"
+          }
+        },
+        "description": "Service channel suggested by a general description",
+        "additionalProperties": false,
+        "title": "SuggestedServiceChannelResponse"
+      },
       "ServiceCollectionRequest": {
         "type": "object",
         "required": [
@@ -17558,49 +19204,6 @@
         "description": "Service collection item",
         "title": "ServiceCollectionItem"
       },
-      "ServiceCollectionListingResponse": {
-        "type": "object",
-        "required": [
-          "contentId",
-          "organizationContentId",
-          "languageVersions",
-          "publishedAt"
-        ],
-        "properties": {
-          "migratedAt": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/DateTime"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "contentId": {
-            "$ref": "#/components/schemas/ContentIdType"
-          },
-          "organizationContentId": {
-            "$ref": "#/components/schemas/ContentIdType"
-          },
-          "languageVersions": {
-            "$ref": "#/components/schemas/ServiceCollectionLanguageVersionsResponse"
-          },
-          "publishedAt": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/DateTime"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "description": "Service collection listing response",
-        "additionalProperties": false,
-        "title": "ServiceCollectionListingResponse"
-      },
       "ServiceCollectionResponse": {
         "type": "object",
         "required": [
@@ -17700,7 +19303,8 @@
           "description": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
               },
               {
                 "type": "null"
@@ -17778,7 +19382,7 @@
           "items": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ServiceCollectionListingResponse"
+              "$ref": "#/components/schemas/ServiceCollectionResponse"
             }
           }
         },
@@ -19179,6 +20783,16 @@
               }
             }
           },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Problem details response type",
             "content": {
@@ -19243,6 +20857,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -20195,6 +21819,56 @@
             "in": "query",
             "name": "serviceChannelContentIds",
             "required": false
+          },
+          {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ContentIdType"
+              },
+              "maxItems": 20,
+              "uniqueItems": true
+            },
+            "in": "query",
+            "name": "serviceOrganizationContentIds",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ContentIdType"
+              },
+              "maxItems": 20,
+              "uniqueItems": true
+            },
+            "in": "query",
+            "name": "serviceChannelOrganizationContentIds",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ServiceType"
+              },
+              "uniqueItems": true
+            },
+            "in": "query",
+            "name": "serviceTypes",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ChannelType"
+              },
+              "uniqueItems": true
+            },
+            "in": "query",
+            "name": "serviceChannelTypes",
+            "required": false
           }
         ],
         "security": [
@@ -20298,43 +21972,11 @@
         ],
         "responses": {
           "200": {
-            "description": "Archived entities response",
+            "description": "Archived connections response",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "required": [
-                    "page",
-                    "pageSize",
-                    "totalItems",
-                    "totalPages",
-                    "items"
-                  ],
-                  "properties": {
-                    "page": {
-                      "type": "integer",
-                      "description": "Pagination current page"
-                    },
-                    "pageSize": {
-                      "type": "integer",
-                      "description": "Pagination current page size"
-                    },
-                    "totalItems": {
-                      "type": "integer",
-                      "description": "Total items found"
-                    },
-                    "totalPages": {
-                      "type": "integer",
-                      "description": "Total number of pages"
-                    },
-                    "items": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/ArchivedEntityResponse"
-                      }
-                    }
-                  },
-                  "description": "Archived entities response"
+                  "$ref": "#/components/schemas/ArchivedConnectionsResponse"
                 }
               }
             }
@@ -20344,44 +21986,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "required": [
-                    "title",
-                    "detail",
-                    "status",
-                    "type",
-                    "requestId",
-                    "instance",
-                    "errors"
-                  ],
-                  "properties": {
-                    "title": {
-                      "type": "string",
-                      "description": "Problem details response title"
-                    },
-                    "detail": {
-                      "$ref": "#/components/schemas/ProblemDetailsDetail"
-                    },
-                    "status": {
-                      "$ref": "#/components/schemas/ProblemDetailsStatusCode"
-                    },
-                    "type": {
-                      "$ref": "#/components/schemas/ProblemDetailsErrorType"
-                    },
-                    "requestId": {
-                      "$ref": "#/components/schemas/ProblemDetailsRequestId"
-                    },
-                    "instance": {
-                      "$ref": "#/components/schemas/ProblemDetailsInstance"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/ValidationErrorType"
-                      }
-                    }
-                  },
-                  "description": "Problem details response with errors"
+                  "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
                 }
               }
             }
@@ -20391,37 +21996,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "required": [
-                    "title",
-                    "detail",
-                    "status",
-                    "type",
-                    "requestId",
-                    "instance"
-                  ],
-                  "properties": {
-                    "title": {
-                      "type": "string",
-                      "description": "Problem details response title"
-                    },
-                    "detail": {
-                      "$ref": "#/components/schemas/ProblemDetailsDetail"
-                    },
-                    "status": {
-                      "$ref": "#/components/schemas/ProblemDetailsStatusCode"
-                    },
-                    "type": {
-                      "$ref": "#/components/schemas/ProblemDetailsErrorType"
-                    },
-                    "requestId": {
-                      "$ref": "#/components/schemas/ProblemDetailsRequestId"
-                    },
-                    "instance": {
-                      "$ref": "#/components/schemas/ProblemDetailsInstance"
-                    }
-                  },
-                  "description": "Problem details response type"
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -20547,6 +22122,16 @@
               }
             }
           },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Problem details response type",
             "content": {
@@ -20618,6 +22203,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -21526,6 +23121,16 @@
               }
             }
           },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Problem details response type",
             "content": {
@@ -21590,6 +23195,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -21839,7 +23454,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "EService channel response",
             "content": {
               "application/json": {
@@ -21855,6 +23470,26 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -21896,7 +23531,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "EService channel response",
             "content": {
               "application/json": {
@@ -21912,6 +23547,26 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -21989,6 +23644,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -22071,6 +23736,16 @@
               }
             }
           },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Problem details response type",
             "content": {
@@ -22128,7 +23803,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Phone channel response",
             "content": {
               "application/json": {
@@ -22144,6 +23819,26 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -22185,7 +23880,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Phone channel response",
             "content": {
               "application/json": {
@@ -22201,6 +23896,26 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -22278,6 +23993,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -22360,6 +24085,16 @@
               }
             }
           },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Problem details response type",
             "content": {
@@ -22417,7 +24152,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Printable form channel response",
             "content": {
               "application/json": {
@@ -22433,6 +24168,26 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -22474,7 +24229,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Printable form channel response",
             "content": {
               "application/json": {
@@ -22490,6 +24245,26 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -22567,6 +24342,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -22649,6 +24434,16 @@
               }
             }
           },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Problem details response type",
             "content": {
@@ -22706,7 +24501,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Service location channel response",
             "content": {
               "application/json": {
@@ -22722,6 +24517,26 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -22763,7 +24578,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Service location channel response",
             "content": {
               "application/json": {
@@ -22779,6 +24594,26 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -22856,6 +24691,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -22938,6 +24783,16 @@
               }
             }
           },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Problem details response type",
             "content": {
@@ -22995,7 +24850,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Web page channel response",
             "content": {
               "application/json": {
@@ -23011,6 +24866,26 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -23052,7 +24927,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Web page channel response",
             "content": {
               "application/json": {
@@ -23068,6 +24943,26 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -23145,6 +25040,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -23227,6 +25132,16 @@
               }
             }
           },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Problem details response type",
             "content": {
@@ -23284,7 +25199,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Organization response",
             "content": {
               "application/json": {
@@ -23300,6 +25215,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -23351,7 +25276,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Organization response",
             "content": {
               "application/json": {
@@ -23367,6 +25292,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -23428,7 +25363,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Organization response",
             "content": {
               "application/json": {
@@ -23444,6 +25379,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -23505,7 +25450,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Organization response",
             "content": {
               "application/json": {
@@ -23521,6 +25466,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -23608,6 +25563,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -23770,7 +25735,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Service response",
             "content": {
               "application/json": {
@@ -23786,6 +25751,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -23837,7 +25812,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Service response",
             "content": {
               "application/json": {
@@ -23853,6 +25828,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -24102,7 +26087,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Service collection response",
             "content": {
               "application/json": {
@@ -24118,6 +26103,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -24169,7 +26164,7 @@
           }
         ],
         "responses": {
-          "200": {
+          "201": {
             "description": "Connection response",
             "content": {
               "application/json": {
@@ -24185,6 +26180,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }
@@ -24284,6 +26289,16 @@
               }
             }
           },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Problem details response type",
             "content": {
@@ -24356,6 +26371,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
                 }
               }
             }

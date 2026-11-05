@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**charge_type_additional_information** | **string** |  |
-**description** | **string** |  |
+**charge_type_additional_information** | **string** | Markdown-formatted content. Use a Markdown parser/renderer when presenting it. |
+**description** | **string** | Markdown-formatted content. Use a Markdown parser/renderer when presenting it. |
 **contact_phone_numbers** | [**\OpenAPI\Client\Model\TelephoneNumberResponse[]**](TelephoneNumberResponse.md) |  |
 **contact_fax_numbers** | [**\OpenAPI\Client\Model\FaxNumberResponse[]**](FaxNumberResponse.md) |  |
 **contact_emails** | [**\OpenAPI\Client\Model\EmailResponse[]**](EmailResponse.md) |  |
