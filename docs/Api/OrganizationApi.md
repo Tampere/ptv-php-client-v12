@@ -463,7 +463,7 @@ try {
 ## `getOrganizationExternalIds()`
 
 ```php
-getOrganizationExternalIds($page, $page_size): \OpenAPI\Client\Model\ExternalIdItemSchema
+getOrganizationExternalIds($page, $page_size): \OpenAPI\Client\Model\ExternalIdItem
 ```
 
 Get external ids
@@ -512,7 +512,7 @@ try {
 
 ### Return type
 
-[**\OpenAPI\Client\Model\ExternalIdItemSchema**](../Model/ExternalIdItemSchema.md)
+[**\OpenAPI\Client\Model\ExternalIdItem**](../Model/ExternalIdItem.md)
 
 ### Authorization
 
@@ -590,7 +590,7 @@ try {
 ## `searchOrganizations()`
 
 ```php
-searchOrganizations($page, $page_size, $area_type, $municipalities, $regions, $wellbeing_services_counties, $municipalities_match, $regions_match, $wellbeing_services_counties_match, $published_at_or_after, $language_versions, $language_versions_match, $business_ids, $organization_types): \OpenAPI\Client\Model\SearchOrganizationsResponse
+searchOrganizations($page, $page_size, $area_type, $municipalities, $regions, $wellbeing_services_counties, $municipalities_match, $regions_match, $wellbeing_services_counties_match, $published_at_or_after, $snapshot_at_timestamp, $language_versions, $language_versions_match, $business_ids, $organization_types): \OpenAPI\Client\Model\SearchOrganizationsResponse
 ```
 
 Search organizations
@@ -624,13 +624,14 @@ $municipalities_match = new \OpenAPI\Client\Model\\OpenAPI\Client\Model\MatchTyp
 $regions_match = new \OpenAPI\Client\Model\\OpenAPI\Client\Model\MatchType(); // \OpenAPI\Client\Model\MatchType
 $wellbeing_services_counties_match = new \OpenAPI\Client\Model\\OpenAPI\Client\Model\MatchType(); // \OpenAPI\Client\Model\MatchType
 $published_at_or_after = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$snapshot_at_timestamp = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Return the content as it was at the given time. Combine with `publishedAtOrAfter` to get the versions published in the window from `publishedAtOrAfter` (inclusive) to `snapshotAtTimestamp` (exclusive).
 $language_versions = array(new \OpenAPI\Client\Model\\OpenAPI\Client\Model\LanguageType()); // \OpenAPI\Client\Model\LanguageType[] | Array of language version keys. Language version keys: fi, sv, en, se, smn, sms.
 $language_versions_match = new \OpenAPI\Client\Model\\OpenAPI\Client\Model\MatchType(); // \OpenAPI\Client\Model\MatchType
 $business_ids = array('business_ids_example'); // string[]
 $organization_types = array(new \OpenAPI\Client\Model\\OpenAPI\Client\Model\OrganizationType()); // \OpenAPI\Client\Model\OrganizationType[]
 
 try {
-    $result = $apiInstance->searchOrganizations($page, $page_size, $area_type, $municipalities, $regions, $wellbeing_services_counties, $municipalities_match, $regions_match, $wellbeing_services_counties_match, $published_at_or_after, $language_versions, $language_versions_match, $business_ids, $organization_types);
+    $result = $apiInstance->searchOrganizations($page, $page_size, $area_type, $municipalities, $regions, $wellbeing_services_counties, $municipalities_match, $regions_match, $wellbeing_services_counties_match, $published_at_or_after, $snapshot_at_timestamp, $language_versions, $language_versions_match, $business_ids, $organization_types);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrganizationApi->searchOrganizations: ', $e->getMessage(), PHP_EOL;
@@ -651,6 +652,7 @@ try {
 | **regions_match** | [**\OpenAPI\Client\Model\MatchType**](../Model/.md)|  | [optional] |
 | **wellbeing_services_counties_match** | [**\OpenAPI\Client\Model\MatchType**](../Model/.md)|  | [optional] |
 | **published_at_or_after** | **\DateTime**|  | [optional] |
+| **snapshot_at_timestamp** | **\DateTime**| Return the content as it was at the given time. Combine with &#x60;publishedAtOrAfter&#x60; to get the versions published in the window from &#x60;publishedAtOrAfter&#x60; (inclusive) to &#x60;snapshotAtTimestamp&#x60; (exclusive). | [optional] |
 | **language_versions** | [**\OpenAPI\Client\Model\LanguageType[]**](../Model/\OpenAPI\Client\Model\LanguageType.md)| Array of language version keys. Language version keys: fi, sv, en, se, smn, sms. | [optional] |
 | **language_versions_match** | [**\OpenAPI\Client\Model\MatchType**](../Model/.md)|  | [optional] |
 | **business_ids** | [**string[]**](../Model/string.md)|  | [optional] |

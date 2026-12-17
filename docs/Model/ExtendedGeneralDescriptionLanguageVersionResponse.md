@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **legislation_links** | [**\OpenAPI\Client\Model\LegislationLinkResponse[]**](LegislationLinkResponse.md) |  |
 **name** | **string** |  |
 **user_instructions** | **string** | Markdown-formatted content. Use a Markdown parser/renderer when presenting it. |
+**summary** | **string** |  |
 **processing_time_additional_information** | **string** | Markdown-formatted content. Use a Markdown parser/renderer when presenting it. |
 **deadline_additional_information** | **string** | Markdown-formatted content. Use a Markdown parser/renderer when presenting it. |
 **validity_time_additional_information** | **string** | Markdown-formatted content. Use a Markdown parser/renderer when presenting it. |

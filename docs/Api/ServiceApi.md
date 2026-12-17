@@ -333,7 +333,7 @@ try {
 ## `getServiceExternalIds()`
 
 ```php
-getServiceExternalIds($page, $page_size): \OpenAPI\Client\Model\ExternalIdItemSchema
+getServiceExternalIds($page, $page_size): \OpenAPI\Client\Model\ExternalIdItem
 ```
 
 Get external ids
@@ -382,7 +382,7 @@ try {
 
 ### Return type
 
-[**\OpenAPI\Client\Model\ExternalIdItemSchema**](../Model/ExternalIdItemSchema.md)
+[**\OpenAPI\Client\Model\ExternalIdItem**](../Model/ExternalIdItem.md)
 
 ### Authorization
 
@@ -400,7 +400,7 @@ try {
 ## `searchServices()`
 
 ```php
-searchServices($page, $page_size, $area_type, $municipalities, $regions, $wellbeing_services_counties, $municipalities_match, $regions_match, $wellbeing_services_counties_match, $published_at_or_after, $organization_content_ids, $service_types, $industrial_classes, $industrial_classes_match, $ontology_terms, $ontology_terms_match, $service_classes, $service_classes_match, $target_groups, $target_groups_match, $service_collection_content_id, $language_versions, $language_versions_match): \OpenAPI\Client\Model\ServiceSearchResponse
+searchServices($page, $page_size, $area_type, $municipalities, $regions, $wellbeing_services_counties, $municipalities_match, $regions_match, $wellbeing_services_counties_match, $published_at_or_after, $snapshot_at_timestamp, $organization_content_ids, $service_types, $industrial_classes, $industrial_classes_match, $ontology_terms, $ontology_terms_match, $service_classes, $service_classes_match, $target_groups, $target_groups_match, $service_collection_content_id, $language_versions, $language_versions_match): \OpenAPI\Client\Model\ServiceSearchResponse
 ```
 
 Search services
@@ -434,6 +434,7 @@ $municipalities_match = new \OpenAPI\Client\Model\\OpenAPI\Client\Model\MatchTyp
 $regions_match = new \OpenAPI\Client\Model\\OpenAPI\Client\Model\MatchType(); // \OpenAPI\Client\Model\MatchType
 $wellbeing_services_counties_match = new \OpenAPI\Client\Model\\OpenAPI\Client\Model\MatchType(); // \OpenAPI\Client\Model\MatchType
 $published_at_or_after = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$snapshot_at_timestamp = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Return the content as it was at the given time. Combine with `publishedAtOrAfter` to get the versions published in the window from `publishedAtOrAfter` (inclusive) to `snapshotAtTimestamp` (exclusive).
 $organization_content_ids = array('organization_content_ids_example'); // string[] | Filter by comma separated list of [organization](#tag/organization) content id:s
 $service_types = array(new \OpenAPI\Client\Model\\OpenAPI\Client\Model\ServiceType()); // \OpenAPI\Client\Model\ServiceType[] | Filter by comma separated list of service types
 $industrial_classes = array('industrial_classes_example'); // string[] | array, e.g. http://uri.suomi.fi/codelist/jhs/toimiala_1_20080101/code/35
@@ -449,7 +450,7 @@ $language_versions = array(new \OpenAPI\Client\Model\\OpenAPI\Client\Model\Langu
 $language_versions_match = new \OpenAPI\Client\Model\\OpenAPI\Client\Model\MatchType(); // \OpenAPI\Client\Model\MatchType
 
 try {
-    $result = $apiInstance->searchServices($page, $page_size, $area_type, $municipalities, $regions, $wellbeing_services_counties, $municipalities_match, $regions_match, $wellbeing_services_counties_match, $published_at_or_after, $organization_content_ids, $service_types, $industrial_classes, $industrial_classes_match, $ontology_terms, $ontology_terms_match, $service_classes, $service_classes_match, $target_groups, $target_groups_match, $service_collection_content_id, $language_versions, $language_versions_match);
+    $result = $apiInstance->searchServices($page, $page_size, $area_type, $municipalities, $regions, $wellbeing_services_counties, $municipalities_match, $regions_match, $wellbeing_services_counties_match, $published_at_or_after, $snapshot_at_timestamp, $organization_content_ids, $service_types, $industrial_classes, $industrial_classes_match, $ontology_terms, $ontology_terms_match, $service_classes, $service_classes_match, $target_groups, $target_groups_match, $service_collection_content_id, $language_versions, $language_versions_match);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ServiceApi->searchServices: ', $e->getMessage(), PHP_EOL;
@@ -470,6 +471,7 @@ try {
 | **regions_match** | [**\OpenAPI\Client\Model\MatchType**](../Model/.md)|  | [optional] |
 | **wellbeing_services_counties_match** | [**\OpenAPI\Client\Model\MatchType**](../Model/.md)|  | [optional] |
 | **published_at_or_after** | **\DateTime**|  | [optional] |
+| **snapshot_at_timestamp** | **\DateTime**| Return the content as it was at the given time. Combine with &#x60;publishedAtOrAfter&#x60; to get the versions published in the window from &#x60;publishedAtOrAfter&#x60; (inclusive) to &#x60;snapshotAtTimestamp&#x60; (exclusive). | [optional] |
 | **organization_content_ids** | [**string[]**](../Model/string.md)| Filter by comma separated list of [organization](#tag/organization) content id:s | [optional] |
 | **service_types** | [**\OpenAPI\Client\Model\ServiceType[]**](../Model/\OpenAPI\Client\Model\ServiceType.md)| Filter by comma separated list of service types | [optional] |
 | **industrial_classes** | [**string[]**](../Model/string.md)| array, e.g. http://uri.suomi.fi/codelist/jhs/toimiala_1_20080101/code/35 | [optional] |

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **organization_content_id** | **string** | Content id type |
-**allowed_connection_type** | [**\OpenAPI\Client\Model\AllowedConnectionType**](AllowedConnectionType.md) |  |
+**allowed_connection_type** | [**\OpenAPI\Client\Model\AllowedConnection**](AllowedConnection.md) |  |
 **service_languages** | [**\OpenAPI\Client\Model\ServiceLanguage[]**](ServiceLanguage.md) | Request service languages |
 **area** | [**\OpenAPI\Client\Model\AreaTypesRequest**](AreaTypesRequest.md) |  |
 **language_versions** | [**\OpenAPI\Client\Model\TelephoneChannelLanguageVersionsRequest**](TelephoneChannelLanguageVersionsRequest.md) |  |

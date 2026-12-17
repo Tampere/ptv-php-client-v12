@@ -2,7 +2,7 @@
   "openapi": "3.1.1",
   "info": {
     "title": "PTV API documentation",
-    "description": "# Description\n\nThis is the beta version of the v12 api. Content is retrieved using the [Core](#tag-group/core) endpoints. The content references various types of reference data, for which there are dedicated endpoints under the [Reference data](#tag-group/reference-data) section.\n\n**For more information, see Suomi.fi service developer documentation**\n\n- [API and architecture reform](https://kehittajille.suomi.fi/services/servicecatalogue/api-and-architecture-reform)\n- [API version 12 changelog](https://kehittajille.suomi.fi/palvelut/palvelutietovaranto/rajapinta-ja-arkkitehtuuriuudistus/asiakastestiympariston-v12-rajapinnan-muutosloki) (in Finnish)\n- [Technical documentation for the implementer of the integration (API version 12)](https://kehittajille.suomi.fi/services/servicecatalogue/utilisation-of-fsc-data-and-integrations/technical-documentation-for-the-implementer-of-the-integration-api-version-12)\n- [Business rules for the interpretation of API data](https://kehittajille.suomi.fi/services/servicecatalogue/utilisation-of-fsc-data-and-integrations/business-rules-for-the-interpretation-of-api-data)\n- [Data model overview for users of FSC data](https://kehittajille.suomi.fi/services/servicecatalogue/utilisation-of-fsc-data-and-integrations/data-model-overview-for-users-of-fsc-data)\n\n## Authentication\n\nAPI key is required to use the API. On how to create and API key see the [API key user guide](https://kehittajille.suomi.fi/palvelut/palvelutietovaranto/rajapinta-ja-arkkitehtuuriuudistus/api-avaimen-kayttoohje-ptv-rajapintaversio-12)\n\n## Code Generation\n\nWhen generating code from the api specification make sure the code generator supports [OpenAPI Specification v3.1.1](https://spec.openapis.org/oas/v3.1.1.html). Some code generators only support older versions which typically means they do not know how to process `ref`, `anyOf` or `oneOf` correctly causing code generation to generate same type/class multiple times.\n\nThe [OpenAPI Generator](https://openapi-generator.tech/) ([GitHub](https://github.com/OpenAPITools/openapi-generator)) has beta support for OAS v3.1.\n",
+    "description": "# Description\n\nContent is retrieved using the [Core](#tag-group/core) endpoints. The content references various types of reference data, for which there are dedicated endpoints under the [Reference data](#tag-group/reference-data) section.\n\n**For more information, see Suomi.fi service developer documentation**\n\n- [API and architecture reform](https://kehittajille.suomi.fi/services/servicecatalogue/api-and-architecture-reform)\n- [API version 12 changelog](https://kehittajille.suomi.fi/palvelut/palvelutietovaranto/rajapinta-ja-arkkitehtuuriuudistus/asiakastestiympariston-v12-rajapinnan-muutosloki) (in Finnish)\n- [Technical documentation for the implementer of the integration (API version 12)](https://kehittajille.suomi.fi/services/servicecatalogue/utilisation-of-fsc-data-and-integrations/technical-documentation-for-the-implementer-of-the-integration-api-version-12)\n- [Business rules for the interpretation of API data](https://kehittajille.suomi.fi/services/servicecatalogue/utilisation-of-fsc-data-and-integrations/business-rules-for-the-interpretation-of-api-data)\n- [Data model overview for users of FSC data](https://kehittajille.suomi.fi/services/servicecatalogue/utilisation-of-fsc-data-and-integrations/data-model-overview-for-users-of-fsc-data)\n\n## Authentication\n\nAPI key is required to use the API. On how to create and API key see the [API key user guide](https://kehittajille.suomi.fi/palvelut/palvelutietovaranto/rajapinta-ja-arkkitehtuuriuudistus/api-avaimen-kayttoohje-ptv-rajapintaversio-12)\n\n## Code Generation\n\nWhen generating code from the api specification make sure the code generator supports [OpenAPI Specification v3.1.1](https://spec.openapis.org/oas/v3.1.1.html). Some code generators only support older versions which typically means they do not know how to process `ref`, `anyOf` or `oneOf` correctly causing code generation to generate same type/class multiple times.\n\nThe [OpenAPI Generator](https://openapi-generator.tech/) ([GitHub](https://github.com/OpenAPITools/openapi-generator)) has beta support for OAS v3.1.\n",
     "version": "0.1.0"
   },
   "components": {
@@ -335,7 +335,7 @@
         "description": "Request pagination parameters",
         "title": "PaginationParams"
       },
-      "PaginatedType": {
+      "Paginated": {
         "type": "object",
         "required": [
           "page",
@@ -362,7 +362,7 @@
           }
         },
         "description": "Response pagination type",
-        "title": "PaginatedType"
+        "title": "Paginated"
       },
       "ValidationErrorType": {
         "type": "object",
@@ -832,7 +832,9 @@
             "description": "Date in ISO 8601 format YYYY-MM-DD e.g. 2026-01-15",
             "format": "date",
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-            "example": "2026-01-15"
+            "examples": [
+              "2026-01-15"
+            ]
           },
           "toDate": {
             "type": "string",
@@ -840,7 +842,9 @@
             "description": "Date in ISO 8601 format YYYY-MM-DD e.g. 2026-01-15",
             "format": "date",
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-            "example": "2026-01-15"
+            "examples": [
+              "2026-01-15"
+            ]
           },
           "heading": {
             "type": "object",
@@ -1035,7 +1039,7 @@
             ]
           },
           "openingStatus": {
-            "$ref": "#/components/schemas/OpeningStatusType"
+            "$ref": "#/components/schemas/OpeningStatus"
           },
           "heading": {
             "type": "object",
@@ -1105,7 +1109,7 @@
             ]
           },
           "openingStatus": {
-            "$ref": "#/components/schemas/OpeningStatusType"
+            "$ref": "#/components/schemas/OpeningStatus"
           },
           "heading": {
             "type": "object",
@@ -1218,7 +1222,7 @@
             ]
           },
           "openingStatus": {
-            "$ref": "#/components/schemas/OpeningStatusType"
+            "$ref": "#/components/schemas/OpeningStatus"
           },
           "heading": {
             "type": "object",
@@ -1310,7 +1314,9 @@
             "description": "Date in ISO 8601 format YYYY-MM-DD e.g. 2026-01-15",
             "format": "date",
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-            "example": "2026-01-15"
+            "examples": [
+              "2026-01-15"
+            ]
           },
           "toDate": {
             "type": "string",
@@ -1318,27 +1324,33 @@
             "description": "Date in ISO 8601 format YYYY-MM-DD e.g. 2026-01-15",
             "format": "date",
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-            "example": "2026-01-15"
+            "examples": [
+              "2026-01-15"
+            ]
           },
           "fromTime": {
             "type": "string",
             "title": "iso-time",
             "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
             "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
-            "example": "17:59"
+            "examples": [
+              "17:59"
+            ]
           },
           "toTime": {
             "type": "string",
             "title": "iso-time",
             "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
             "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
-            "example": "17:59"
+            "examples": [
+              "17:59"
+            ]
           },
           "fromDay": {
-            "$ref": "#/components/schemas/WeekdayNamesType"
+            "$ref": "#/components/schemas/WeekdayNames"
           },
           "toDay": {
-            "$ref": "#/components/schemas/WeekdayNamesType"
+            "$ref": "#/components/schemas/WeekdayNames"
           }
         },
         "additionalProperties": false,
@@ -1367,7 +1379,7 @@
             ]
           },
           "openingStatus": {
-            "$ref": "#/components/schemas/OpeningStatusType"
+            "$ref": "#/components/schemas/OpeningStatus"
           },
           "heading": {
             "type": "object",
@@ -1440,10 +1452,10 @@
             "description": "Time in ISO 8601 format hh:mm e.g. 17:59"
           },
           "fromDay": {
-            "$ref": "#/components/schemas/WeekdayNamesType"
+            "$ref": "#/components/schemas/WeekdayNames"
           },
           "toDay": {
-            "$ref": "#/components/schemas/WeekdayNamesType"
+            "$ref": "#/components/schemas/WeekdayNames"
           }
         },
         "description": "Continuous date range service hour",
@@ -1557,7 +1569,9 @@
             "description": "Date in ISO 8601 format YYYY-MM-DD e.g. 2026-01-15",
             "format": "date",
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-            "example": "2026-01-15"
+            "examples": [
+              "2026-01-15"
+            ]
           },
           "toDate": {
             "type": "string",
@@ -1565,7 +1579,9 @@
             "description": "Date in ISO 8601 format YYYY-MM-DD e.g. 2026-01-15",
             "format": "date",
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-            "example": "2026-01-15"
+            "examples": [
+              "2026-01-15"
+            ]
           },
           "weeklyHours": {
             "$ref": "#/components/schemas/PartialExceptionalWeekRequest"
@@ -1858,7 +1874,7 @@
             ]
           },
           "openingStatus": {
-            "$ref": "#/components/schemas/OpeningStatusType"
+            "$ref": "#/components/schemas/OpeningStatus"
           },
           "heading": {
             "type": "object",
@@ -1945,24 +1961,28 @@
             "additionalProperties": false
           },
           "fromDay": {
-            "$ref": "#/components/schemas/WeekdayNamesType"
+            "$ref": "#/components/schemas/WeekdayNames"
           },
           "toDay": {
-            "$ref": "#/components/schemas/WeekdayNamesType"
+            "$ref": "#/components/schemas/WeekdayNames"
           },
           "fromTime": {
             "type": "string",
             "title": "iso-time",
             "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
             "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
-            "example": "17:59"
+            "examples": [
+              "17:59"
+            ]
           },
           "toTime": {
             "type": "string",
             "title": "iso-time",
             "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
             "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
-            "example": "17:59"
+            "examples": [
+              "17:59"
+            ]
           }
         },
         "additionalProperties": false,
@@ -1989,7 +2009,7 @@
             ]
           },
           "openingStatus": {
-            "$ref": "#/components/schemas/OpeningStatusType"
+            "$ref": "#/components/schemas/OpeningStatus"
           },
           "heading": {
             "type": "object",
@@ -2040,10 +2060,10 @@
             "additionalProperties": false
           },
           "fromDay": {
-            "$ref": "#/components/schemas/WeekdayNamesType"
+            "$ref": "#/components/schemas/WeekdayNames"
           },
           "toDay": {
-            "$ref": "#/components/schemas/WeekdayNamesType"
+            "$ref": "#/components/schemas/WeekdayNames"
           },
           "fromTime": {
             "type": "string",
@@ -2387,26 +2407,41 @@
         "type": "string",
         "title": "MatchType"
       },
-      "OpeningStatusType": {
+      "OpeningStatus": {
         "description": "Opening status",
         "enum": [
           "Open",
           "OpenOnReservation"
         ],
         "type": "string",
-        "title": "OpeningStatusType"
+        "title": "OpeningStatus"
       },
-      "ExceptionalServiceHourOpeningStatusType": {
-        "description": "Opening status",
+      "HolidayName": {
+        "description": "Holiday name",
         "enum": [
-          "Open",
-          "Closed",
-          "OpenOnReservation"
+          "NewYearEve",
+          "NewYearDay",
+          "Epiphany",
+          "MaundyThursday",
+          "GoodFriday",
+          "EasterSunday",
+          "EasterMonday",
+          "MayDayEve",
+          "MayDay",
+          "AscensionDay",
+          "WhitSunday",
+          "MidsummerEve",
+          "MidsummerDay",
+          "AllSaintsDay",
+          "IndependenceDay",
+          "ChristmasEve",
+          "ChristmasDay",
+          "SecondDayOfChristmas"
         ],
         "type": "string",
-        "title": "ExceptionalServiceHourOpeningStatusType"
+        "title": "HolidayName"
       },
-      "WeeklyRepetitionType": {
+      "WeeklyRepetition": {
         "description": "Weekly repetition",
         "enum": [
           "Weekly",
@@ -2414,9 +2449,9 @@
           "EvenWeeks"
         ],
         "type": "string",
-        "title": "WeeklyRepetitionType"
+        "title": "WeeklyRepetition"
       },
-      "WeekdayNamesType": {
+      "WeekdayNames": {
         "description": "Weekday names",
         "enum": [
           "Monday",
@@ -2428,7 +2463,7 @@
           "Sunday"
         ],
         "type": "string",
-        "title": "WeekdayNamesType"
+        "title": "WeekdayNames"
       },
       "ExceptionalWeekdayHourTypeRequest": {
         "type": "object",
@@ -2464,14 +2499,18 @@
             "title": "iso-time",
             "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
             "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
-            "example": "17:59"
+            "examples": [
+              "17:59"
+            ]
           },
           "end": {
             "type": "string",
             "title": "iso-time",
             "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
             "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
-            "example": "17:59"
+            "examples": [
+              "17:59"
+            ]
           },
           "openingStatus": {
             "enum": [
@@ -2481,7 +2520,7 @@
             "type": "string"
           },
           "repetition": {
-            "$ref": "#/components/schemas/WeeklyRepetitionType"
+            "$ref": "#/components/schemas/WeeklyRepetition"
           },
           "additionalInformation": {
             "type": "object",
@@ -2545,7 +2584,7 @@
             ]
           },
           "repetition": {
-            "$ref": "#/components/schemas/WeeklyRepetitionType"
+            "$ref": "#/components/schemas/WeeklyRepetition"
           },
           "additionalInformation": {
             "type": "object",
@@ -2615,14 +2654,10 @@
             "description": "Time in ISO 8601 format hh:mm e.g. 17:59"
           },
           "openingStatus": {
-            "enum": [
-              "Open",
-              "OpenOnReservation"
-            ],
-            "type": "string"
+            "$ref": "#/components/schemas/OpeningStatus"
           },
           "repetition": {
-            "$ref": "#/components/schemas/WeeklyRepetitionType"
+            "$ref": "#/components/schemas/WeeklyRepetition"
           },
           "additionalInformation": {
             "type": "object",
@@ -2667,7 +2702,7 @@
             ]
           },
           "repetition": {
-            "$ref": "#/components/schemas/WeeklyRepetitionType"
+            "$ref": "#/components/schemas/WeeklyRepetition"
           },
           "additionalInformation": {
             "type": "object",
@@ -2721,7 +2756,7 @@
         ],
         "title": "ExceptionalWeekdayHourTypeResponse"
       },
-      "HolidayHourTypeRequest": {
+      "OpenHolidayHourRequest": {
         "type": "object",
         "required": [
           "start",
@@ -2735,17 +2770,21 @@
             "title": "iso-time",
             "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
             "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
-            "example": "17:59"
+            "examples": [
+              "17:59"
+            ]
           },
           "end": {
             "type": "string",
             "title": "iso-time",
             "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
             "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
-            "example": "17:59"
+            "examples": [
+              "17:59"
+            ]
           },
           "openingStatus": {
-            "$ref": "#/components/schemas/ExceptionalServiceHourOpeningStatusType"
+            "$ref": "#/components/schemas/OpeningStatus"
           },
           "additionalInformation": {
             "type": "object",
@@ -2791,10 +2830,10 @@
           }
         },
         "additionalProperties": false,
-        "description": "Holiday hour",
-        "title": "HolidayHourTypeRequest"
+        "description": "Open holiday hour",
+        "title": "OpenHolidayHourRequest"
       },
-      "HolidayHourTypeResponse": {
+      "OpenHolidayHourResponse": {
         "type": "object",
         "required": [
           "start",
@@ -2814,7 +2853,7 @@
             "description": "Time in ISO 8601 format hh:mm e.g. 17:59"
           },
           "openingStatus": {
-            "$ref": "#/components/schemas/ExceptionalServiceHourOpeningStatusType"
+            "$ref": "#/components/schemas/OpeningStatus"
           },
           "additionalInformation": {
             "type": "object",
@@ -2841,88 +2880,146 @@
             "additionalProperties": false
           }
         },
-        "description": "Holiday hour",
-        "title": "HolidayHourTypeResponse"
+        "description": "Open holiday hour",
+        "title": "OpenHolidayHourResponse"
       },
-      "HolidayRequest": {
+      "OpenHolidayRequest": {
         "type": "object",
         "required": [
+          "type",
           "holidayName",
           "hours"
         ],
         "properties": {
-          "holidayName": {
+          "type": {
+            "type": "string",
             "enum": [
-              "NewYearEve",
-              "NewYearDay",
-              "Epiphany",
-              "MaundyThursday",
-              "GoodFriday",
-              "EasterSunday",
-              "EasterMonday",
-              "MayDayEve",
-              "MayDay",
-              "AscensionDay",
-              "WhitSunday",
-              "MidsummerEve",
-              "MidsummerDay",
-              "AllSaintsDay",
-              "IndependenceDay",
-              "ChristmasEve",
-              "ChristmasDay",
-              "SecondDayOfChristmas"
-            ],
-            "type": "string"
+              "OpenHoliday"
+            ]
+          },
+          "holidayName": {
+            "$ref": "#/components/schemas/HolidayName"
           },
           "hours": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/HolidayHourTypeRequest"
-            }
+              "$ref": "#/components/schemas/OpenHolidayHourRequest"
+            },
+            "minItems": 1
           }
         },
         "additionalProperties": false,
+        "description": "Holiday that is open. Requires one or more opening hours.",
+        "title": "OpenHoliday"
+      },
+      "ClosedHolidayRequest": {
+        "type": "object",
+        "required": [
+          "type",
+          "holidayName"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "ClosedHoliday"
+            ]
+          },
+          "holidayName": {
+            "$ref": "#/components/schemas/HolidayName"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Holiday that is closed all day.",
+        "title": "ClosedHoliday"
+      },
+      "OpenHolidayResponse": {
+        "type": "object",
+        "required": [
+          "type",
+          "holidayName",
+          "hours"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "OpenHoliday"
+            ]
+          },
+          "holidayName": {
+            "$ref": "#/components/schemas/HolidayName"
+          },
+          "hours": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpenHolidayHourResponse"
+            }
+          }
+        },
+        "description": "Holiday that is open. Has one or more opening hours.",
+        "title": "OpenHoliday"
+      },
+      "ClosedHolidayResponse": {
+        "type": "object",
+        "required": [
+          "type",
+          "holidayName"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "ClosedHoliday"
+            ]
+          },
+          "holidayName": {
+            "$ref": "#/components/schemas/HolidayName"
+          }
+        },
+        "description": "Holiday that is closed all day.",
+        "title": "ClosedHoliday"
+      },
+      "HolidayRequest": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
         "description": "Holiday. Use a third-party date library to resolve the calendar date for movable holidays, such as Easter Sunday.",
+        "discriminator": {
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/OpenHolidayRequest"
+          },
+          {
+            "$ref": "#/components/schemas/ClosedHolidayRequest"
+          }
+        ],
         "title": "HolidayRequest"
       },
       "HolidayResponse": {
         "type": "object",
         "required": [
-          "holidayName",
-          "hours"
+          "type"
         ],
-        "properties": {
-          "holidayName": {
-            "enum": [
-              "NewYearEve",
-              "NewYearDay",
-              "Epiphany",
-              "MaundyThursday",
-              "GoodFriday",
-              "EasterSunday",
-              "EasterMonday",
-              "MayDayEve",
-              "MayDay",
-              "AscensionDay",
-              "WhitSunday",
-              "MidsummerEve",
-              "MidsummerDay",
-              "AllSaintsDay",
-              "IndependenceDay",
-              "ChristmasEve",
-              "ChristmasDay",
-              "SecondDayOfChristmas"
-            ],
-            "type": "string"
-          },
-          "hours": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/HolidayHourTypeResponse"
-            }
+        "description": "Holiday. Use a third-party date library to resolve the calendar date for movable holidays, such as Easter Sunday.",
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "OpenHoliday": "#/components/schemas/OpenHolidayResponse",
+            "ClosedHoliday": "#/components/schemas/ClosedHolidayResponse"
           }
         },
-        "description": "Holiday. Use a third-party date library to resolve the calendar date for movable holidays, such as Easter Sunday.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/OpenHolidayResponse"
+          },
+          {
+            "$ref": "#/components/schemas/ClosedHolidayResponse"
+          }
+        ],
         "title": "HolidayResponse"
       },
       "HolidayServiceHourTypeRequest": {
@@ -3214,20 +3311,24 @@
                   "title": "iso-time",
                   "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
                   "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
-                  "example": "17:59"
+                  "examples": [
+                    "17:59"
+                  ]
                 },
                 "end": {
                   "type": "string",
                   "title": "iso-time",
                   "description": "Time in ISO 8601 format hh:mm e.g. 17:59. 24:00 is allowed as end of day.",
                   "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
-                  "example": "17:59"
+                  "examples": [
+                    "17:59"
+                  ]
                 },
                 "openingStatus": {
-                  "$ref": "#/components/schemas/OpeningStatusType"
+                  "$ref": "#/components/schemas/OpeningStatus"
                 },
                 "repetition": {
-                  "$ref": "#/components/schemas/WeeklyRepetitionType"
+                  "$ref": "#/components/schemas/WeeklyRepetition"
                 },
                 "additionalInformation": {
                   "type": "object",
@@ -3309,10 +3410,10 @@
                   "description": "Time in ISO 8601 format hh:mm e.g. 17:59"
                 },
                 "openingStatus": {
-                  "$ref": "#/components/schemas/OpeningStatusType"
+                  "$ref": "#/components/schemas/OpeningStatus"
                 },
                 "repetition": {
-                  "$ref": "#/components/schemas/WeeklyRepetitionType"
+                  "$ref": "#/components/schemas/WeeklyRepetition"
                 },
                 "additionalInformation": {
                   "type": "object",
@@ -4043,6 +4144,18 @@
         "description": "Publishing time filter",
         "title": "PublishingTimeFilterParams"
       },
+      "SnapshotTimeFilterParams": {
+        "type": "object",
+        "properties": {
+          "snapshotAtTimestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Return the content as it was at the given time. Combine with `publishedAtOrAfter` to get the versions published in the window from `publishedAtOrAfter` (inclusive) to `snapshotAtTimestamp` (exclusive)."
+          }
+        },
+        "description": "Snapshot time filter",
+        "title": "SnapshotTimeFilterParams"
+      },
       "OrganizationFilterParams": {
         "type": "object",
         "properties": {
@@ -4552,7 +4665,7 @@
         "description": "Web page with additional information",
         "title": "WebPageWithAdditionalInformationRequest"
       },
-      "WebAddressRequiredRequestSchema": {
+      "WebAddressRequiredRequest": {
         "type": "object",
         "required": [
           "url",
@@ -4572,7 +4685,7 @@
           }
         },
         "additionalProperties": false,
-        "title": "WebAddressRequiredRequestSchema"
+        "title": "WebAddressRequiredRequest"
       },
       "WebAddressNameRequest": {
         "type": "object",
@@ -4911,7 +5024,7 @@
         "description": "Language version filter parameters",
         "title": "LanguageVersionFilterParams"
       },
-      "ExternalIdContentIdItemSchema": {
+      "ExternalIdContentIdItem": {
         "type": "object",
         "required": [
           "contentId",
@@ -4926,9 +5039,9 @@
           }
         },
         "description": "Item with external id and content id pair",
-        "title": "ExternalIdContentIdItemSchema"
+        "title": "ExternalIdContentIdItem"
       },
-      "ExternalIdItemSchema": {
+      "ExternalIdItem": {
         "type": "object",
         "required": [
           "page",
@@ -4957,12 +5070,12 @@
           "items": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ExternalIdContentIdItemSchema"
+              "$ref": "#/components/schemas/ExternalIdContentIdItem"
             }
           }
         },
         "description": "External ids response",
-        "title": "ExternalIdItemSchema"
+        "title": "ExternalIdItem"
       },
       "ArchivedEntitiesRequest": {
         "type": "object",
@@ -5052,42 +5165,42 @@
         "description": "Archived entities response",
         "title": "ArchivedEntitiesResponse"
       },
-      "EServiceChannelType": {
+      "EServiceChannel": {
         "type": "string",
         "description": "EService channel type",
-        "title": "EServiceChannelType",
+        "title": "EServiceChannel",
         "enum": [
           "EService"
         ]
       },
-      "TelephoneChannelType": {
+      "TelephoneChannel": {
         "type": "string",
         "description": "Telephone channel type",
-        "title": "TelephoneChannelType",
+        "title": "TelephoneChannel",
         "enum": [
           "TelephoneService"
         ]
       },
-      "PrintableFormChannelType": {
+      "PrintableFormChannel": {
         "type": "string",
         "description": "Printable form channel type",
-        "title": "PrintableFormChannelType",
+        "title": "PrintableFormChannel",
         "enum": [
           "PrintableForm"
         ]
       },
-      "ServiceLocationChannelType": {
+      "ServiceLocationChannel": {
         "type": "string",
         "description": "Service location channel type",
-        "title": "ServiceLocationChannelType",
+        "title": "ServiceLocationChannel",
         "enum": [
           "ServiceLocation"
         ]
       },
-      "WebPageChannelType": {
+      "WebPageChannel": {
         "type": "string",
         "description": "Web page channel type",
-        "title": "WebPageChannelType",
+        "title": "WebPageChannel",
         "enum": [
           "WebPage"
         ]
@@ -5242,7 +5355,7 @@
           "deliveryAddressType": {
             "type": "string",
             "description": "Street address delivery address type",
-            "title": "PrintableFormStreetAddressType",
+            "title": "PrintableFormStreetAddress",
             "enum": [
               "StreetAddress"
             ]
@@ -5252,10 +5365,10 @@
         "description": "Street address delivery address",
         "title": "StreetAddressDeliveryAddress"
       },
-      "PrintableFormStreetAddressType": {
+      "PrintableFormStreetAddress": {
         "type": "string",
         "description": "Street address delivery address type",
-        "title": "PrintableFormStreetAddressType",
+        "title": "PrintableFormStreetAddress",
         "enum": [
           "StreetAddress"
         ]
@@ -5390,7 +5503,7 @@
           "deliveryAddressType": {
             "type": "string",
             "description": "Post office box delivery address type",
-            "title": "PrintableFormPostOfficeBoxType",
+            "title": "PrintableFormPostOfficeBox",
             "enum": [
               "PostOfficeBox"
             ]
@@ -5400,10 +5513,10 @@
         "additionalProperties": false,
         "title": "PostOfficeBoxDeliveryAddress"
       },
-      "PrintableFormPostOfficeBoxType": {
+      "PrintableFormPostOfficeBox": {
         "type": "string",
         "description": "Post office box delivery address type",
-        "title": "PrintableFormPostOfficeBoxType",
+        "title": "PrintableFormPostOfficeBox",
         "enum": [
           "PostOfficeBox"
         ]
@@ -5509,7 +5622,7 @@
           "deliveryAddressType": {
             "type": "string",
             "description": "Delivery information delivery address type",
-            "title": "PrintableFormDeliveryInformationType",
+            "title": "PrintableFormDeliveryInformation",
             "enum": [
               "DeliveryInformation"
             ]
@@ -5519,10 +5632,10 @@
         "additionalProperties": false,
         "title": "DeliveryInformationDeliveryAddress"
       },
-      "PrintableFormDeliveryInformationType": {
+      "PrintableFormDeliveryInformation": {
         "type": "string",
         "description": "Delivery information delivery address type",
-        "title": "PrintableFormDeliveryInformationType",
+        "title": "PrintableFormDeliveryInformation",
         "enum": [
           "DeliveryInformation"
         ]
@@ -5582,7 +5695,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguages"
@@ -5624,7 +5737,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguagesRequest"
@@ -5934,7 +6047,7 @@
             "$ref": "#/components/schemas/AccessibilityClassificationLevel"
           },
           "webAddress": {
-            "$ref": "#/components/schemas/WebAddressRequiredRequestSchema"
+            "$ref": "#/components/schemas/WebAddressRequiredRequest"
           },
           "attachmentLinks": {
             "type": "array",
@@ -6111,7 +6224,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguages"
@@ -6137,7 +6250,7 @@
             ]
           },
           "serviceChannelType": {
-            "$ref": "#/components/schemas/EServiceChannelType"
+            "$ref": "#/components/schemas/EServiceChannel"
           },
           "languageVersions": {
             "$ref": "#/components/schemas/EServiceChannelLanguageVersionsResponse"
@@ -6176,7 +6289,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguagesRequest"
@@ -6223,7 +6336,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguagesRequest"
@@ -6254,7 +6367,7 @@
         "additionalProperties": false,
         "title": "PostEServiceChannelExternalIdRequest"
       },
-      "PutEServiceChannelRequestSchema": {
+      "PutEServiceChannelRequest": {
         "type": "object",
         "required": [
           "organizationContentId",
@@ -6272,7 +6385,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguagesRequest"
@@ -6298,7 +6411,7 @@
         },
         "description": "Post EService channel request",
         "additionalProperties": false,
-        "title": "PutEServiceChannelRequestSchema"
+        "title": "PutEServiceChannelRequest"
       },
       "WebPageChannelLanguageVersionResponse": {
         "type": "object",
@@ -6416,7 +6529,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguages"
@@ -6442,7 +6555,7 @@
             ]
           },
           "serviceChannelType": {
-            "$ref": "#/components/schemas/WebPageChannelType"
+            "$ref": "#/components/schemas/WebPageChannel"
           },
           "languageVersions": {
             "$ref": "#/components/schemas/WebPageChannelLanguageVersionsResponse"
@@ -6488,7 +6601,7 @@
             "$ref": "#/components/schemas/AccessibilityClassificationLevel"
           },
           "webAddress": {
-            "$ref": "#/components/schemas/WebAddressRequiredRequestSchema"
+            "$ref": "#/components/schemas/WebAddressRequiredRequest"
           },
           "supportEmails": {
             "type": "array",
@@ -6548,7 +6661,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguagesRequest"
@@ -6583,7 +6696,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguagesRequest"
@@ -6620,7 +6733,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguagesRequest"
@@ -6796,7 +6909,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguages"
@@ -6822,7 +6935,7 @@
             ]
           },
           "serviceChannelType": {
-            "$ref": "#/components/schemas/PrintableFormChannelType"
+            "$ref": "#/components/schemas/PrintableFormChannel"
           },
           "languageVersions": {
             "$ref": "#/components/schemas/PrintableFormChannelLanguageVersionsResponse"
@@ -6857,7 +6970,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguagesRequest"
@@ -6901,7 +7014,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguagesRequest"
@@ -6926,7 +7039,7 @@
         "additionalProperties": false,
         "title": "PostPrintableFormChannelRequest"
       },
-      "PutPrintableFormChannelRequestSchema": {
+      "PutPrintableFormChannelRequest": {
         "type": "object",
         "required": [
           "organizationContentId",
@@ -6942,7 +7055,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguagesRequest"
@@ -6965,7 +7078,7 @@
         },
         "description": "Put printable form channel request",
         "additionalProperties": false,
-        "title": "PutPrintableFormChannelRequestSchema"
+        "title": "PutPrintableFormChannelRequest"
       },
       "ServiceLocationChannelLanguageVersionResponse": {
         "type": "object",
@@ -7107,7 +7220,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguages"
@@ -7133,7 +7246,7 @@
             ]
           },
           "serviceChannelType": {
-            "$ref": "#/components/schemas/ServiceLocationChannelType"
+            "$ref": "#/components/schemas/ServiceLocationChannel"
           },
           "languageVersions": {
             "$ref": "#/components/schemas/ServiceLocationChannelLanguageVersionsResponse"
@@ -7148,12 +7261,28 @@
             "$ref": "#/components/schemas/ServiceHoursResponse"
           },
           "contactMethodPriority": {
-            "$ref": "#/components/schemas/ContactMethodPriorityResponseSchema"
+            "$ref": "#/components/schemas/ContactMethodPriorityResponse"
           }
         },
         "description": "Service location channel response",
         "additionalProperties": false,
         "title": "ServiceLocation"
+      },
+      "ServiceLocationChannelAccessibilityRegisterEditUrlResponse": {
+        "type": "object",
+        "required": [
+          "editUrl"
+        ],
+        "properties": {
+          "editUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "Signed address of the accessibility register where the accessibility information is filled in. It is valid for 60 days."
+          }
+        },
+        "description": "Edit URL of the accessibility register id of a service location channel",
+        "additionalProperties": false,
+        "title": "ServiceLocationChannelAccessibilityRegisterEditUrlResponse"
       },
       "PostServiceLocationChannelExternalIdRequest": {
         "type": "object",
@@ -7174,7 +7303,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguagesRequest"
@@ -7223,7 +7352,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguagesRequest"
@@ -7251,7 +7380,7 @@
         "additionalProperties": false,
         "title": "PostServiceLocationChannelRequest"
       },
-      "PutServiceLocationChannelRequestSchema": {
+      "PutServiceLocationChannelRequest": {
         "type": "object",
         "required": [
           "organizationContentId",
@@ -7269,7 +7398,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguagesRequest"
@@ -7295,7 +7424,7 @@
         },
         "description": "Put service location channel request",
         "additionalProperties": false,
-        "title": "PutServiceLocationChannelRequestSchema"
+        "title": "PutServiceLocationChannelRequest"
       },
       "TelephoneChannelLanguageVersionRequest": {
         "type": "object",
@@ -7484,7 +7613,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguages"
@@ -7510,7 +7639,7 @@
             ]
           },
           "serviceChannelType": {
-            "$ref": "#/components/schemas/TelephoneChannelType"
+            "$ref": "#/components/schemas/TelephoneChannel"
           },
           "languageVersions": {
             "$ref": "#/components/schemas/PhoneChannelLanguageVersionsResponse"
@@ -7538,7 +7667,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguagesRequest"
@@ -7575,7 +7704,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguagesRequest"
@@ -7594,7 +7723,7 @@
         "additionalProperties": false,
         "title": "PostTelephoneChannelRequest"
       },
-      "PutTelephoneChannelRequestSchema": {
+      "PutTelephoneChannelRequest": {
         "type": "object",
         "required": [
           "organizationContentId",
@@ -7609,7 +7738,7 @@
             "$ref": "#/components/schemas/ContentIdType"
           },
           "allowedConnectionType": {
-            "$ref": "#/components/schemas/AllowedConnectionType"
+            "$ref": "#/components/schemas/AllowedConnection"
           },
           "serviceLanguages": {
             "$ref": "#/components/schemas/ServiceLanguagesRequest"
@@ -7626,7 +7755,7 @@
         },
         "description": "Put Telephone channel request",
         "additionalProperties": false,
-        "title": "PutTelephoneChannelRequestSchema"
+        "title": "PutTelephoneChannelRequest"
       },
       "ChannelResponse": {
         "description": "Channel response",
@@ -7735,6 +7864,11 @@
           "publishedAtOrAfter": {
             "$ref": "#/components/schemas/DateTime"
           },
+          "snapshotAtTimestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Return the content as it was at the given time. Combine with `publishedAtOrAfter` to get the versions published in the window from `publishedAtOrAfter` (inclusive) to `snapshotAtTimestamp` (exclusive)."
+          },
           "organizationContentIds": {
             "type": "array",
             "items": {
@@ -7819,14 +7953,14 @@
         "type": "string",
         "title": "AccessibilityClassificationLevel"
       },
-      "AllowedConnectionType": {
+      "AllowedConnection": {
         "description": "Allowed connection type",
         "enum": [
           "AllOrganizations",
           "OwnOrganizations"
         ],
         "type": "string",
-        "title": "AllowedConnectionType"
+        "title": "AllowedConnection"
       },
       "ElectronicIdentification": {
         "description": "Electronic identification",
@@ -8517,7 +8651,7 @@
           "streetAddresses": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/StreetAddressRequest"
+              "$ref": "#/components/schemas/ServiceLocationStreetAddressRequest"
             }
           },
           "otherAddresses": {
@@ -8531,27 +8665,150 @@
         "description": "Service channel location",
         "title": "ServiceLocationChannelLocationRequest"
       },
-      "SupportContactMethodPriorityRequest": {
-        "anyOf": [
-          {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SupportContactMethodPriority"
-            },
-            "minItems": 0,
-            "maxItems": 0
-          },
-          {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SupportContactMethodPriority"
-            },
-            "minItems": 2,
-            "maxItems": 2,
-            "uniqueItems": true
-          }
+      "ServiceLocationStreetAddressRequest": {
+        "type": "object",
+        "required": [
+          "streetName",
+          "addressDetail",
+          "postalCode",
+          "municipalityCode",
+          "coordinates",
+          "additionalInformation",
+          "useAccessibilityRegister"
         ],
+        "properties": {
+          "streetName": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sv": {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "se": {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "smn": {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sms": {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "addressDetail": {
+            "type": "string",
+            "maxLength": 30,
+            "minLength": 1,
+            "pattern": "^(\\S+.*\\S+|\\S)$"
+          },
+          "postalCode": {
+            "type": "string",
+            "pattern": "^\\d{5}$"
+          },
+          "municipalityCode": {
+            "type": "string",
+            "pattern": "^\\d{3}$",
+            "description": "Municipality code, e.g. 091. The postal code must belong to this municipality."
+          },
+          "coordinates": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CoordinateRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "additionalInformation": {
+            "type": "object",
+            "properties": {
+              "fi": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sv": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "se": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "smn": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              },
+              "sms": {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 1,
+                "pattern": "^(\\S+.*\\S+|\\S)$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "useAccessibilityRegister": {
+            "type": "boolean",
+            "description": "Whether the address uses the accessibility register. Only one street address of a channel can use it, and it needs a User or NLS coordinate."
+          }
+        },
+        "description": "Service location street address",
+        "additionalProperties": false,
+        "title": "ServiceLocationStreetAddressRequest"
+      },
+      "SupportContactMethodPriorityRequest": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/SupportContactMethodPriority"
+        },
         "description": "Support contact method priority request",
+        "maxItems": 2,
+        "uniqueItems": true,
+        "if": {
+          "minItems": 1
+        },
+        "then": {
+          "minItems": 2
+        },
         "title": "SupportContactMethodPriorityRequest"
       },
       "SupportContactMethodPriority": {
@@ -8584,35 +8841,28 @@
         "title": "ContactMethodPriority"
       },
       "ContactMethodPriorityRequest": {
-        "anyOf": [
-          {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ContactMethodPriority"
-            },
-            "minItems": 0,
-            "maxItems": 0
-          },
-          {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ContactMethodPriority"
-            },
-            "minItems": 5,
-            "maxItems": 5,
-            "uniqueItems": true
-          }
-        ],
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ContactMethodPriority"
+        },
         "description": "Contact method priority request",
+        "maxItems": 5,
+        "uniqueItems": true,
+        "if": {
+          "minItems": 1
+        },
+        "then": {
+          "minItems": 5
+        },
         "title": "ContactMethodPriorityRequest"
       },
-      "ContactMethodPriorityResponseSchema": {
+      "ContactMethodPriorityResponse": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/ContactMethodPriority"
         },
         "description": "Contact method priority response",
-        "title": "ContactMethodPriorityResponseSchema"
+        "title": "ContactMethodPriorityResponse"
       },
       "HealthyResponseType": {
         "type": "string",
@@ -10475,6 +10725,11 @@
           },
           "publishedAtOrAfter": {
             "$ref": "#/components/schemas/DateTime"
+          },
+          "snapshotAtTimestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Return the content as it was at the given time. Combine with `publishedAtOrAfter` to get the versions published in the window from `publishedAtOrAfter` (inclusive) to `snapshotAtTimestamp` (exclusive)."
           },
           "organizationContentIds": {
             "type": "array",
@@ -13160,7 +13415,7 @@
             ]
           },
           "contactMethodPriority": {
-            "$ref": "#/components/schemas/ContactMethodPriorityResponseSchema"
+            "$ref": "#/components/schemas/ContactMethodPriorityResponse"
           }
         },
         "description": "Connection response",
@@ -13190,6 +13445,11 @@
           },
           "publishedAtOrAfter": {
             "$ref": "#/components/schemas/DateTime"
+          },
+          "snapshotAtTimestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Return the content as it was at the given time. Combine with `publishedAtOrAfter` to get the versions published in the window from `publishedAtOrAfter` (inclusive) to `snapshotAtTimestamp` (exclusive)."
           },
           "serviceContentIds": {
             "type": "array",
@@ -13399,7 +13659,7 @@
         "description": "Connection language version request",
         "title": "ConnectionLanguageVersionRequest"
       },
-      "ConnectionLanguageVersionsRequestSchema": {
+      "ConnectionLanguageVersionsRequest": {
         "type": "object",
         "properties": {
           "fi": {
@@ -13423,7 +13683,7 @@
         },
         "additionalProperties": false,
         "description": "Connection language versions request",
-        "title": "ConnectionLanguageVersionsRequestSchema"
+        "title": "ConnectionLanguageVersionsRequest"
       },
       "ConnectionOrderNumberRequest": {
         "anyOf": [
@@ -13470,7 +13730,7 @@
             "$ref": "#/components/schemas/ServiceHoursRequest"
           },
           "languageVersions": {
-            "$ref": "#/components/schemas/ConnectionLanguageVersionsRequestSchema"
+            "$ref": "#/components/schemas/ConnectionLanguageVersionsRequest"
           },
           "contactMethodPriority": {
             "$ref": "#/components/schemas/ContactMethodPriorityRequest"
@@ -13504,7 +13764,7 @@
             "$ref": "#/components/schemas/ServiceHoursRequest"
           },
           "languageVersions": {
-            "$ref": "#/components/schemas/ConnectionLanguageVersionsRequestSchema"
+            "$ref": "#/components/schemas/ConnectionLanguageVersionsRequest"
           },
           "contactMethodPriority": {
             "$ref": "#/components/schemas/ContactMethodPriorityRequest"
@@ -15114,6 +15374,11 @@
           },
           "publishedAtOrAfter": {
             "$ref": "#/components/schemas/DateTime"
+          },
+          "snapshotAtTimestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Return the content as it was at the given time. Combine with `publishedAtOrAfter` to get the versions published in the window from `publishedAtOrAfter` (inclusive) to `snapshotAtTimestamp` (exclusive)."
           },
           "languageVersions": {
             "type": "array",
@@ -18130,26 +18395,19 @@
         "title": "OrganizationContactMethodPriorityResponse"
       },
       "OrganizationContactMethodPriorityRequest": {
-        "anyOf": [
-          {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/OrganizationContactMethodPriority"
-            },
-            "minItems": 0,
-            "maxItems": 0
-          },
-          {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/OrganizationContactMethodPriority"
-            },
-            "minItems": 5,
-            "maxItems": 5,
-            "uniqueItems": true
-          }
-        ],
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/OrganizationContactMethodPriority"
+        },
         "description": "Organization contact method priority request",
+        "maxItems": 5,
+        "uniqueItems": true,
+        "if": {
+          "minItems": 1
+        },
+        "then": {
+          "minItems": 5
+        },
         "title": "OrganizationContactMethodPriorityRequest"
       },
       "BaseGeneralDescriptionLanguageVersionResponse": {
@@ -18250,6 +18508,7 @@
           "legislationLinks",
           "name",
           "userInstructions",
+          "summary",
           "processingTimeAdditionalInformation",
           "deadlineAdditionalInformation",
           "validityTimeAdditionalInformation"
@@ -18319,6 +18578,16 @@
               {
                 "type": "string",
                 "description": "Markdown-formatted content. Use a Markdown parser/renderer when presenting it."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
               },
               {
                 "type": "null"
@@ -18950,6 +19219,11 @@
           "publishedAtOrAfter": {
             "$ref": "#/components/schemas/DateTime"
           },
+          "snapshotAtTimestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Return the content as it was at the given time. Combine with `publishedAtOrAfter` to get the versions published in the window from `publishedAtOrAfter` (inclusive) to `snapshotAtTimestamp` (exclusive)."
+          },
           "serviceTypes": {
             "type": "array",
             "items": {
@@ -19347,6 +19621,11 @@
           },
           "publishedAtOrAfter": {
             "$ref": "#/components/schemas/DateTime"
+          },
+          "snapshotAtTimestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Return the content as it was at the given time. Combine with `publishedAtOrAfter` to get the versions published in the window from `publishedAtOrAfter` (inclusive) to `snapshotAtTimestamp` (exclusive)."
           }
         },
         "description": "Service collection search request",
@@ -21029,6 +21308,16 @@
           },
           {
             "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "name": "snapshotAtTimestamp",
+            "required": false,
+            "description": "Return the content as it was at the given time. Combine with `publishedAtOrAfter` to get the versions published in the window from `publishedAtOrAfter` (inclusive) to `snapshotAtTimestamp` (exclusive)."
+          },
+          {
+            "schema": {
               "type": "array",
               "items": {
                 "$ref": "#/components/schemas/ContentIdType"
@@ -21491,6 +21780,16 @@
           },
           {
             "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "name": "snapshotAtTimestamp",
+            "required": false,
+            "description": "Return the content as it was at the given time. Combine with `publishedAtOrAfter` to get the versions published in the window from `publishedAtOrAfter` (inclusive) to `snapshotAtTimestamp` (exclusive)."
+          },
+          {
+            "schema": {
               "type": "array",
               "items": {
                 "$ref": "#/components/schemas/ContentIdType"
@@ -21793,6 +22092,16 @@
             "in": "query",
             "name": "publishedAtOrAfter",
             "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "name": "snapshotAtTimestamp",
+            "required": false,
+            "description": "Return the content as it was at the given time. Combine with `publishedAtOrAfter` to get the versions published in the window from `publishedAtOrAfter` (inclusive) to `snapshotAtTimestamp` (exclusive)."
           },
           {
             "schema": {
@@ -22375,6 +22684,16 @@
           },
           {
             "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "name": "snapshotAtTimestamp",
+            "required": false,
+            "description": "Return the content as it was at the given time. Combine with `publishedAtOrAfter` to get the versions published in the window from `publishedAtOrAfter` (inclusive) to `snapshotAtTimestamp` (exclusive)."
+          },
+          {
+            "schema": {
               "type": "array",
               "items": {
                 "$ref": "#/components/schemas/LanguageType"
@@ -22742,6 +23061,16 @@
             "in": "query",
             "name": "publishedAtOrAfter",
             "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "name": "snapshotAtTimestamp",
+            "required": false,
+            "description": "Return the content as it was at the given time. Combine with `publishedAtOrAfter` to get the versions published in the window from `publishedAtOrAfter` (inclusive) to `snapshotAtTimestamp` (exclusive)."
           },
           {
             "schema": {
@@ -23295,6 +23624,16 @@
             "in": "query",
             "name": "publishedAtOrAfter",
             "required": false
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "in": "query",
+            "name": "snapshotAtTimestamp",
+            "required": false,
+            "description": "Return the content as it was at the given time. Combine with `publishedAtOrAfter` to get the versions published in the window from `publishedAtOrAfter` (inclusive) to `snapshotAtTimestamp` (exclusive)."
           }
         ],
         "security": [
@@ -23606,7 +23945,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PutEServiceChannelRequestSchema"
+                "$ref": "#/components/schemas/PutEServiceChannelRequest"
               }
             }
           }
@@ -23955,7 +24294,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PutTelephoneChannelRequestSchema"
+                "$ref": "#/components/schemas/PutTelephoneChannelRequest"
               }
             }
           }
@@ -24304,7 +24643,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PutPrintableFormChannelRequestSchema"
+                "$ref": "#/components/schemas/PutPrintableFormChannelRequest"
               }
             }
           }
@@ -24653,7 +24992,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PutServiceLocationChannelRequestSchema"
+                "$ref": "#/components/schemas/PutServiceLocationChannelRequest"
               }
             }
           }
@@ -24809,6 +25148,219 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v12/service-channel/service-location/{contentId}/accessibility-register/{accessibilityRegisterServicePointId}": {
+      "delete": {
+        "operationId": "deleteServiceLocationChannelAccessibilityRegisterId",
+        "summary": "Delete the accessibility register id of a service location channel",
+        "tags": [
+          "Service channel"
+        ],
+        "description": "Removes the accessibility register id from the published version of the service location channel by publishing a new version without it,\nand deletes the service point from the accessibility register of the City of Helsinki. The deletion cannot be undone.\n\nFails with 409 if the service location has no published version. Returns 404 if the published version does not have the id.",
+        "parameters": [
+          {
+            "schema": {
+              "$ref": "#/components/schemas/ContentIdType"
+            },
+            "in": "path",
+            "name": "contentId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[^\\s/?#]+$"
+            },
+            "in": "path",
+            "name": "accessibilityRegisterServicePointId",
+            "required": true,
+            "description": "Accessibility register service point id. Use the value of accessibilityRegisterServicePointId in the service location channel response."
+          }
+        ],
+        "security": [
+          {
+            "apiKeyHeader": [],
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Default Response"
+          },
+          "400": {
+            "description": "Problem details response with errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Problem details response for 404 errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsNotFoundType"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Problem details response with errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v12/service-channel/service-location/{contentId}/accessibility-register/{accessibilityRegisterServicePointId}/edit-url": {
+      "post": {
+        "operationId": "createServiceLocationChannelAccessibilityRegisterEditUrl",
+        "summary": "Create the edit URL of the accessibility register id of a service location channel",
+        "tags": [
+          "Service channel"
+        ],
+        "description": "Builds a signed link to the accessibility register where the accessibility information of the service location is filled in.\nEvery call returns a new link. Nothing is stored. The link expires after 60 days.\nThe link can still be opened after the accessibility register id was deleted, until it expires.\n\nFails with 409 if the service location has no published version, or if the address has no coordinate or no known postal code. Returns 404 if the published version does not have the id.",
+        "parameters": [
+          {
+            "schema": {
+              "$ref": "#/components/schemas/ContentIdType"
+            },
+            "in": "path",
+            "name": "contentId",
+            "required": true
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[^\\s/?#]+$"
+            },
+            "in": "path",
+            "name": "accessibilityRegisterServicePointId",
+            "required": true,
+            "description": "Accessibility register service point id. Use the value of accessibilityRegisterServicePointId in the service location channel response."
+          }
+        ],
+        "security": [
+          {
+            "apiKeyHeader": [],
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Edit URL of the accessibility register id of a service location channel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceLocationChannelAccessibilityRegisterEditUrlResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Problem details response with errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Problem details response type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsType"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Problem details response for 404 errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsNotFoundType"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Problem details response with errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsWithErrorsType"
                 }
               }
             }
@@ -25663,7 +26215,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ExternalIdItemSchema"
+                  "$ref": "#/components/schemas/ExternalIdItem"
                 }
               }
             }
@@ -25921,7 +26473,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ExternalIdItemSchema"
+                  "$ref": "#/components/schemas/ExternalIdItem"
                 }
               }
             }
@@ -26015,7 +26567,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ExternalIdItemSchema"
+                  "$ref": "#/components/schemas/ExternalIdItem"
                 }
               }
             }
@@ -26421,8 +26973,7 @@
   },
   "servers": [
     {
-      "url": "https://api-gw.palvelutietovaranto.trn.suomi.fi",
-      "description": "Development server"
+      "url": "https://api-gw.palvelutietovaranto.trn.suomi.fi"
     }
   ],
   "tags": [

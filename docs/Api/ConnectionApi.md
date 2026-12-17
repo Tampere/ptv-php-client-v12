@@ -272,7 +272,7 @@ try {
 ## `searchConnections()`
 
 ```php
-searchConnections($page, $page_size, $published_at_or_after, $service_content_ids, $service_channel_content_ids, $service_organization_content_ids, $service_channel_organization_content_ids, $service_types, $service_channel_types): \OpenAPI\Client\Model\ConnectionSearchResponse
+searchConnections($page, $page_size, $published_at_or_after, $snapshot_at_timestamp, $service_content_ids, $service_channel_content_ids, $service_organization_content_ids, $service_channel_organization_content_ids, $service_types, $service_channel_types): \OpenAPI\Client\Model\ConnectionSearchResponse
 ```
 
 Search Connections
@@ -299,6 +299,7 @@ $apiInstance = new OpenAPI\Client\Api\ConnectionApi(
 $page = 1; // int | Pagination page
 $page_size = 100; // int | Pagination page size
 $published_at_or_after = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$snapshot_at_timestamp = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Return the content as it was at the given time. Combine with `publishedAtOrAfter` to get the versions published in the window from `publishedAtOrAfter` (inclusive) to `snapshotAtTimestamp` (exclusive).
 $service_content_ids = array('service_content_ids_example'); // string[]
 $service_channel_content_ids = array('service_channel_content_ids_example'); // string[]
 $service_organization_content_ids = array('service_organization_content_ids_example'); // string[]
@@ -307,7 +308,7 @@ $service_types = array(new \OpenAPI\Client\Model\\OpenAPI\Client\Model\ServiceTy
 $service_channel_types = array(new \OpenAPI\Client\Model\\OpenAPI\Client\Model\ChannelType()); // \OpenAPI\Client\Model\ChannelType[]
 
 try {
-    $result = $apiInstance->searchConnections($page, $page_size, $published_at_or_after, $service_content_ids, $service_channel_content_ids, $service_organization_content_ids, $service_channel_organization_content_ids, $service_types, $service_channel_types);
+    $result = $apiInstance->searchConnections($page, $page_size, $published_at_or_after, $snapshot_at_timestamp, $service_content_ids, $service_channel_content_ids, $service_organization_content_ids, $service_channel_organization_content_ids, $service_types, $service_channel_types);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ConnectionApi->searchConnections: ', $e->getMessage(), PHP_EOL;
@@ -321,6 +322,7 @@ try {
 | **page** | **int**| Pagination page | [default to 1] |
 | **page_size** | **int**| Pagination page size | [default to 100] |
 | **published_at_or_after** | **\DateTime**|  | [optional] |
+| **snapshot_at_timestamp** | **\DateTime**| Return the content as it was at the given time. Combine with &#x60;publishedAtOrAfter&#x60; to get the versions published in the window from &#x60;publishedAtOrAfter&#x60; (inclusive) to &#x60;snapshotAtTimestamp&#x60; (exclusive). | [optional] |
 | **service_content_ids** | [**string[]**](../Model/string.md)|  | [optional] |
 | **service_channel_content_ids** | [**string[]**](../Model/string.md)|  | [optional] |
 | **service_organization_content_ids** | [**string[]**](../Model/string.md)|  | [optional] |

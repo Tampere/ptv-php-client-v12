@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **location** | [**\OpenAPI\Client\Model\OrganizationLocationRequest**](OrganizationLocationRequest.md) |  |
 **language_versions** | [**\OpenAPI\Client\Model\LocalizedOrganizationLanguageVersionsRequest**](LocalizedOrganizationLanguageVersionsRequest.md) |  |
 **oid** | **string** |  |
-**contact_method_priority** | [**\OpenAPI\Client\Model\OrganizationContactMethodPriorityRequest**](OrganizationContactMethodPriorityRequest.md) |  |
+**contact_method_priority** | [**\OpenAPI\Client\Model\OrganizationContactMethodPriority[]**](OrganizationContactMethodPriority.md) | Organization contact method priority request |
 **organization_type** | **string** |  |
 **area** | [**\OpenAPI\Client\Model\LimitedArea2**](LimitedArea2.md) |  |
 

@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **regions_match** | [**\OpenAPI\Client\Model\MatchType**](MatchType.md) |  | [optional]
 **wellbeing_services_counties_match** | [**\OpenAPI\Client\Model\MatchType**](MatchType.md) |  | [optional]
 **published_at_or_after** | **\DateTime** | string, e.g. 2025-09-22T07:32:52.026Z | [optional]
+**snapshot_at_timestamp** | **\DateTime** | Return the content as it was at the given time. Combine with &#x60;publishedAtOrAfter&#x60; to get the versions published in the window from &#x60;publishedAtOrAfter&#x60; (inclusive) to &#x60;snapshotAtTimestamp&#x60; (exclusive). | [optional]
 **organization_content_ids** | **string[]** | Filter by comma separated list of [organization](#tag/organization) content id:s | [optional]
 **service_types** | [**\OpenAPI\Client\Model\ServiceType[]**](ServiceType.md) | Filter by comma separated list of service types | [optional]
 **industrial_classes** | **string[]** | array, e.g. http://uri.suomi.fi/codelist/jhs/toimiala_1_20080101/code/35 | [optional]

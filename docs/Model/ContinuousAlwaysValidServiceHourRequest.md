@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **string** |  |
-**opening_status** | [**\OpenAPI\Client\Model\OpeningStatusType**](OpeningStatusType.md) |  |
+**opening_status** | [**\OpenAPI\Client\Model\OpeningStatus**](OpeningStatus.md) |  |
 **heading** | [**\OpenAPI\Client\Model\WeeklyDateRangeServiceHourRequestHeading**](WeeklyDateRangeServiceHourRequestHeading.md) |  |
 **additional_information** | [**\OpenAPI\Client\Model\WeeklyDateRangeServiceHourRequestAdditionalInformation**](WeeklyDateRangeServiceHourRequestAdditionalInformation.md) |  |
 

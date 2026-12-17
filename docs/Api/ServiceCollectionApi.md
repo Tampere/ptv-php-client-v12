@@ -268,7 +268,7 @@ try {
 ## `searchServiceCollections()`
 
 ```php
-searchServiceCollections($page, $page_size, $organization_content_ids, $published_at_or_after): \OpenAPI\Client\Model\ServiceCollectionSearchResponse
+searchServiceCollections($page, $page_size, $organization_content_ids, $published_at_or_after, $snapshot_at_timestamp): \OpenAPI\Client\Model\ServiceCollectionSearchResponse
 ```
 
 Search service collections
@@ -296,9 +296,10 @@ $page = 1; // int | Pagination page
 $page_size = 100; // int | Pagination page size
 $organization_content_ids = array('organization_content_ids_example'); // string[] | Filter by comma separated list of [organization](#tag/organization) content id:s
 $published_at_or_after = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$snapshot_at_timestamp = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Return the content as it was at the given time. Combine with `publishedAtOrAfter` to get the versions published in the window from `publishedAtOrAfter` (inclusive) to `snapshotAtTimestamp` (exclusive).
 
 try {
-    $result = $apiInstance->searchServiceCollections($page, $page_size, $organization_content_ids, $published_at_or_after);
+    $result = $apiInstance->searchServiceCollections($page, $page_size, $organization_content_ids, $published_at_or_after, $snapshot_at_timestamp);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ServiceCollectionApi->searchServiceCollections: ', $e->getMessage(), PHP_EOL;
@@ -313,6 +314,7 @@ try {
 | **page_size** | **int**| Pagination page size | [default to 100] |
 | **organization_content_ids** | [**string[]**](../Model/string.md)| Filter by comma separated list of [organization](#tag/organization) content id:s | [optional] |
 | **published_at_or_after** | **\DateTime**|  | [optional] |
+| **snapshot_at_timestamp** | **\DateTime**| Return the content as it was at the given time. Combine with &#x60;publishedAtOrAfter&#x60; to get the versions published in the window from &#x60;publishedAtOrAfter&#x60; (inclusive) to &#x60;snapshotAtTimestamp&#x60; (exclusive). | [optional] |
 
 ### Return type
 
